@@ -1,0 +1,1433 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mohammad Moeen Jan | Chemical Engineering Portfolio</title>
+  <meta
+    name="description"
+    content="Portfolio of Mohammad Moeen Jan (Moeen), B.S. Chemical Engineering freshman at American University of the Middle East (AUM), Kuwait. Featuring interactive DWSIM process simulations, Team WildCard Hydrogen Fuel Cell Chem-E-Car, and Tyre-to-Tile piezoelectric energy harvester."
+  />
+  <meta name="theme-color" content="#070b14" />
+
+  <!-- Inline SVG Favicon -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23070b14'/%3E%3Cpolygon points='32,8 53,20 53,44 32,56 11,44 11,20' fill='none' stroke='%2306b6d4' stroke-width='2.5'/%3E%3Ctext x='50%25' y='53%25' text-anchor='middle' dominant-baseline='middle' font-family='Plus Jakarta Sans, Arial, sans-serif' font-weight='700' font-size='20' fill='%23f1f5f9'%3EMJ%3C/text%3E%3C/svg%3E"
+  />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+          },
+          colors: {
+            carbon: '#070b14',
+            slateCard: '#0f172a',
+            cyanAccent: '#06b6d4',
+            emeraldAccent: '#10b981',
+            amberAccent: '#f59e0b',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Prevent theme flash (Default: DARK) -->
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('moeen-portfolio-theme') === 'light') {
+          document.documentElement.classList.remove('dark');
+        } else {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <style>
+    /* =====================================================================
+       DARK-FIRST DESIGN TOKENS
+       ===================================================================== */
+    :root {
+      --bg: #f8fafc;
+      --bg-elev: #ffffff;
+      --card: rgba(255, 255, 255, 0.9);
+      --border: rgba(15, 23, 42, 0.1);
+      --border-strong: rgba(6, 182, 212, 0.45);
+      --text: #0f172a;
+      --text-muted: #475569;
+      --cyan: #0891b2;
+      --emerald: #059669;
+      --amber: #d97706;
+      --grid-dot: rgba(15, 23, 42, 0.05);
+      --spotlight: rgba(6, 182, 212, 0.09);
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    html.dark {
+      --bg: #070b14;
+      --bg-elev: #0f172a;
+      --card: rgba(15, 23, 42, 0.72);
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(6, 182, 212, 0.48);
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --cyan: #06b6d4;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --grid-dot: rgba(148, 163, 184, 0.065);
+      --spotlight: rgba(6, 182, 212, 0.13);
+    }
+
+    html, body {
+      background-color: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    .dot-grid-bg {
+      background-image: radial-gradient(circle at 1px 1px, var(--grid-dot) 1px, transparent 0);
+      background-size: 28px 28px;
+    }
+
+    /* Ambient Glow Blobs */
+    .ambient-glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .ambient-glow::before {
+      content: "";
+      position: absolute;
+      top: -180px;
+      left: 10%;
+      width: 520px;
+      height: 520px;
+      background: radial-gradient(circle, rgba(6, 182, 212, 0.14), transparent 68%);
+      filter: blur(40px);
+      transform: translate3d(var(--bg-px, 0px), var(--bg-py, 0px), 0);
+      transition: transform 0.25s ease-out;
+    }
+    .ambient-glow::after {
+      content: "";
+      position: absolute;
+      top: 35%;
+      right: -120px;
+      width: 480px;
+      height: 480px;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.11), transparent 68%);
+      filter: blur(40px);
+      transform: translate3d(calc(var(--bg-px, 0px) * -0.8), calc(var(--bg-py, 0px) * -0.8), 0);
+      transition: transform 0.25s ease-out;
+    }
+    .cursor-aura {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background: radial-gradient(
+        520px circle at var(--cursor-x, 50vw) var(--cursor-y, 35vh),
+        rgba(6, 182, 212, 0.13),
+        rgba(16, 185, 129, 0.05) 38%,
+        transparent 72%
+      );
+      transition: background 0.1s linear;
+    }
+    html:not(.dark) .ambient-glow { opacity: 0.45; }
+    html:not(.dark) .cursor-aura {
+      background: radial-gradient(
+        480px circle at var(--cursor-x, 50vw) var(--cursor-y, 35vh),
+        rgba(6, 182, 212, 0.08),
+        transparent 68%
+      );
+    }
+
+    /* Glassmorphism Card + 3D Tilt + Spotlight */
+    .glass-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      position: relative;
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease-out;
+    }
+    .glass-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: 0 22px 50px -24px rgba(0, 0, 0, 0.65);
+    }
+    html:not(.dark) .glass-card:hover {
+      box-shadow: 0 20px 44px -22px rgba(6, 182, 212, 0.22);
+    }
+    .spotlight-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), var(--spotlight), transparent 46%);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      z-index: 0;
+    }
+    .spotlight-card:hover::before { opacity: 1; }
+    .spotlight-card > * { position: relative; z-index: 1; }
+
+    /* Gradient Text */
+    .gradient-text {
+      background: linear-gradient(95deg, #22d3ee 0%, #10b981 50%, #f59e0b 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: gradShift 6.5s ease-in-out infinite;
+    }
+    @keyframes gradShift {
+      0%, 100% { background-position: 0% center; }
+      50% { background-position: 100% center; }
+    }
+
+    /* Scroll progress */
+    #scrollProgress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2.5px;
+      width: 0%;
+      z-index: 60;
+      background: linear-gradient(90deg, #06b6d4, #10b981, #f59e0b);
+      box-shadow: 0 0 12px rgba(6, 182, 212, 0.8);
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s var(--ease-out-expo), transform 0.7s var(--ease-out-expo);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* SVG & Simulation Animations */
+    .flow-dash { stroke-dasharray: 7 7; animation: flowMove 1.2s linear infinite; }
+    .flow-dash-slow { stroke-dasharray: 6 9; animation: flowMove 2.1s linear infinite; }
+    .flow-paused { animation-play-state: paused !important; opacity: 0.22; }
+    @keyframes flowMove { to { stroke-dashoffset: -28; } }
+
+    .bubble-rise { animation: bubbleUp 1.9s ease-in infinite; }
+    .bubble-rise.b2 { animation-delay: 0.6s; }
+    .bubble-rise.b3 { animation-delay: 1.2s; }
+    @keyframes bubbleUp {
+      0% { transform: translateY(10px); opacity: 0; }
+      25% { opacity: 0.95; }
+      100% { transform: translateY(-28px); opacity: 0; }
+    }
+
+    .pulse-heat { animation: heatPulse 1.8s ease-in-out infinite; }
+    @keyframes heatPulse { 0%, 100% { opacity: 0.75; } 50% { opacity: 1; } }
+
+    .spin-wheel {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: wheelSpin 0.9s linear infinite;
+    }
+    .wheel-stopped { animation-play-state: paused !important; }
+    @keyframes wheelSpin { to { transform: rotate(360deg); } }
+
+    /* Smooth Car Group Motion */
+    #simCarGroup { transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    /* Tyre-to-Tile press animation */
+    #simTilePad { transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), filter 0.14s ease; }
+    .tile-depressed { transform: translateY(6px) scale(0.985); filter: drop-shadow(0 0 14px rgba(16, 185, 129, 0.6)); }
+    .led-glow {
+      fill: #34d399 !important;
+      filter: drop-shadow(0 0 10px #10b981) drop-shadow(0 0 26px #34d399) drop-shadow(0 0 40px #22d3ee);
+    }
+    .wave-ripple {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .wave-ripple.active {
+      animation: rippleOut 0.65s ease-out forwards;
+    }
+    @keyframes rippleOut {
+      0% { opacity: 0.95; transform: scale(0.4); }
+      100% { opacity: 0; transform: scale(1.9); }
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 95;
+      transition: opacity 0.25s ease, transform 0.32s var(--ease-out-expo);
+    }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* View Transitions API */
+    ::view-transition-old(root), ::view-transition-new(root) {
+      animation: none;
+      mix-blend-mode: normal;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+
+<body class="font-sans antialiased dot-grid-bg selection:bg-cyan-500/30 selection:text-cyan-200">
+  <div class="ambient-glow" aria-hidden="true"></div>
+  <div class="cursor-aura" aria-hidden="true"></div>
+  <canvas id="molecularCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-75 dark:opacity-65" aria-hidden="true"></canvas>
+  <div id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Toast -->
+  <div id="toast" class="px-4 py-2.5 rounded-xl bg-slate-950/95 border border-cyan-500/45 text-slate-100 font-mono text-xs shadow-2xl backdrop-blur-md flex items-center gap-2">
+    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+    <span id="toastMsg">Copied!</span>
+  </div>
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--bg)]/80 backdrop-blur-xl">
+    <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between" aria-label="Main navigation">
+      <a href="#top" class="flex items-center gap-3 group">
+        <span class="w-9 h-9 rounded-xl bg-cyan-500/15 border border-cyan-500/45 text-cyan-400 font-display font-bold text-sm flex items-center justify-center group-hover:scale-105 transition-transform">
+          MJ
+        </span>
+        <div class="leading-tight">
+          <div class="font-display font-bold text-sm tracking-tight">Mohammad Moeen Jan</div>
+          <div class="font-mono text-[10px] text-[var(--text-muted)]">B.S. Chemical Engineering · AUM</div>
+        </div>
+      </a>
+
+      <div class="hidden md:flex items-center gap-1 p-1 rounded-xl border border-[var(--border)] bg-[var(--card)]">
+        <a href="#simulations" class="nav-spy-link px-3.5 py-1.5 rounded-lg text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text)] transition-colors">Simulations</a>
+        <a href="#dwsim" class="nav-spy-link px-3.5 py-1.5 rounded-lg text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text)] transition-colors">DWSIM PFDs</a>
+        <a href="#credentials" class="nav-spy-link px-3.5 py-1.5 rounded-lg text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text)] transition-colors">Credentials</a>
+        <a href="#tools" class="nav-spy-link px-3.5 py-1.5 rounded-lg text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text)] transition-colors">Tools</a>
+        <a href="#contact" class="nav-spy-link px-3.5 py-1.5 rounded-lg text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text)] transition-colors">Contact</a>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="themeToggle" type="button" aria-label="Toggle Light/Dark Mode" class="p-2.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-cyan-400/60 transition-colors">
+          <svg class="w-4 h-4 hidden dark:block text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m8.66-9h-1M4.34 12h-1m15.36-6.36l-.71.71M6.34 17.66l-.71.71m12.73 0l-.71-.71M6.34 6.34l-.71-.71M12 8a4 4 0 100 8 4 4 0 000-8z" />
+          </svg>
+          <svg class="w-4 h-4 block dark:hidden text-sky-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z" />
+          </svg>
+        </button>
+
+        <button id="mobileMenuBtn" type="button" aria-label="Toggle menu" aria-expanded="false" class="md:hidden p-2.5 rounded-xl border border-[var(--border)] bg-[var(--card)]">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" /></svg>
+        </button>
+      </div>
+    </nav>
+
+    <div id="mobileDrawer" class="hidden md:hidden border-t border-[var(--border)] bg-[var(--bg)]/95 backdrop-blur-xl">
+      <div class="px-4 py-3 flex flex-col gap-1 text-sm font-medium">
+        <a href="#simulations" class="mobile-link px-3 py-2 rounded-lg hover:bg-cyan-500/10">Simulations</a>
+        <a href="#dwsim" class="mobile-link px-3 py-2 rounded-lg hover:bg-cyan-500/10">DWSIM PFDs</a>
+        <a href="#credentials" class="mobile-link px-3 py-2 rounded-lg hover:bg-cyan-500/10">Credentials</a>
+        <a href="#tools" class="mobile-link px-3 py-2 rounded-lg hover:bg-cyan-500/10">Tools</a>
+        <a href="#contact" class="mobile-link px-3 py-2 rounded-lg hover:bg-cyan-500/10">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="relative z-10">
+    <!-- ================= HERO ================= -->
+    <section class="relative overflow-hidden border-b border-[var(--border)]">
+      <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
+        <div class="max-w-3xl">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-emerald-500/35 bg-emerald-500/10 text-emerald-600 dark:text-emerald-300 font-mono text-xs mb-6">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+            </span>
+            AUM Kuwait · B.S. Chemical Engineering Freshman (Spring 2026)
+          </div>
+
+          <h1 class="font-display font-extrabold text-4xl sm:text-6xl lg:text-7xl tracking-tight leading-[1.06]">
+            Mohammad <br class="hidden sm:block" />
+            <span class="gradient-text">Moeen Jan</span>
+          </h1>
+
+          <p class="mt-5 text-base sm:text-lg text-[var(--text-muted)] max-w-2xl leading-relaxed">
+            Known as <strong class="text-[var(--text)]">Moeen</strong> — building interactive process simulations, <strong class="text-cyan-500">Team WildCard's</strong> hydrogen fuel cell Chem-E-Car, and circular-economy <strong class="text-emerald-500">Tyre-to-Tile</strong> energy harvesting systems.
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center gap-3.5">
+            <a href="#simulations" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-slate-950 font-semibold text-sm shadow-lg shadow-cyan-500/25 transition-all">
+              Launch Live Simulations
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+            </a>
+            <a href="#dwsim" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl glass-card font-semibold text-sm hover:border-cyan-400/60 transition-colors">
+              View DWSIM PFDs
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= LIVE INTERACTIVE HARDWARE SIMULATIONS ================= -->
+    <section id="simulations" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-24 space-y-10">
+      <div class="reveal">
+        <span class="font-mono text-xs uppercase tracking-[0.2em] text-cyan-500">01 / Interactive Prototypes</span>
+        <h2 class="mt-2 font-display font-bold text-3xl sm:text-4xl tracking-tight">Live Engineering Simulations</h2>
+        <p class="mt-2 text-sm sm:text-base text-[var(--text-muted)] max-w-2xl">
+          Instead of static placeholder images, interact directly with how both hardware projects operate step by step.
+        </p>
+      </div>
+
+      <!-- ===== SIMULATION 1: TEAM WILDCARD CHEM-E-CAR ===== -->
+      <article class="glass-card spotlight-card rounded-2xl p-5 sm:p-7 reveal border-emerald-500/25">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+          <div>
+            <div class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-emerald-500">
+              <span>Team WildCard</span>
+              <span>•</span>
+              <span>3rd Place — AUM Chem-E-Car</span>
+            </div>
+            <h3 class="mt-1 font-display font-bold text-2xl">Hydrogen Fuel Cell Chem-E-Car — 4-Stage Cycle</h3>
+          </div>
+          <span id="carStateBadge" class="self-start md:self-auto px-3 py-1 rounded-full font-mono text-xs font-semibold bg-slate-800/80 border border-slate-600/50 text-slate-200">
+            IDLE — Ready to Fill
+          </span>
+        </div>
+
+        <!-- Side-View Interactive SVG Track & Car Schematic -->
+        <div class="rounded-2xl border border-[var(--border)] bg-[#060a13] p-3 sm:p-4 overflow-x-auto">
+          <svg id="chemECarSvg" viewBox="0 0 820 270" class="w-full min-w-[640px] h-auto" role="img" aria-label="Team WildCard 4-stage Hydrogen Fuel Cell Chem-E-Car simulation">
+            <defs>
+              <linearGradient id="trackGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#1e293b" />
+                <stop offset="50%" stop-color="#0f172a" />
+                <stop offset="100%" stop-color="#1e293b" />
+              </linearGradient>
+              <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.9" />
+                <stop offset="100%" stop-color="#0284c7" stop-opacity="0.85" />
+              </linearGradient>
+            </defs>
+
+            <!-- Background Grid Lines -->
+            <line x1="20" y1="220" x2="800" y2="220" stroke="#334155" stroke-width="2" />
+            <rect x="20" y="220" width="780" height="24" rx="6" fill="url(#trackGrad)" />
+
+            <!-- Track Distance Markers -->
+            <g font-family="JetBrains Mono, monospace" font-size="9" fill="#64748b">
+              <text x="160" y="236">0 m</text>
+              <text x="310" y="236">5 m</text>
+              <text x="460" y="236">10 m</text>
+              <text x="610" y="236">15 m</text>
+              <line x1="710" y1="160" x2="710" y2="220" stroke="#10b981" stroke-width="2" stroke-dasharray="5 4" />
+              <text x="710" y="152" text-anchor="middle" fill="#10b981" font-weight="700">TARGET</text>
+            </g>
+
+            <!-- Moving Car Assembly -->
+            <g id="simCarGroup" transform="translate(0,0)">
+              <!-- Clear Acrylic Chassis -->
+              <rect x="45" y="176" width="235" height="14" rx="4" fill="#334155" stroke="#94a3b8" stroke-width="1.5" />
+
+              <!-- HYDROSTIK Metal-Hydride Cartridge (Left) -->
+              <g>
+                <rect x="55" y="112" width="38" height="64" rx="7" fill="#1e293b" stroke="#06b6d4" stroke-width="2" />
+                <rect x="65" y="102" width="18" height="12" rx="3" fill="#eab308" />
+                <text x="74" y="140" text-anchor="middle" fill="#22d3ee" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700">H₂</text>
+                <text x="74" y="152" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="6.5">STICK</text>
+              </g>
+
+              <!-- Silicone Tubing: HYDROSTIK -> Upper H2 / Water Chamber -->
+              <path id="tubeStickToTank" d="M74,102 L74,64 L126,64" fill="none" stroke="#334155" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+              <path id="flowH2Fill" d="M74,102 L74,64 L126,64" fill="none" stroke="#22d3ee" stroke-width="2.5" class="flow-dash flow-paused" />
+
+              <!-- Upper Storage / DURAN Water-Gas Chamber (Center) -->
+              <g>
+                <rect x="122" y="42" width="66" height="90" rx="10" fill="#0f172a" stroke="#3b82f6" stroke-width="2.2" />
+                <rect x="135" y="34" width="40" height="10" rx="3" fill="#2563eb" />
+                <!-- H2 Gas Pocket (Top) -->
+                <rect id="simH2Pocket" x="124" y="44" width="62" height="10" rx="6" fill="#06b6d4" fill-opacity="0.22" style="transition: height 0.55s ease;" />
+                <!-- Water Level inside Tank -->
+                <rect id="simTankWater" x="124" y="58" width="62" height="72" rx="7" fill="url(#waterGrad)" style="transition: y 0.55s ease, height 0.55s ease;" />
+                <!-- Rising H2 Bubbles inside Tank -->
+                <g id="simBubbles" opacity="0">
+                  <circle cx="140" cy="112" r="2.6" fill="#a5f3fc" class="bubble-rise" />
+                  <circle cx="155" cy="118" r="2" fill="#67e8f9" class="bubble-rise b2" />
+                  <circle cx="169" cy="108" r="2.4" fill="#a5f3fc" class="bubble-rise b3" />
+                </g>
+                <text x="155" y="27" text-anchor="middle" fill="#93c5fd" font-family="JetBrains Mono, monospace" font-size="8">H₂ / WATER TANK</text>
+              </g>
+
+              <!-- Lower Displacement Reservoir -->
+              <g>
+                <rect x="122" y="142" width="66" height="32" rx="6" fill="#0f172a" stroke="#0284c7" stroke-width="1.6" />
+                <rect id="simLowerWater" x="124" y="164" width="62" height="8" rx="3" fill="url(#waterGrad)" style="transition: y 0.55s ease, height 0.55s ease;" />
+                <line x1="155" y1="132" x2="155" y2="142" stroke="#38bdf8" stroke-width="3" />
+                <text x="155" y="161" text-anchor="middle" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="6.5">RESERVOIR</text>
+              </g>
+
+              <!-- Tubing: Tank -> PEM Fuel Cell -->
+              <path d="M188,68 L226,68 L226,112" fill="none" stroke="#334155" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+              <path id="flowH2ToCell" d="M188,68 L226,68 L226,112" fill="none" stroke="#10b981" stroke-width="2.5" class="flow-dash flow-paused" />
+
+              <!-- PEM Fuel Cell Module (Right) -->
+              <g>
+                <rect x="204" y="112" width="60" height="54" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="2.2" />
+                <text x="234" y="136" text-anchor="middle" fill="#d1fae5" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700">PEM</text>
+                <text x="234" y="148" text-anchor="middle" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="7">FUEL CELL</text>
+              </g>
+
+              <!-- Glowing Electrical Wire Pulse to Motor -->
+              <path d="M234,166 L234,196 L208,196" fill="none" stroke="#451a03" stroke-width="4" />
+              <path id="flowElectric" d="M234,166 L234,196 L208,196" fill="none" stroke="#f59e0b" stroke-width="2.4" class="flow-dash flow-paused" />
+
+              <!-- Yellow Wheels -->
+              <g>
+                <circle cx="96" cy="200" r="20" fill="#0f172a" stroke="#eab308" stroke-width="4" />
+                <g class="car-wheel spin-wheel wheel-stopped">
+                  <line x1="96" y1="184" x2="96" y2="216" stroke="#eab308" stroke-width="2.2" />
+                  <line x1="80" y1="200" x2="112" y2="200" stroke="#eab308" stroke-width="2.2" />
+                </g>
+                <circle cx="96" cy="200" r="4" fill="#22d3ee" />
+              </g>
+              <g>
+                <circle cx="228" cy="200" r="20" fill="#0f172a" stroke="#eab308" stroke-width="4" />
+                <g class="car-wheel spin-wheel wheel-stopped">
+                  <line x1="228" y1="184" x2="228" y2="216" stroke="#eab308" stroke-width="2.2" />
+                  <line x1="212" y1="200" x2="244" y2="200" stroke="#eab308" stroke-width="2.2" />
+                </g>
+                <circle cx="228" cy="200" r="4" fill="#22d3ee" />
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Stage Description + Live Telemetry -->
+        <div class="mt-5 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+          <div class="lg:col-span-5 text-sm text-[var(--text-muted)] leading-relaxed">
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+              <span id="carStageIndicator" class="px-2 py-0.5 rounded-md bg-cyan-500/15 border border-cyan-500/35 text-cyan-400 font-mono text-[11px] font-semibold">Ready</span>
+              <span id="carCompleteBadge" class="hidden px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-500/45 text-emerald-300 font-mono text-[11px] font-semibold">Cycle Complete — Car Stopped Passively via Water Return</span>
+            </div>
+            <strong id="simStageTitle" class="text-[var(--text)] block mb-1">Click "Next Stage →" to step through the cycle at your own pace.</strong>
+            <span id="simStageDesc">No separate stopping chemical is used — as hydrogen is consumed, water returns back into the tank and passively shuts off the H₂ supply to stop the car.</span>
+          </div>
+
+          <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-2.5 font-mono">
+            <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--bg)]/60">
+              <div class="text-[10px] text-[var(--text-muted)]">H₂ Pressure</div>
+              <div id="telPressure" class="text-sm font-bold text-cyan-400 mt-0.5 tabular-nums">0.0 bar</div>
+            </div>
+            <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--bg)]/60">
+              <div class="text-[10px] text-[var(--text-muted)]">Tank Water</div>
+              <div id="telWater" class="text-sm font-bold text-sky-400 mt-0.5 tabular-nums">95%</div>
+            </div>
+            <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--bg)]/60">
+              <div class="text-[10px] text-[var(--text-muted)]">Fuel Cell</div>
+              <div id="telVolt" class="text-sm font-bold text-emerald-400 mt-0.5 tabular-nums">0.00 V</div>
+            </div>
+            <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--bg)]/60">
+              <div class="text-[10px] text-[var(--text-muted)]">Distance</div>
+              <div id="telDist" class="text-sm font-bold text-amber-400 mt-0.5 tabular-nums">0.0 m</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Stage Controls -->
+        <div class="mt-5 pt-4 border-t border-[var(--border)] flex flex-wrap items-center gap-2">
+          <button type="button" data-car-stage="1" class="car-stage-btn px-3 py-2 rounded-lg border border-cyan-500/40 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-400 font-mono text-xs font-semibold transition-colors">1. Fill H₂</button>
+          <button type="button" data-car-stage="2" class="car-stage-btn px-3 py-2 rounded-lg border border-sky-500/40 bg-sky-500/10 hover:bg-sky-500/20 text-sky-400 font-mono text-xs font-semibold transition-colors">2. Displace Water</button>
+          <button type="button" data-car-stage="3" class="car-stage-btn px-3 py-2 rounded-lg border border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 font-mono text-xs font-semibold transition-colors">3. Drive Car</button>
+          <button type="button" data-car-stage="4" class="car-stage-btn px-3 py-2 rounded-lg border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 font-mono text-xs font-semibold transition-colors">4. Water-Return Stop</button>
+          <div class="flex-1"></div>
+          <button type="button" id="carStepBtn" class="px-5 py-2.5 rounded-lg bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-slate-950 font-mono text-xs font-bold shadow-md shadow-emerald-500/20 transition-all">Next Stage →</button>
+          <button type="button" id="carResetBtn" class="px-3.5 py-2.5 rounded-lg border border-[var(--border)] hover:border-slate-400/50 font-mono text-xs transition-colors">Reset</button>
+        </div>
+      </article>
+
+      <!-- ===== SIMULATION 2: TYRE-TO-TILE PIEZOELECTRIC HARVESTER ===== -->
+      <article class="glass-card spotlight-card rounded-2xl p-5 sm:p-7 reveal border-amber-500/25">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+          <div>
+            <div class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-amber-500">
+              <span>Circular Economy Prototype</span>
+              <span>•</span>
+              <span>42 Million Waste Tyres</span>
+            </div>
+            <h3 class="mt-1 font-display font-bold text-2xl">Tyre-to-Tile — Piezoelectric Energy Harvester</h3>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" id="stepTileBtn" class="px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-mono text-xs font-bold shadow-md shadow-amber-500/20 transition-colors">
+              Step / Press Tile
+            </button>
+            <button type="button" id="autoWalkBtn" class="px-3.5 py-2 rounded-lg border border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 font-mono text-xs font-semibold transition-colors">
+              Auto-Walk: OFF
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <!-- Interactive SVG Prototype -->
+          <div class="lg:col-span-8 rounded-2xl border border-[var(--border)] bg-[#060a13] p-3 sm:p-4 overflow-x-auto">
+            <svg viewBox="0 0 640 200" class="w-full min-w-[500px] h-auto" role="img" aria-label="Tyre-to-Tile piezoelectric circuit simulator">
+              <!-- Clickable Recycled Rubber Tile -->
+              <g id="simTilePad" class="cursor-pointer">
+                <rect x="20" y="54" width="128" height="72" rx="12" fill="#1e293b" stroke="#10b981" stroke-width="2.5" />
+                <rect x="30" y="64" width="108" height="52" rx="8" fill="#334155" />
+                <!-- Recycling Symbol Badge -->
+                <circle cx="116" cy="82" r="10" fill="#064e3b" stroke="#34d399" stroke-width="1.2" />
+                <text x="116" y="85.5" text-anchor="middle" fill="#34d399" font-size="10">♻</text>
+                <text x="68" y="88" text-anchor="middle" fill="#f1f5f9" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">TYRE TILE</text>
+                <text x="68" y="102" text-anchor="middle" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="7.5">CLICK / SPACE</text>
+              </g>
+
+              <!-- Piezo Disc Underneath + Compression Ripple -->
+              <circle id="piezoRipple" cx="84" cy="144" r="20" fill="none" stroke="#f59e0b" stroke-width="3" class="wave-ripple" />
+              <ellipse cx="84" cy="144" rx="28" ry="9" fill="#eab308" stroke="#fef08a" stroke-width="1.5" />
+              <text x="84" y="170" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="8">Brass Piezo Disc</text>
+
+              <!-- Wire: Piezo -> Bridge Rectifier -->
+              <path d="M112,144 L175,144 L175,100 L194,100" fill="none" stroke="#334155" stroke-width="4" />
+              <path id="tilePulse1" d="M112,144 L175,144 L175,100 L194,100" fill="none" stroke="#f59e0b" stroke-width="2.5" class="flow-dash flow-paused" />
+
+              <!-- Bridge Rectifier PCB -->
+              <rect x="198" y="68" width="96" height="64" rx="9" fill="#1e3a8a" stroke="#60a5fa" stroke-width="2" />
+              <text x="246" y="96" text-anchor="middle" fill="#dbeafe" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">BRIDGE</text>
+              <text x="246" y="110" text-anchor="middle" fill="#93c5fd" font-family="JetBrains Mono, monospace" font-size="7.5">AC → DC</text>
+              <text x="246" y="152" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="8">Rectifier PCB</text>
+
+              <!-- Wire: Rectifier -> ESP-32 -->
+              <line x1="294" y1="100" x2="348" y2="100" stroke="#334155" stroke-width="4" />
+              <line id="tilePulse2" x1="294" y1="100" x2="348" y2="100" stroke="#06b6d4" stroke-width="2.5" class="flow-dash flow-paused" />
+
+              <!-- ESP-32 + Potentiometers -->
+              <rect x="352" y="60" width="118" height="80" rx="10" fill="#0f172a" stroke="#06b6d4" stroke-width="2" />
+              <text x="411" y="88" text-anchor="middle" fill="#22d3ee" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">ESP-32</text>
+              <circle cx="388" cy="116" r="10" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5" />
+              <circle cx="434" cy="116" r="10" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5" />
+              <text x="411" y="158" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="8">Controller &amp; 2× Pots</text>
+
+              <!-- Wire: ESP-32 -> LED -->
+              <line x1="470" y1="100" x2="526" y2="100" stroke="#334155" stroke-width="4" />
+              <line id="tilePulse3" x1="470" y1="100" x2="526" y2="100" stroke="#10b981" stroke-width="2.5" class="flow-dash flow-paused" />
+
+              <!-- Glowing Green LED Bulb -->
+              <circle id="simLedBulb" cx="566" cy="100" r="28" fill="#064e3b" stroke="#10b981" stroke-width="2.5" style="transition: all 0.16s ease;" />
+              <text x="566" y="104" text-anchor="middle" fill="#d1fae5" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">LED</text>
+              <text x="566" y="148" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="8">Light Output</text>
+            </svg>
+          </div>
+
+          <!-- Live Readout + Mini Waveform Bars -->
+          <div class="lg:col-span-4 space-y-3 font-mono">
+            <div class="grid grid-cols-3 lg:grid-cols-1 gap-2.5">
+              <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--bg)]/60 flex items-center justify-between">
+                <span class="text-[11px] text-[var(--text-muted)]">Steps</span>
+                <span id="tileSteps" class="text-base font-bold text-amber-400 tabular-nums">0</span>
+              </div>
+              <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--bg)]/60 flex items-center justify-between">
+                <span class="text-[11px] text-[var(--text-muted)]">Peak Voltage</span>
+                <span id="tilePeakV" class="text-base font-bold text-cyan-400 tabular-nums">0.0 V</span>
+              </div>
+              <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--bg)]/60 flex items-center justify-between">
+                <span class="text-[11px] text-[var(--text-muted)]">Harvested</span>
+                <span id="tileEnergy" class="text-base font-bold text-emerald-400 tabular-nums">0.0 mJ</span>
+              </div>
+            </div>
+
+            <div class="p-3 rounded-xl border border-[var(--border)] bg-[#060a13]">
+              <div class="text-[10px] text-slate-400 mb-2">Live Voltage Pulse Waveform</div>
+              <div id="waveBars" class="h-14 flex items-end gap-1">
+                <!-- 16 bars initialized by JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ================= DWSIM PROCESS FLOW DIAGRAMS ================= -->
+    <section id="dwsim" class="border-y border-[var(--border)] bg-[var(--bg-elev)]/45 py-20 sm:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-[0.2em] text-cyan-500">02 / Process Simulation</span>
+            <h2 class="mt-2 font-display font-bold text-3xl sm:text-4xl tracking-tight">DWSIM Flowsheets</h2>
+          </div>
+
+          <div class="relative inline-grid grid-cols-2 p-1 rounded-xl border border-[var(--border)] bg-[var(--card)] self-start md:self-auto" role="group" aria-label="Explanation mode">
+            <div id="modeThumb" class="absolute top-1 left-1 bottom-1 w-[calc(50%-4px)] rounded-lg bg-cyan-500 transition-transform duration-300"></div>
+            <button type="button" data-mode="plain" class="mode-btn relative z-10 px-4 py-2 text-xs font-mono font-semibold text-slate-950 transition-colors">Plain-Language</button>
+            <button type="button" data-mode="technical" class="mode-btn relative z-10 px-4 py-2 text-xs font-mono font-semibold text-[var(--text-muted)] transition-colors">Technical</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- DWSIM 1: C1–C10 Hydrocarbon Flash Separator -->
+          <article class="glass-card spotlight-card tilt-card rounded-2xl p-6 reveal">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span class="font-mono text-[11px] uppercase tracking-wider text-amber-500">Simulation 01 · Refinery Stabilization</span>
+                <h3 class="mt-1 font-display font-bold text-xl">6-Component Hydrocarbon Flash Separator</h3>
+              </div>
+              <span class="shrink-0 px-2.5 py-1 rounded-full text-[11px] font-mono bg-amber-500/15 text-amber-400 border border-amber-500/30">Peng-Robinson</span>
+            </div>
+
+            <div class="mt-5 rounded-xl border border-[var(--border)] bg-[#060a13] p-3.5 overflow-x-auto">
+              <svg viewBox="0 0 460 148" class="w-full min-w-[350px] h-auto">
+                <line x1="12" y1="76" x2="118" y2="76" stroke="#f59e0b" stroke-width="2.5" />
+                <line x1="12" y1="76" x2="118" y2="76" stroke="#fde68a" stroke-width="1.6" class="flow-dash" />
+                <text x="14" y="62" fill="#fde68a" font-family="JetBrains Mono, monospace" font-size="9">C1–C10 Feed</text>
+                <text x="14" y="92" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="8">20 bar</text>
+
+                <polygon points="122,60 122,92 146,76" fill="#0f172a" stroke="#06b6d4" stroke-width="1.8" />
+                <polygon points="170,60 170,92 146,76" fill="#0f172a" stroke="#06b6d4" stroke-width="1.8" />
+                <line x1="146" y1="76" x2="146" y2="50" stroke="#06b6d4" stroke-width="1.8" />
+                <line x1="136" y1="50" x2="156" y2="50" stroke="#06b6d4" stroke-width="2" />
+                <text x="146" y="110" text-anchor="middle" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="8">20→1 atm</text>
+
+                <line x1="170" y1="76" x2="238" y2="76" stroke="#06b6d4" stroke-width="2.5" />
+                <line x1="170" y1="76" x2="238" y2="76" stroke="#cffafe" stroke-width="1.6" class="flow-dash" />
+
+                <rect x="242" y="30" width="54" height="92" rx="26" fill="#0f172a" stroke="#06b6d4" stroke-width="2" />
+                <path d="M244,82 L294,82 L294,96 A24,24 0 0,1 270,120 L268,120 A24,24 0 0,1 244,96 Z" fill="#f59e0b" fill-opacity="0.38" />
+                <circle cx="261" cy="66" r="2" fill="#22d3ee" class="bubble-rise" />
+                <circle cx="276" cy="72" r="1.6" fill="#10b981" class="bubble-rise b2" />
+                <text x="269" y="104" text-anchor="middle" fill="#fde68a" font-family="JetBrains Mono, monospace" font-size="7.5">~14.7°C</text>
+
+                <path d="M269,30 L269,16 L356,16" fill="none" stroke="#06b6d4" stroke-width="2.2" />
+                <path d="M269,30 L269,16 L356,16" fill="none" stroke="#cffafe" stroke-width="1.5" class="flow-dash" />
+                <text x="364" y="15" fill="#22d3ee" font-family="JetBrains Mono, monospace" font-size="9">Light Gases</text>
+                <text x="364" y="27" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="8">~19 mol% vapor</text>
+
+                <path d="M269,122 L269,136 L356,136" fill="none" stroke="#f59e0b" stroke-width="2.2" />
+                <path d="M269,122 L269,136 L356,136" fill="none" stroke="#fde68a" stroke-width="1.5" class="flow-dash-slow" />
+                <text x="364" y="134" fill="#fbbf24" font-family="JetBrains Mono, monospace" font-size="9">Stabilized Oil</text>
+                <text x="364" y="146" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="8">Liquid bottoms</text>
+              </svg>
+            </div>
+
+            <div class="mt-4 text-sm text-[var(--text-muted)] leading-relaxed">
+              <p class="mode-plain">Dropping pressurized crude oil from <strong>20 bar to 1 atm</strong> through a valve naturally releases ~19% light gases and self-cools the mixture down to <strong>~14.7 °C</strong>.</p>
+              <p class="mode-technical hidden font-mono text-xs leading-relaxed">6-component feed (Methane C1 → n-Decane C10) modeled with <strong>Peng-Robinson EOS</strong>. Adiabatic throttling yields ~19 mol% vapor fraction at ~14.7 °C with full mass, energy, and component balance verification.</p>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-3">
+              <a id="dlHydrocarbonBtn" href="files/hydrocarbon-c1-c10-flash.dwxmz" download title="Requires free DWSIM software to open" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 font-mono text-xs font-semibold transition-colors">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+                Download .dwxmz File
+              </a>
+              <span class="font-mono text-[10px] text-[var(--text-muted)]">Requires free DWSIM software to open</span>
+            </div>
+          </article>
+
+          <!-- DWSIM 2: Ethanol-Water Flash Distillation -->
+          <article class="glass-card spotlight-card tilt-card rounded-2xl p-6 reveal">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span class="font-mono text-[11px] uppercase tracking-wider text-cyan-500">Simulation 02 · Binary VLE</span>
+                <h3 class="mt-1 font-display font-bold text-xl">Ethanol–Water Flash Distillation</h3>
+              </div>
+              <span class="shrink-0 px-2.5 py-1 rounded-full text-[11px] font-mono bg-cyan-500/15 text-cyan-400 border border-cyan-500/30">NRTL</span>
+            </div>
+
+            <div class="mt-5 rounded-xl border border-[var(--border)] bg-[#060a13] p-3.5 overflow-x-auto">
+              <svg viewBox="0 0 460 148" class="w-full min-w-[350px] h-auto">
+                <line x1="12" y1="76" x2="114" y2="76" stroke="#06b6d4" stroke-width="2.5" />
+                <line x1="12" y1="76" x2="114" y2="76" stroke="#cffafe" stroke-width="1.6" class="flow-dash" />
+                <text x="14" y="62" fill="#67e8f9" font-family="JetBrains Mono, monospace" font-size="9">50/50 Feed</text>
+                <text x="14" y="92" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="8">300 K</text>
+
+                <rect x="118" y="54" width="56" height="44" rx="10" fill="#0f172a" stroke="#f59e0b" stroke-width="1.8" class="pulse-heat" />
+                <text x="146" y="74" text-anchor="middle" fill="#fbbf24" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700">HEATER</text>
+                <text x="146" y="88" text-anchor="middle" fill="#fde68a" font-family="JetBrains Mono, monospace" font-size="8">360 K</text>
+
+                <line x1="174" y1="76" x2="238" y2="76" stroke="#f59e0b" stroke-width="2.5" />
+                <line x1="174" y1="76" x2="238" y2="76" stroke="#fde68a" stroke-width="1.6" class="flow-dash" />
+
+                <rect x="242" y="30" width="54" height="92" rx="26" fill="#0f172a" stroke="#10b981" stroke-width="2" />
+                <path d="M244,82 L294,82 L294,96 A24,24 0 0,1 270,120 L268,120 A24,24 0 0,1 244,96 Z" fill="#06b6d4" fill-opacity="0.32" />
+                <circle cx="261" cy="64" r="2.2" fill="#34d399" class="bubble-rise" />
+                <circle cx="276" cy="70" r="1.8" fill="#67e8f9" class="bubble-rise b2" />
+                <text x="269" y="104" text-anchor="middle" fill="#bae6fd" font-family="JetBrains Mono, monospace" font-size="7.5">Flash</text>
+
+                <path d="M269,30 L269,16 L356,16" fill="none" stroke="#10b981" stroke-width="2.2" />
+                <path d="M269,30 L269,16 L356,16" fill="none" stroke="#a7f3d0" stroke-width="1.5" class="flow-dash" />
+                <text x="364" y="15" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="9">Ethanol-Rich</text>
+                <text x="364" y="27" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="8">Vapor overhead</text>
+
+                <path d="M269,122 L269,136 L356,136" fill="none" stroke="#06b6d4" stroke-width="2.2" />
+                <path d="M269,122 L269,136 L356,136" fill="none" stroke="#cffafe" stroke-width="1.5" class="flow-dash-slow" />
+                <text x="364" y="134" fill="#22d3ee" font-family="JetBrains Mono, monospace" font-size="9">Water-Rich</text>
+                <text x="364" y="146" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="8">Liquid bottoms</text>
+              </svg>
+            </div>
+
+            <div class="mt-4 text-sm text-[var(--text-muted)] leading-relaxed">
+              <p class="mode-plain">Heating a <strong>50/50 ethanol–water mix</strong> from <strong>300 K to 360 K</strong> in a single vessel demonstrates partial boiling separation as ethanol concentrates in the vapor.</p>
+              <p class="mode-technical hidden font-mono text-xs leading-relaxed">Single-stage flash distillation in DWSIM using <strong>NRTL property package</strong> for non-ideal polar VLE. Partial flash separation with verified mass and energy balances.</p>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-3">
+              <a id="dlEthanolBtn" href="files/ethanol-water-flash.dwxmz" download title="Requires free DWSIM software to open" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/40 text-cyan-300 font-mono text-xs font-semibold transition-colors">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+                Download .dwxmz File
+              </a>
+              <span class="font-mono text-[10px] text-[var(--text-muted)]">Requires free DWSIM software to open</span>
+            </div>
+          </article>
+        </div>
+
+        <p class="mt-5 text-center font-mono text-[11px] text-[var(--text-muted)]">
+          How to open / GitHub Files: Upload your exported <code class="text-cyan-400">.dwxmz</code> flowsheets to the <code class="text-cyan-400">files/</code> folder on GitHub Pages so visitors can download and inspect them directly in DWSIM.
+        </p>
+      </div>
+    </section>
+
+    <!-- ================= ACHIEVEMENTS, VOLUNTEERING & CERTIFICATIONS ================= -->
+    <section id="credentials" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-[0.2em] text-cyan-500">03 / Verified Record</span>
+          <h2 class="mt-2 font-display font-bold text-3xl sm:text-4xl tracking-tight">Achievements, Volunteering &amp; Certs</h2>
+        </div>
+
+        <div class="flex flex-wrap gap-2" role="tablist">
+          <button type="button" data-filter="all" class="cred-filter px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold bg-cyan-500 text-slate-950">All</button>
+          <button type="button" data-filter="honor" class="cred-filter px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--text-muted)]">Honors</button>
+          <button type="button" data-filter="volunteer" class="cred-filter px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--text-muted)]">Volunteering</button>
+          <button type="button" data-filter="cert" class="cred-filter px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--text-muted)]">Certifications</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="cred-item glass-card spotlight-card rounded-2xl p-6 reveal" data-cat="honor">
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 mb-3">Honor</span>
+          <h3 class="font-display font-bold text-lg">3rd Place — AUM Chem-E-Car Competition</h3>
+          <p class="mt-2 font-mono text-xs text-[var(--text-muted)]">Team WildCard · Hydrogen Fuel Cell</p>
+        </div>
+
+        <div class="cred-item glass-card spotlight-card rounded-2xl p-6 reveal" data-cat="honor">
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-amber-500/15 text-amber-400 border border-amber-500/30 mb-3">Honor</span>
+          <h3 class="font-display font-bold text-lg">AUM Honor List</h3>
+          <p class="mt-2 font-mono text-xs text-[var(--text-muted)]">Spring 2026</p>
+        </div>
+
+        <div class="cred-item glass-card spotlight-card rounded-2xl p-6 reveal" data-cat="volunteer">
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-cyan-500/15 text-cyan-400 border border-cyan-500/30 mb-3">Volunteering</span>
+          <h3 class="font-display font-bold text-lg">NEXUS 2026 Exhibition</h3>
+          <p class="mt-2 font-mono text-xs text-[var(--text-muted)]">Volunteer · 360 Mall, Kuwait</p>
+        </div>
+
+        <div class="cred-item glass-card spotlight-card rounded-2xl p-6 reveal" data-cat="volunteer">
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 mb-3">Volunteering</span>
+          <h3 class="font-display font-bold text-lg">Green Energy Day</h3>
+          <p class="mt-2 font-mono text-xs text-[var(--text-muted)]">Volunteer · AUM Campus, Kuwait</p>
+        </div>
+
+        <div class="cred-item glass-card spotlight-card rounded-2xl p-6 reveal" data-cat="volunteer">
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 mb-3">Campus Role</span>
+          <h3 class="font-display font-bold text-lg">AUM Green Energy Club</h3>
+          <p class="mt-2 font-mono text-xs text-[var(--text-muted)]">Active Member &amp; Public Outreach Representative</p>
+        </div>
+
+        <div class="cred-item glass-card spotlight-card rounded-2xl p-6 reveal" data-cat="cert">
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-cyan-500/15 text-cyan-400 border border-cyan-500/30 mb-3">Certification</span>
+          <h3 class="font-display font-bold text-lg">AIChE Chem-E-Car Safety Training Course</h3>
+          <p class="mt-2 font-mono text-xs text-[var(--text-muted)]">December 2026</p>
+        </div>
+
+        <div class="cred-item glass-card spotlight-card rounded-2xl p-6 reveal" data-cat="cert">
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-cyan-500/15 text-cyan-400 border border-cyan-500/30 mb-3">Certification</span>
+          <h3 class="font-display font-bold text-lg">Microsoft Office Specialist (MOS): Excel Associate</h3>
+          <p class="mt-2 font-mono text-xs text-[var(--text-muted)]">Office 2019 · May 2025</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TOOLS (STRICTLY 3) ================= -->
+    <section id="tools" class="border-t border-[var(--border)] bg-[var(--bg-elev)]/45 py-20 sm:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10 reveal">
+          <span class="font-mono text-xs uppercase tracking-[0.2em] text-cyan-500">04 / Core Stack</span>
+          <h2 class="mt-2 font-display font-bold text-3xl sm:text-4xl tracking-tight">Tools &amp; Software</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="glass-card spotlight-card tilt-card rounded-2xl p-6 reveal">
+            <div class="w-11 h-11 rounded-xl bg-cyan-500/15 border border-cyan-500/35 text-cyan-400 font-mono font-bold text-xs flex items-center justify-center mb-4">DW</div>
+            <h3 class="font-display font-bold text-xl">DWSIM</h3>
+            <p class="font-mono text-xs text-cyan-400 mt-1">Process Simulation</p>
+          </div>
+          <div class="glass-card spotlight-card tilt-card rounded-2xl p-6 reveal">
+            <div class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 font-mono font-bold text-xs flex items-center justify-center mb-4">XL</div>
+            <h3 class="font-display font-bold text-xl">Microsoft Excel</h3>
+            <p class="font-mono text-xs text-emerald-400 mt-1">MOS Associate Certified</p>
+          </div>
+          <div class="glass-card spotlight-card tilt-card rounded-2xl p-6 reveal">
+            <div class="w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-500/35 text-amber-400 font-mono font-bold text-xs flex items-center justify-center mb-4">PY</div>
+            <h3 class="font-display font-bold text-xl">Python <span class="text-xs font-mono font-normal px-2 py-0.5 rounded-full border border-amber-500/30 bg-amber-500/10 text-amber-400 ml-1">Beginner</span></h3>
+            <p class="font-mono text-xs text-amber-400 mt-1">Foundational Scripting</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section id="contact" class="border-t border-[var(--border)] py-20 sm:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10 reveal">
+          <span class="font-mono text-xs uppercase tracking-[0.2em] text-cyan-500">05 / Contact</span>
+          <h2 class="mt-2 font-display font-bold text-3xl sm:text-4xl tracking-tight">Get in Touch</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 reveal">
+          <div class="glass-card spotlight-card rounded-2xl p-6 flex flex-col justify-between gap-4">
+            <div>
+              <div class="font-mono text-[11px] uppercase tracking-wider text-cyan-400">Email</div>
+              <a id="emailLink" href="#" class="mt-2 block font-mono text-xs sm:text-sm font-medium break-all hover:text-cyan-400 transition-colors"></a>
+            </div>
+            <button type="button" data-copy-target="email" class="w-full py-2.5 rounded-xl border border-[var(--border)] hover:border-cyan-400/50 font-mono text-xs font-semibold transition-colors">Copy Email</button>
+          </div>
+
+          <div class="glass-card spotlight-card rounded-2xl p-6 flex flex-col justify-between gap-4">
+            <div>
+              <div class="font-mono text-[11px] uppercase tracking-wider text-emerald-400">Phone / WhatsApp</div>
+              <a id="phoneLink" href="#" class="mt-2 block font-mono text-sm font-medium hover:text-emerald-400 transition-colors"></a>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <a id="waLink" href="#" target="_blank" rel="noopener noreferrer" class="text-center py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 font-mono text-xs font-semibold hover:bg-emerald-500/25 transition-colors">WhatsApp</a>
+              <button type="button" data-copy-target="phone" class="py-2.5 rounded-xl border border-[var(--border)] hover:border-emerald-400/50 font-mono text-xs font-semibold transition-colors">Copy</button>
+            </div>
+          </div>
+
+          <div class="glass-card spotlight-card rounded-2xl p-6 flex flex-col justify-between gap-4">
+            <div>
+              <div class="font-mono text-[11px] uppercase tracking-wider text-sky-400">LinkedIn</div>
+              <div class="mt-2 font-display font-bold text-base">Mohammad Moeen Jan</div>
+            </div>
+            <a id="linkedinBtn" href="#" target="_blank" rel="noopener noreferrer" class="text-center py-2.5 rounded-xl bg-sky-500/15 border border-sky-500/35 text-sky-400 font-mono text-xs font-semibold hover:bg-sky-500/25 transition-colors">Open LinkedIn →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-[var(--border)] py-8 text-center font-mono text-xs text-[var(--text-muted)]">
+    © 2026 Mohammad Moeen Jan · Chemical Engineering Portfolio · AUM Kuwait
+  </footer>
+
+  <!-- ================= JAVASCRIPT ================= -->
+  <script>
+    const CONFIG = {
+      EMAIL: "mohammadmoeenjan@gmail.com",
+      PHONE: "+96598518824",
+      LINKEDIN_URL: "https://linkedin.com/in/",
+      DWSIM_FILES: {
+        ethanolWater: "files/ethanol-water-flash.dwxmz",
+        hydrocarbonFlash: "files/hydrocarbon-c1-c10-flash.dwxmz"
+      }
+    };
+
+    (function () {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* Wire DWSIM Download Links from CONFIG */
+      const dlEthanol = document.getElementById('dlEthanolBtn');
+      const dlHydro = document.getElementById('dlHydrocarbonBtn');
+      if (dlEthanol) dlEthanol.href = CONFIG.DWSIM_FILES.ethanolWater;
+      if (dlHydro) dlHydro.href = CONFIG.DWSIM_FILES.hydrocarbonFlash;
+
+      /* Populate Contact Links from CONFIG */
+      const emailLink = document.getElementById('emailLink');
+      const phoneLink = document.getElementById('phoneLink');
+      const waLink = document.getElementById('waLink');
+      const linkedinBtn = document.getElementById('linkedinBtn');
+      emailLink.href = `mailto:${CONFIG.EMAIL}`;
+      emailLink.textContent = CONFIG.EMAIL;
+      phoneLink.href = `tel:${CONFIG.PHONE}`;
+      phoneLink.textContent = CONFIG.PHONE;
+      waLink.href = `https://wa.me/${CONFIG.PHONE.replace('+', '')}`;
+      linkedinBtn.href = CONFIG.LINKEDIN_URL;
+
+      /* Toast Helper */
+      const toastEl = document.getElementById('toast');
+      const toastMsg = document.getElementById('toastMsg');
+      let toastTimer;
+      function showToast(msg) {
+        toastMsg.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
+      }
+
+      document.querySelectorAll('[data-copy-target]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = btn.getAttribute('data-copy-target') === 'email' ? CONFIG.EMAIL : CONFIG.PHONE;
+          const label = btn.getAttribute('data-copy-target') === 'email' ? 'Email copied' : 'Phone copied';
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(val).catch(() => {});
+            }
+            const ta = document.createElement('textarea');
+            ta.value = val;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.left = '-9999px';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showToast(label);
+          } catch (err) {
+            showToast(val);
+          }
+        });
+      });
+
+      /* Scroll Progress, Mobile Drawer & Theme Toggle */
+      const scrollProgress = document.getElementById('scrollProgress');
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileDrawer = document.getElementById('mobileDrawer');
+      const themeToggle = document.getElementById('themeToggle');
+
+      window.addEventListener('scroll', () => {
+        const doc = document.documentElement;
+        const max = Math.max(1, doc.scrollHeight - doc.clientHeight);
+        if (scrollProgress) scrollProgress.style.width = `${(window.scrollY / max) * 100}%`;
+      }, { passive: true });
+
+      if (mobileMenuBtn && mobileDrawer) {
+        mobileMenuBtn.addEventListener('click', () => {
+          const open = mobileDrawer.classList.toggle('hidden') === false;
+          mobileMenuBtn.setAttribute('aria-expanded', String(open));
+        });
+        mobileDrawer.querySelectorAll('.mobile-link').forEach((link) => {
+          link.addEventListener('click', () => {
+            mobileDrawer.classList.add('hidden');
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      if (themeToggle) {
+        themeToggle.addEventListener('click', () => {
+          const applyTheme = () => {
+            const isDark = document.documentElement.classList.toggle('dark');
+            try { localStorage.setItem('moeen-portfolio-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+          };
+          if (document.startViewTransition && !reducedMotion) {
+            document.startViewTransition(applyTheme);
+          } else {
+            applyTheme();
+          }
+        });
+      }
+
+      /* Cursor-Reactive Moving Molecular Background & Ambient Aura */
+      const canvas = document.getElementById('molecularCanvas');
+      const mouse = { x: window.innerWidth * 0.5, y: window.innerHeight * 0.35, active: false };
+      let smoothPx = 0, smoothPy = 0;
+
+      window.addEventListener('pointermove', (e) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+        mouse.active = true;
+        document.documentElement.style.setProperty('--cursor-x', `${e.clientX}px`);
+        document.documentElement.style.setProperty('--cursor-y', `${e.clientY}px`);
+      }, { passive: true });
+      window.addEventListener('pointerleave', () => { mouse.active = false; });
+
+      if (canvas && !reducedMotion) {
+        const ctx = canvas.getContext('2d');
+        let w = 0, h = 0;
+        const nodes = [];
+        function resize() {
+          w = canvas.width = window.innerWidth;
+          h = canvas.height = window.innerHeight;
+        }
+        resize();
+        window.addEventListener('resize', resize);
+        for (let i = 0; i < 48; i++) {
+          nodes.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            vx: (Math.random() - 0.5) * 0.45,
+            vy: (Math.random() - 0.5) * 0.45,
+            r: Math.random() * 1.9 + 1.1,
+            depth: 0.4 + Math.random() * 0.9
+          });
+        }
+        (function loop() {
+          ctx.clearRect(0, 0, w, h);
+          const targetPx = (mouse.x / Math.max(w, 1) - 0.5) * 34;
+          const targetPy = (mouse.y / Math.max(h, 1) - 0.5) * 34;
+          smoothPx += (targetPx - smoothPx) * 0.06;
+          smoothPy += (targetPy - smoothPy) * 0.06;
+          document.documentElement.style.setProperty('--bg-px', `${smoothPx.toFixed(1)}px`);
+          document.documentElement.style.setProperty('--bg-py', `${smoothPy.toFixed(1)}px`);
+
+          const isDark = document.documentElement.classList.contains('dark');
+          const c = isDark ? '6,182,212' : '8,145,178';
+          const eCol = isDark ? '16,185,129' : '5,150,105';
+
+          for (let i = 0; i < nodes.length; i++) {
+            const n = nodes[i];
+            n.x += n.vx; n.y += n.vy;
+
+            // Gentle repulsion/drift away from cursor
+            if (mouse.active) {
+              const dx = n.x - mouse.x, dy = n.y - mouse.y;
+              const dist = Math.hypot(dx, dy);
+              if (dist < 150 && dist > 1) {
+                const force = (1 - dist / 150) * 0.35;
+                n.x += (dx / dist) * force;
+                n.y += (dy / dist) * force;
+              }
+            }
+
+            if (n.x < 0 || n.x > w) n.vx *= -1;
+            if (n.y < 0 || n.y > h) n.vy *= -1;
+            const nx = n.x - smoothPx * n.depth * 0.65;
+            const ny = n.y - smoothPy * n.depth * 0.65;
+
+            ctx.beginPath(); ctx.arc(nx, ny, n.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(${c},0.6)`; ctx.fill();
+
+            // Glowing line toward nearby cursor
+            if (mouse.active) {
+              const md = Math.hypot(nx - mouse.x, ny - mouse.y);
+              if (md < 180) {
+                ctx.beginPath(); ctx.moveTo(nx, ny); ctx.lineTo(mouse.x, mouse.y);
+                ctx.strokeStyle = `rgba(${eCol},${(1 - md / 180) * 0.42})`;
+                ctx.lineWidth = 1.15; ctx.stroke();
+              }
+            }
+
+            for (let j = i + 1; j < nodes.length; j++) {
+              const m = nodes[j];
+              const mx = m.x - smoothPx * m.depth * 0.65;
+              const my = m.y - smoothPy * m.depth * 0.65;
+              const d = Math.hypot(nx - mx, ny - my);
+              if (d < 135) {
+                ctx.beginPath(); ctx.moveTo(nx, ny); ctx.lineTo(mx, my);
+                ctx.strokeStyle = `rgba(${c},${(1 - d / 135) * 0.24})`; ctx.lineWidth = 1; ctx.stroke();
+              }
+            }
+          }
+          requestAnimationFrame(loop);
+        })();
+      }
+
+      /* 3D Tilt & Spotlight Cards */
+      document.querySelectorAll('.spotlight-card').forEach((card) => {
+        card.addEventListener('mousemove', (e) => {
+          const r = card.getBoundingClientRect();
+          const x = e.clientX - r.left, y = e.clientY - r.top;
+          card.style.setProperty('--mx', x + 'px');
+          card.style.setProperty('--my', y + 'px');
+          if (card.classList.contains('tilt-card') && !reducedMotion) {
+            const ry = ((x / r.width) - 0.5) * 4.5;
+            const rx = -((y / r.height) - 0.5) * 4.5;
+            card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+          }
+        });
+        card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+      });
+
+      /* Reveal & KPI Counters */
+      const io = new IntersectionObserver((es) => {
+        es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+      /* Plain-Language vs Technical Toggle */
+      const modeThumb = document.getElementById('modeThumb');
+      const modeBtns = document.querySelectorAll('.mode-btn');
+      modeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const m = btn.getAttribute('data-mode');
+          modeThumb.style.transform = m === 'plain' ? 'translateX(0)' : 'translateX(calc(100% + 4px))';
+          modeBtns.forEach((b) => {
+            b.classList.toggle('text-slate-950', b === btn);
+            b.classList.toggle('text-[var(--text-muted)]', b !== btn);
+          });
+          document.querySelectorAll('.mode-plain').forEach((el) => el.classList.toggle('hidden', m !== 'plain'));
+          document.querySelectorAll('.mode-technical').forEach((el) => el.classList.toggle('hidden', m !== 'technical'));
+        });
+      });
+
+      /* Credentials Filter */
+      document.querySelectorAll('.cred-filter').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const f = btn.getAttribute('data-filter');
+          document.querySelectorAll('.cred-filter').forEach((b) => {
+            const active = b === btn;
+            b.className = active
+              ? 'cred-filter px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold bg-cyan-500 text-slate-950'
+              : 'cred-filter px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--text-muted)]';
+          });
+          document.querySelectorAll('.cred-item').forEach((it) => {
+            it.classList.toggle('hidden', !(f === 'all' || it.getAttribute('data-cat') === f));
+          });
+        });
+      });
+
+      /* =====================================================================
+         TEAM WILDCARD 4-STAGE HYDROGEN CHEM-E-CAR SIMULATION (STEP-BY-STEP)
+         ===================================================================== */
+      const carGroup = document.getElementById('simCarGroup');
+      const tankWater = document.getElementById('simTankWater');
+      const h2Pocket = document.getElementById('simH2Pocket');
+      const lowerWater = document.getElementById('simLowerWater');
+      const bubbles = document.getElementById('simBubbles');
+      const flowFill = document.getElementById('flowH2Fill');
+      const flowToCell = document.getElementById('flowH2ToCell');
+      const flowElectric = document.getElementById('flowElectric');
+      const wheels = document.querySelectorAll('.car-wheel');
+      const badge = document.getElementById('carStateBadge');
+      const stageIndicator = document.getElementById('carStageIndicator');
+      const completeBadge = document.getElementById('carCompleteBadge');
+      const stepBtnCar = document.getElementById('carStepBtn');
+      const sTitle = document.getElementById('simStageTitle');
+      const sDesc = document.getElementById('simStageDesc');
+      const telP = document.getElementById('telPressure');
+      const telW = document.getElementById('telWater');
+      const telV = document.getElementById('telVolt');
+      const telD = document.getElementById('telDist');
+
+      let currentStage = 0;
+      let cycleFinished = false;
+
+      function updateCarButtons() {
+        document.querySelectorAll('.car-stage-btn').forEach((b) => {
+          const s = parseInt(b.getAttribute('data-car-stage'), 10);
+          b.classList.toggle('ring-2', s === currentStage);
+          b.classList.toggle('ring-cyan-400/70', s === currentStage);
+        });
+        if (cycleFinished) {
+          stepBtnCar.textContent = '↺ Restart Simulation';
+          stageIndicator.textContent = 'Completed';
+          completeBadge.classList.remove('hidden');
+        } else if (currentStage === 0) {
+          stepBtnCar.textContent = 'Next Stage →';
+          stageIndicator.textContent = 'Ready (0 of 4)';
+          completeBadge.classList.add('hidden');
+        } else if (currentStage < 4) {
+          stepBtnCar.textContent = 'Next Stage →';
+          stageIndicator.textContent = `Stage ${currentStage} of 4`;
+          completeBadge.classList.add('hidden');
+        } else {
+          stepBtnCar.textContent = 'Finish Cycle ✓';
+          stageIndicator.textContent = 'Stage 4 of 4';
+          completeBadge.classList.add('hidden');
+        }
+      }
+
+      function setCarStage(stage) {
+        currentStage = stage;
+        cycleFinished = false;
+        if (stage === 0) {
+          carGroup.style.transform = 'translateX(0px)';
+          tankWater.setAttribute('y', '58'); tankWater.setAttribute('height', '72');
+          h2Pocket.setAttribute('height', '10');
+          lowerWater.setAttribute('y', '164'); lowerWater.setAttribute('height', '8');
+          bubbles.setAttribute('opacity', '0');
+          [flowFill, flowToCell, flowElectric].forEach((f) => f.classList.add('flow-paused'));
+          wheels.forEach((w) => w.classList.add('wheel-stopped'));
+          badge.textContent = 'IDLE — Ready to Fill';
+          sTitle.textContent = 'Click "Next Stage →" to step through the cycle at your own pace.';
+          sDesc.textContent = 'No separate stopping chemical is used — as hydrogen is consumed, water returns back into the tank and passively shuts off the H₂ supply to stop the car.';
+          telP.textContent = '0.0 bar'; telW.textContent = '95%'; telV.textContent = '0.00 V'; telD.textContent = '0.0 m';
+        } else if (stage === 1) {
+          carGroup.style.transform = 'translateX(0px)';
+          tankWater.setAttribute('y', '66'); tankWater.setAttribute('height', '64');
+          h2Pocket.setAttribute('height', '22');
+          lowerWater.setAttribute('y', '158'); lowerWater.setAttribute('height', '14');
+          bubbles.setAttribute('opacity', '1');
+          flowFill.classList.remove('flow-paused');
+          flowToCell.classList.add('flow-paused');
+          flowElectric.classList.add('flow-paused');
+          wheels.forEach((w) => w.classList.add('wheel-stopped'));
+          badge.textContent = 'STAGE 1 — Filling H₂';
+          sTitle.textContent = 'Stage 1: H₂ Generation / Filling (HYDROSTIK)';
+          sDesc.textContent = 'Hydrogen gas flows from the metal-hydride stick through silicone tubing into the clear upper chamber, forming rising H₂ bubbles.';
+          telP.textContent = '0.8 bar'; telW.textContent = '78%'; telV.textContent = '0.00 V'; telD.textContent = '0.0 m';
+        } else if (stage === 2) {
+          tankWater.setAttribute('y', '94'); tankWater.setAttribute('height', '36');
+          h2Pocket.setAttribute('height', '48');
+          lowerWater.setAttribute('y', '146'); lowerWater.setAttribute('height', '26');
+          bubbles.setAttribute('opacity', '0.75');
+          flowFill.classList.remove('flow-paused');
+          flowToCell.classList.add('flow-paused');
+          flowElectric.classList.add('flow-paused');
+          wheels.forEach((w) => w.classList.add('wheel-stopped'));
+          badge.textContent = 'STAGE 2 — Water Displaced';
+          sTitle.textContent = 'Stage 2: Water Displacement';
+          sDesc.textContent = 'As H₂ fills the upper tank, water is pushed down into the lower reservoir — priming the exact volume for the run.';
+          telP.textContent = '1.5 bar'; telW.textContent = '42%'; telV.textContent = '0.00 V'; telD.textContent = '0.0 m';
+        } else if (stage === 3) {
+          tankWater.setAttribute('y', '78'); tankWater.setAttribute('height', '52');
+          h2Pocket.setAttribute('height', '32');
+          lowerWater.setAttribute('y', '154'); lowerWater.setAttribute('height', '18');
+          bubbles.setAttribute('opacity', '0.5');
+          flowFill.classList.add('flow-paused');
+          flowToCell.classList.remove('flow-paused');
+          flowElectric.classList.remove('flow-paused');
+          wheels.forEach((w) => w.classList.remove('wheel-stopped'));
+          carGroup.style.transform = 'translateX(440px)';
+          badge.textContent = 'STAGE 3 — Driving on H₂';
+          sTitle.textContent = 'Stage 3: Run & Propulsion';
+          sDesc.textContent = 'Hydrogen enters the PEM fuel cell, generating electrical pulses to spin the yellow wheels and move the car smoothly across the track.';
+          telP.textContent = '1.1 bar'; telW.textContent = '62%'; telV.textContent = '1.85 V'; telD.textContent = '14.5 m';
+        } else if (stage === 4) {
+          tankWater.setAttribute('y', '54'); tankWater.setAttribute('height', '76');
+          h2Pocket.setAttribute('height', '8');
+          lowerWater.setAttribute('y', '165'); lowerWater.setAttribute('height', '7');
+          bubbles.setAttribute('opacity', '0');
+          [flowFill, flowToCell, flowElectric].forEach((f) => f.classList.add('flow-paused'));
+          wheels.forEach((w) => w.classList.add('wheel-stopped'));
+          carGroup.style.transform = 'translateX(475px)';
+          badge.textContent = 'STAGE 4 — Stopped Passively';
+          sTitle.textContent = 'Stage 4: Passive Water-Return Stop';
+          sDesc.textContent = 'As H₂ is consumed, water returns back into the tank and cuts off the H₂ flow. Fuel cell voltage drops to 0 V and the car stops at the target line.';
+          telP.textContent = '0.0 bar'; telW.textContent = '98%'; telV.textContent = '0.00 V'; telD.textContent = '15.0 m';
+        }
+        updateCarButtons();
+      }
+
+      document.querySelectorAll('.car-stage-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          setCarStage(parseInt(btn.getAttribute('data-car-stage'), 10));
+        });
+      });
+
+      document.getElementById('carResetBtn').addEventListener('click', () => {
+        setCarStage(0);
+      });
+
+      stepBtnCar.addEventListener('click', () => {
+        if (cycleFinished) {
+          setCarStage(0);
+        } else if (currentStage < 4) {
+          setCarStage(currentStage + 1);
+        } else {
+          cycleFinished = true;
+          updateCarButtons();
+          showToast('Cycle Complete — Car Stopped Passively via Water Return');
+        }
+      });
+
+      updateCarButtons();
+
+      /* =====================================================================
+         TYRE-TO-TILE PIEZOELECTRIC SIMULATOR
+         ===================================================================== */
+      const tilePad = document.getElementById('simTilePad');
+      const stepBtn = document.getElementById('stepTileBtn');
+      const autoBtn = document.getElementById('autoWalkBtn');
+      const ripple = document.getElementById('piezoRipple');
+      const ledBulb = document.getElementById('simLedBulb');
+      const pulses = [document.getElementById('tilePulse1'), document.getElementById('tilePulse2'), document.getElementById('tilePulse3')];
+      const stepsEl = document.getElementById('tileSteps');
+      const peakVEl = document.getElementById('tilePeakV');
+      const energyEl = document.getElementById('tileEnergy');
+      const waveBarsEl = document.getElementById('waveBars');
+
+      let steps = 0, totalEnergy = 0, autoTimer = null;
+      const barHistory = new Array(16).fill(10);
+
+      function renderWaveBars() {
+        waveBarsEl.innerHTML = barHistory.map((h, i) => `
+          <div class="flex-1 rounded-t transition-all duration-150" style="height:${h}%; background:${h > 50 ? '#10b981' : h > 25 ? '#06b6d4' : '#334155'};"></div>
+        `).join('');
+      }
+      renderWaveBars();
+
+      function triggerStep() {
+        steps++;
+        const v = +(3.4 + Math.random() * 1.4).toFixed(1);
+        const e = +(1.2 + Math.random() * 0.6).toFixed(1);
+        totalEnergy = +(totalEnergy + e).toFixed(1);
+
+        stepsEl.textContent = String(steps);
+        peakVEl.textContent = v + ' V';
+        energyEl.textContent = totalEnergy + ' mJ';
+
+        barHistory.shift();
+        barHistory.push(Math.min(100, Math.round((v / 5) * 100)));
+        renderWaveBars();
+
+        tilePad.classList.add('tile-depressed');
+        ledBulb.classList.add('led-glow');
+        ripple.classList.remove('active');
+        void ripple.offsetWidth;
+        ripple.classList.add('active');
+        pulses.forEach((p) => p.classList.remove('flow-paused'));
+
+        setTimeout(() => {
+          tilePad.classList.remove('tile-depressed');
+          ledBulb.classList.remove('led-glow');
+          pulses.forEach((p) => p.classList.add('flow-paused'));
+          peakVEl.textContent = '0.0 V';
+        }, 420);
+      }
+
+      stepBtn.addEventListener('click', triggerStep);
+      tilePad.addEventListener('click', triggerStep);
+      window.addEventListener('keydown', (e) => {
+        if (e.code === 'Space' && document.activeElement.tagName !== 'BUTTON') {
+          e.preventDefault();
+          triggerStep();
+        }
+      });
+
+      autoBtn.addEventListener('click', () => {
+        if (autoTimer) {
+          clearInterval(autoTimer);
+          autoTimer = null;
+          autoBtn.textContent = 'Auto-Walk: OFF';
+        } else {
+          triggerStep();
+          autoTimer = setInterval(triggerStep, 950);
+          autoBtn.textContent = 'Auto-Walk: ON';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
