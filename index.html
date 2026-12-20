@@ -747,7 +747,7 @@
             </div>
 
             <div class="mt-5 pt-4 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-3">
-              <a id="dlHydrocarbonBtn" href="files/hydrocarbon-c1-c10-flash.dwxmz" download title="Requires free DWSIM software to open" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 font-mono text-xs font-semibold transition-colors">
+              <a id="dlHydrocarbonBtn" href="files/hydrocarbon-c1-c10-flash.dwxmz" download="hydrocarbon-c1-c10-flash.dwxmz" title="Requires free DWSIM software to open" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 font-mono text-xs font-semibold transition-colors">
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
                 Download .dwxmz File
               </a>
@@ -803,7 +803,7 @@
             </div>
 
             <div class="mt-5 pt-4 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-3">
-              <a id="dlEthanolBtn" href="files/ethanol-water-flash.dwxmz" download title="Requires free DWSIM software to open" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/40 text-cyan-300 font-mono text-xs font-semibold transition-colors">
+              <a id="dlEthanolBtn" href="files/ethanol-water-flash.dwxmz" download="ethanol-water-flash.dwxmz" title="Requires free DWSIM software to open" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/40 text-cyan-300 font-mono text-xs font-semibold transition-colors">
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
                 Download .dwxmz File
               </a>
@@ -813,7 +813,7 @@
         </div>
 
         <p class="mt-5 text-center font-mono text-[11px] text-[var(--text-muted)]">
-          How to open / GitHub Files: Upload your exported <code class="text-cyan-400">.dwxmz</code> flowsheets to the <code class="text-cyan-400">files/</code> folder on GitHub Pages so visitors can download and inspect them directly in DWSIM.
+          How to open / GitHub Files: Your exported <code class="text-cyan-400">.dwxmz</code> flowsheets in <code class="text-cyan-400">files/</code> download directly on GitHub Pages so visitors can inspect them in DWSIM.
         </p>
       </div>
     </section>
@@ -966,11 +966,17 @@
     (function () {
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      /* Wire DWSIM Download Links from CONFIG */
+      /* Wire DWSIM Download Links Directly to Uploaded Files */
       const dlEthanol = document.getElementById('dlEthanolBtn');
       const dlHydro = document.getElementById('dlHydrocarbonBtn');
-      if (dlEthanol) dlEthanol.href = CONFIG.DWSIM_FILES.ethanolWater;
-      if (dlHydro) dlHydro.href = CONFIG.DWSIM_FILES.hydrocarbonFlash;
+      if (dlEthanol) {
+        dlEthanol.href = CONFIG.DWSIM_FILES.ethanolWater;
+        dlEthanol.setAttribute('download', 'ethanol-water-flash.dwxmz');
+      }
+      if (dlHydro) {
+        dlHydro.href = CONFIG.DWSIM_FILES.hydrocarbonFlash;
+        dlHydro.setAttribute('download', 'hydrocarbon-c1-c10-flash.dwxmz');
+      }
 
       /* Populate Contact Links from CONFIG */
       const emailLink = document.getElementById('emailLink');
@@ -1109,7 +1115,6 @@
             const n = nodes[i];
             n.x += n.vx; n.y += n.vy;
 
-            // Gentle repulsion/drift away from cursor
             if (mouse.active) {
               const dx = n.x - mouse.x, dy = n.y - mouse.y;
               const dist = Math.hypot(dx, dy);
@@ -1128,7 +1133,6 @@
             ctx.beginPath(); ctx.arc(nx, ny, n.r, 0, Math.PI * 2);
             ctx.fillStyle = `rgba(${c},0.6)`; ctx.fill();
 
-            // Glowing line toward nearby cursor
             if (mouse.active) {
               const md = Math.hypot(nx - mouse.x, ny - mouse.y);
               if (md < 180) {
