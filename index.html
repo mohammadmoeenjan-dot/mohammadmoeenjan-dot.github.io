@@ -278,6 +278,159 @@
       100% { opacity: 0; transform: scale(1.9); }
     }
 
+    /* Interactive DWSIM Stage-by-Stage Animations */
+    .dwsim-unit {
+      transition: opacity 0.38s ease, filter 0.38s ease;
+    }
+    .dwsim-dim { opacity: 0.22; }
+    .dwsim-soft { opacity: 0.62; }
+    .dwsim-full { opacity: 1; }
+    .dwsim-active-amber {
+      opacity: 1 !important;
+      filter: drop-shadow(0 0 9px rgba(245, 158, 11, 0.78));
+    }
+    .dwsim-active-cyan {
+      opacity: 1 !important;
+      filter: drop-shadow(0 0 9px rgba(6, 182, 212, 0.8));
+    }
+    .dwsim-active-emerald {
+      opacity: 1 !important;
+      filter: drop-shadow(0 0 9px rgba(16, 185, 129, 0.82));
+    }
+
+    .flow-fast {
+      stroke-dasharray: 8 6;
+      animation: flowMove 0.6s linear infinite;
+    }
+
+    .dwsim-liquid {
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .bubble-fast .bubble-rise {
+      animation-duration: 0.72s !important;
+    }
+
+    .dwsim-dots {
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .dwsim-dots.dots-on { opacity: 1; }
+    .dwsim-dot-right {
+      animation: dwsimMoveRight 1.35s linear infinite;
+    }
+    .dwsim-dot-right.delay { animation-delay: 0.68s; }
+    .dwsim-dot-top {
+      animation: dwsimMoveTop 1.45s linear infinite;
+    }
+    .dwsim-dot-top.delay { animation-delay: 0.72s; }
+    .dwsim-dot-bot {
+      animation: dwsimMoveBot 1.6s linear infinite;
+    }
+    .dwsim-dot-bot.delay { animation-delay: 0.8s; }
+    @keyframes dwsimMoveRight {
+      0% { transform: translateX(0); opacity: 0; }
+      14% { opacity: 1; }
+      86% { opacity: 1; }
+      100% { transform: translateX(var(--dx, 90px)); opacity: 0; }
+    }
+    @keyframes dwsimMoveTop {
+      0% { transform: translate(0, 0); opacity: 0; }
+      10% { opacity: 1; }
+      22% { transform: translate(0, var(--dy-top, -14px)); }
+      88% { opacity: 1; }
+      100% { transform: translate(var(--dx-out, 87px), var(--dy-top, -14px)); opacity: 0; }
+    }
+    @keyframes dwsimMoveBot {
+      0% { transform: translate(0, 0); opacity: 0; }
+      10% { opacity: 1; }
+      22% { transform: translate(0, var(--dy-bot, 14px)); }
+      88% { opacity: 1; }
+      100% { transform: translate(var(--dx-out, 87px), var(--dy-bot, 14px)); opacity: 0; }
+    }
+
+    .valve-group {
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .valve-active {
+      animation: valveThrottle 0.9s ease-in-out infinite;
+    }
+    @keyframes valveThrottle {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.09); }
+    }
+
+    .jt-ring {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .jt-ring-active {
+      animation: jtExpand 1.3s ease-out infinite;
+    }
+    .jt-ring-active.r2 { animation-delay: 0.65s; }
+    @keyframes jtExpand {
+      0% { opacity: 0.9; transform: scale(0.45); }
+      100% { opacity: 0; transform: scale(2.15); }
+    }
+
+    .heater-active {
+      fill: #451a03 !important;
+      stroke: #fbbf24 !important;
+      animation: heaterBoost 0.85s ease-in-out infinite;
+    }
+    @keyframes heaterBoost {
+      0%, 100% { filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.6)); }
+      50% { filter: drop-shadow(0 0 18px rgba(251, 191, 36, 0.95)); }
+    }
+
+    .heat-waves {
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+    .heat-waves-active { opacity: 1; }
+    .heat-waves-active path {
+      animation: heatRise 1.15s ease-in-out infinite;
+    }
+    .heat-waves-active path:nth-child(2) { animation-delay: 0.28s; }
+    .heat-waves-active path:nth-child(3) { animation-delay: 0.56s; }
+    @keyframes heatRise {
+      0% { transform: translateY(4px); opacity: 0; }
+      40% { opacity: 1; }
+      100% { transform: translateY(-9px); opacity: 0; }
+    }
+
+    .dwsim-stage-card {
+      transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
+    }
+    .dwsim-param-tile {
+      transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    /* Animated pop-up stage info box & subtle frost sparkles */
+    .dwsim-info-box {
+      transition: border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .dwsim-info-pop {
+      animation: dwsimInfoPop 0.38s var(--ease-out-expo) both;
+    }
+    @keyframes dwsimInfoPop {
+      0% { opacity: 0; transform: translateY(10px) scale(0.985); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .jt-spark {
+      opacity: 0;
+    }
+    .jt-spark-active {
+      animation: jtSparkle 1.25s ease-in-out infinite;
+    }
+    .jt-spark-active.s2 { animation-delay: 0.4s; }
+    .jt-spark-active.s3 { animation-delay: 0.8s; }
+    @keyframes jtSparkle {
+      0%, 100% { opacity: 0; transform: translateY(0); }
+      45% { opacity: 0.95; transform: translateY(-4px); }
+    }
+
     /* Toast */
     #toast {
       position: fixed;
@@ -314,7 +467,7 @@
   <canvas id="molecularCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-75 dark:opacity-65" aria-hidden="true"></canvas>
   <div id="scrollProgress" aria-hidden="true"></div>
 
-  <!-- Toast -->
+  <!-- Toast Notification -->
   <div id="toast" class="px-4 py-2.5 rounded-xl bg-slate-950/95 border border-cyan-500/45 text-slate-100 font-mono text-xs shadow-2xl backdrop-blur-md flex items-center gap-2">
     <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
     <span id="toastMsg">Copied!</span>
@@ -696,58 +849,166 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="space-y-10">
           <!-- DWSIM 1: C1–C10 Hydrocarbon Flash Separator -->
-          <article class="glass-card spotlight-card tilt-card rounded-2xl p-6 reveal">
-            <div class="flex items-start justify-between gap-3">
+          <article class="glass-card spotlight-card rounded-2xl p-5 sm:p-7 reveal border-amber-500/25">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <span class="font-mono text-[11px] uppercase tracking-wider text-amber-500">Simulation 01 · Refinery Stabilization</span>
-                <h3 class="mt-1 font-display font-bold text-xl">6-Component Hydrocarbon Flash Separator</h3>
+                <h3 class="mt-1 font-display font-bold text-2xl leading-snug">6-Component Hydrocarbon Flash Separator</h3>
               </div>
-              <span class="shrink-0 px-2.5 py-1 rounded-full text-[11px] font-mono bg-amber-500/15 text-amber-400 border border-amber-500/30">Peng-Robinson</span>
+              <span class="self-start sm:self-auto shrink-0 px-3 py-1 rounded-full text-xs font-mono font-semibold bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30">Peng-Robinson</span>
             </div>
 
-            <div class="mt-5 rounded-xl border border-[var(--border)] bg-[#060a13] p-3.5 overflow-x-auto">
-              <svg viewBox="0 0 460 148" class="w-full min-w-[350px] h-auto">
-                <line x1="12" y1="76" x2="118" y2="76" stroke="#f59e0b" stroke-width="2.5" />
-                <line x1="12" y1="76" x2="118" y2="76" stroke="#fde68a" stroke-width="1.6" class="flow-dash" />
-                <text x="14" y="62" fill="#fde68a" font-family="JetBrains Mono, monospace" font-size="9">C1–C10 Feed</text>
-                <text x="14" y="92" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="8">20 bar</text>
+            <!-- Interactive Animated PFD Box -->
+            <div class="mt-5 rounded-2xl border border-[var(--border)] bg-[#060a13] overflow-hidden">
+              <!-- Live Mini SCADA HUD -->
+              <div class="px-4 py-2.5 border-b border-slate-800/80 flex items-center justify-between gap-2 font-mono text-[10px] sm:text-[11px]">
+                <span id="hcStateBadge" aria-live="polite" class="inline-flex items-center gap-2 text-amber-300 font-semibold truncate">
+                  <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse shrink-0"></span>
+                  OVERVIEW · Steady State
+                </span>
+                <span id="hcLiveReadout" class="shrink-0 px-2.5 py-0.5 rounded-md bg-slate-900/90 border border-slate-700/70 text-slate-300">20 bar → 1 atm</span>
+              </div>
 
-                <polygon points="122,60 122,92 146,76" fill="#0f172a" stroke="#06b6d4" stroke-width="1.8" />
-                <polygon points="170,60 170,92 146,76" fill="#0f172a" stroke="#06b6d4" stroke-width="1.8" />
-                <line x1="146" y1="76" x2="146" y2="50" stroke="#06b6d4" stroke-width="1.8" />
-                <line x1="136" y1="50" x2="156" y2="50" stroke="#06b6d4" stroke-width="2" />
-                <text x="146" y="110" text-anchor="middle" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="8">20→1 atm</text>
+              <div class="p-3 sm:p-5 overflow-x-auto">
+                <svg id="hcSvg" viewBox="0 0 760 180" class="w-full min-w-[540px] h-auto" role="img" aria-label="Interactive process flow diagram for 6-component hydrocarbon flash separator">
+                  <defs>
+                    <clipPath id="hcDrumClip">
+                      <rect x="424" y="38" width="66" height="100" rx="31" />
+                    </clipPath>
+                  </defs>
 
-                <line x1="170" y1="76" x2="238" y2="76" stroke="#06b6d4" stroke-width="2.5" />
-                <line x1="170" y1="76" x2="238" y2="76" stroke="#cffafe" stroke-width="1.6" class="flow-dash" />
+                  <!-- Stage 1: Pressurized C1–C10 Feed -->
+                  <g id="hcUnitFeed" class="dwsim-unit dwsim-full">
+                    <line x1="24" y1="88" x2="186" y2="88" stroke="#f59e0b" stroke-width="3" />
+                    <line id="hcFlowFeed" x1="24" y1="88" x2="186" y2="88" stroke="#fde68a" stroke-width="1.8" class="flow-dash" />
+                    <polygon points="195,88 184,82.5 184,93.5" fill="#fbbf24" />
+                    <g id="hcDotsFeed" class="dwsim-dots dots-on" style="--dx: 162px;">
+                      <circle cx="24" cy="88" r="3.2" fill="#fef08a" class="dwsim-dot-right" />
+                      <circle cx="24" cy="88" r="2.7" fill="#fbbf24" class="dwsim-dot-right delay" />
+                    </g>
+                    <text x="26" y="68" fill="#fde68a" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">C1–C10 Feed</text>
+                    <text x="26" y="109" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="9.5">20 bar · C1 to C10</text>
+                  </g>
 
-                <rect x="242" y="30" width="54" height="92" rx="26" fill="#0f172a" stroke="#06b6d4" stroke-width="2" />
-                <path d="M244,82 L294,82 L294,96 A24,24 0 0,1 270,120 L268,120 A24,24 0 0,1 244,96 Z" fill="#f59e0b" fill-opacity="0.38" />
-                <circle cx="261" cy="66" r="2" fill="#22d3ee" class="bubble-rise" />
-                <circle cx="276" cy="72" r="1.6" fill="#10b981" class="bubble-rise b2" />
-                <text x="269" y="104" text-anchor="middle" fill="#fde68a" font-family="JetBrains Mono, monospace" font-size="7.5">~14.7°C</text>
+                  <!-- Stage 2: Pressure-Drop Valve & Mid Stream -->
+                  <g id="hcUnitValve" class="dwsim-unit dwsim-full">
+                    <!-- Joule-Thomson cooling mist rings -->
+                    <circle id="hcJtRing1" cx="232" cy="88" r="18" fill="none" stroke="#22d3ee" stroke-width="2.2" class="jt-ring" />
+                    <circle id="hcJtRing2" cx="232" cy="88" r="18" fill="none" stroke="#67e8f9" stroke-width="1.5" class="jt-ring r2" />
+                    <!-- Subtle cooling frost sparkles -->
+                    <circle id="hcFrost1" cx="212" cy="58" r="2" fill="#a5f3fc" class="jt-spark" />
+                    <circle id="hcFrost2" cx="254" cy="62" r="1.8" fill="#67e8f9" class="jt-spark s2" />
+                    <circle id="hcFrost3" cx="234" cy="114" r="1.9" fill="#cffafe" class="jt-spark s3" />
 
-                <path d="M269,30 L269,16 L356,16" fill="none" stroke="#06b6d4" stroke-width="2.2" />
-                <path d="M269,30 L269,16 L356,16" fill="none" stroke="#cffafe" stroke-width="1.5" class="flow-dash" />
-                <text x="364" y="15" fill="#22d3ee" font-family="JetBrains Mono, monospace" font-size="9">Light Gases</text>
-                <text x="364" y="27" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="8">~19 mol% vapor</text>
+                    <g id="hcValveBody" class="valve-group">
+                      <polygon points="198,68 198,108 232,88" fill="#0f172a" stroke="#06b6d4" stroke-width="2.2" />
+                      <polygon points="266,68 266,108 232,88" fill="#0f172a" stroke="#06b6d4" stroke-width="2.2" />
+                      <line x1="232" y1="88" x2="232" y2="55" stroke="#06b6d4" stroke-width="2.1" />
+                      <line x1="218" y1="55" x2="246" y2="55" stroke="#06b6d4" stroke-width="2.5" stroke-linecap="round" />
+                    </g>
+                    <text x="232" y="128" text-anchor="middle" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="9.5">JT Valve · 20→1 atm</text>
 
-                <path d="M269,122 L269,136 L356,136" fill="none" stroke="#f59e0b" stroke-width="2.2" />
-                <path d="M269,122 L269,136 L356,136" fill="none" stroke="#fde68a" stroke-width="1.5" class="flow-dash-slow" />
-                <text x="364" y="134" fill="#fbbf24" font-family="JetBrains Mono, monospace" font-size="9">Stabilized Oil</text>
-                <text x="364" y="146" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="8">Liquid bottoms</text>
-              </svg>
+                    <line id="hcMidPipe" x1="266" y1="88" x2="411" y2="88" stroke="#06b6d4" stroke-width="3" />
+                    <line id="hcFlowMid" x1="266" y1="88" x2="411" y2="88" stroke="#cffafe" stroke-width="1.8" class="flow-dash" />
+                    <polygon points="421,88 410,82.5 410,93.5" fill="#22d3ee" />
+                    <text x="342" y="75" text-anchor="middle" fill="#67e8f9" font-family="JetBrains Mono, monospace" font-size="9">Two-phase mix</text>
+                    <g id="hcDotsMid" class="dwsim-dots dots-on" style="--dx: 145px;">
+                      <circle cx="266" cy="88" r="3" fill="#a5f3fc" class="dwsim-dot-right" />
+                      <circle cx="266" cy="88" r="2.5" fill="#22d3ee" class="dwsim-dot-right delay" />
+                    </g>
+                  </g>
+
+                  <!-- Stage 3: Adiabatic Flash Drum -->
+                  <g id="hcUnitDrum" class="dwsim-unit dwsim-full">
+                    <rect x="422" y="36" width="70" height="104" rx="33" fill="#0f172a" stroke="#06b6d4" stroke-width="2.4" />
+                    <!-- Clipped Dynamic Liquid Oil Level -->
+                    <g clip-path="url(#hcDrumClip)">
+                      <g id="hcLiquidGroup" class="dwsim-liquid" style="transform: translateY(0px);">
+                        <rect x="420" y="90" width="74" height="82" fill="#f59e0b" fill-opacity="0.42" />
+                        <line x1="422" y1="90" x2="492" y2="90" stroke="#fcd34d" stroke-width="1.8" stroke-opacity="0.88" />
+                      </g>
+                      <g id="hcBubbles">
+                        <circle cx="442" cy="78" r="2.5" fill="#22d3ee" class="bubble-rise" />
+                        <circle cx="457" cy="86" r="2.1" fill="#10b981" class="bubble-rise b2" />
+                        <circle cx="472" cy="76" r="2.3" fill="#a5f3fc" class="bubble-rise b3" />
+                      </g>
+                    </g>
+                    <text id="hcDrumTempText" x="457" y="120" text-anchor="middle" fill="#fde68a" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600">~14.7°C</text>
+                  </g>
+
+                  <!-- Stage 4a: Overhead Light Gases -->
+                  <g id="hcUnitTop" class="dwsim-unit dwsim-full">
+                    <path d="M457,36 L457,18 L596,18" fill="none" stroke="#06b6d4" stroke-width="2.6" />
+                    <path id="hcFlowTop" d="M457,36 L457,18 L596,18" fill="none" stroke="#cffafe" stroke-width="1.7" class="flow-dash" />
+                    <polygon points="605,18 594,12.5 594,23.5" fill="#22d3ee" />
+                    <g id="hcDotsTop" class="dwsim-dots dots-on" style="--dx-out: 138px; --dy-top: -18px;">
+                      <circle cx="457" cy="36" r="2.8" fill="#67e8f9" class="dwsim-dot-top" />
+                      <circle cx="457" cy="36" r="2.4" fill="#a5f3fc" class="dwsim-dot-top delay" />
+                    </g>
+                    <text x="615" y="17" fill="#22d3ee" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">Light Gases</text>
+                    <text x="615" y="31" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="9.5">~19 mol% vapor overhead</text>
+                  </g>
+
+                  <!-- Stage 4b: Bottoms Stabilized Oil -->
+                  <g id="hcUnitBot" class="dwsim-unit dwsim-full">
+                    <path d="M457,140 L457,158 L596,158" fill="none" stroke="#f59e0b" stroke-width="2.6" />
+                    <path id="hcFlowBot" d="M457,140 L457,158 L596,158" fill="none" stroke="#fde68a" stroke-width="1.7" class="flow-dash-slow" />
+                    <polygon points="605,158 594,152.5 594,163.5" fill="#fbbf24" />
+                    <g id="hcDotsBot" class="dwsim-dots dots-on" style="--dx-out: 138px; --dy-bot: 18px;">
+                      <circle cx="457" cy="140" r="2.8" fill="#fbbf24" class="dwsim-dot-bot" />
+                      <circle cx="457" cy="140" r="2.4" fill="#fde68a" class="dwsim-dot-bot delay" />
+                    </g>
+                    <text x="615" y="156" fill="#fbbf24" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">Stabilized Oil</text>
+                    <text x="615" y="170" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="9.5">Liquid bottoms product</text>
+                  </g>
+                </svg>
+              </div>
+
+              <!-- Animated Progress Strip -->
+              <div class="h-1 w-full bg-slate-900">
+                <div id="hcProgressBar" class="h-full w-0 bg-gradient-to-r from-amber-500 via-yellow-400 to-cyan-400 transition-all duration-500 ease-out"></div>
+              </div>
             </div>
 
-            <div class="mt-4 text-sm text-[var(--text-muted)] leading-relaxed">
-              <p class="mode-plain">Dropping pressurized crude oil from <strong>20 bar to 1 atm</strong> through a valve naturally releases ~19% light gases and self-cools the mixture down to <strong>~14.7 °C</strong>.</p>
-              <p class="mode-technical hidden font-mono text-xs leading-relaxed">6-component feed (Methane C1 → n-Decane C10) modeled with <strong>Peng-Robinson EOS</strong>. Adiabatic throttling yields ~19 mol% vapor fraction at ~14.7 °C with full mass, energy, and component balance verification.</p>
+            <!-- Dynamic Single Stage Pop-Up Info Box + Live Parameters -->
+            <div class="mt-5 grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+              <div id="hcInfoBox" aria-live="polite" class="dwsim-info-box lg:col-span-8 p-4 rounded-xl border border-[var(--border)] bg-[var(--bg)]/60 flex flex-col justify-center min-h-[126px]">
+                <!-- Populated dynamically per active stage -->
+              </div>
+
+              <div class="lg:col-span-4 grid grid-cols-3 lg:grid-cols-1 gap-2.5 font-mono">
+                <div id="hcParam0" class="dwsim-param-tile px-3 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--bg)]/60 flex flex-col lg:flex-row items-center justify-between gap-1 text-center lg:text-left">
+                  <span class="text-[9px] sm:text-[10px] uppercase tracking-wider text-[var(--text-muted)]">Pressure</span>
+                  <span class="text-[11px] sm:text-xs font-bold text-amber-600 dark:text-amber-400 whitespace-nowrap">20→1 atm</span>
+                </div>
+                <div id="hcParam1" class="dwsim-param-tile px-3 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--bg)]/60 flex flex-col lg:flex-row items-center justify-between gap-1 text-center lg:text-left">
+                  <span class="text-[9px] sm:text-[10px] uppercase tracking-wider text-[var(--text-muted)]">Flash Temp</span>
+                  <span class="text-[11px] sm:text-xs font-bold text-amber-600 dark:text-amber-400 whitespace-nowrap">~14.7 °C</span>
+                </div>
+                <div id="hcParam2" class="dwsim-param-tile px-3 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--bg)]/60 flex flex-col lg:flex-row items-center justify-between gap-1 text-center lg:text-left">
+                  <span class="text-[9px] sm:text-[10px] uppercase tracking-wider text-[var(--text-muted)]">Vapor Yield</span>
+                  <span class="text-[11px] sm:text-xs font-bold text-amber-600 dark:text-amber-400 whitespace-nowrap">~19 mol%</span>
+                </div>
+              </div>
             </div>
 
-            <div class="mt-5 pt-4 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-3">
-              <a id="dlHydrocarbonBtn" href="Hydrocarbon_Flash.dwxmz" download="Hydrocarbon_Flash.dwxmz" title="Requires free DWSIM software to open" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 font-mono text-xs font-semibold transition-colors">
+            <!-- Interactive Stage Controls -->
+            <div class="mt-5 pt-4 border-t border-[var(--border)] flex flex-wrap items-center gap-2">
+              <button type="button" data-hc-stage="1" class="hc-pill px-3 py-2 rounded-lg border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 dark:text-amber-300 font-mono text-xs font-semibold transition-all">1. Feed</button>
+              <button type="button" data-hc-stage="2" class="hc-pill px-3 py-2 rounded-lg border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 dark:text-amber-300 font-mono text-xs font-semibold transition-all">2. Valve Drop</button>
+              <button type="button" data-hc-stage="3" class="hc-pill px-3 py-2 rounded-lg border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 dark:text-amber-300 font-mono text-xs font-semibold transition-all">3. Flash Drum</button>
+              <button type="button" data-hc-stage="4" class="hc-pill px-3 py-2 rounded-lg border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 dark:text-amber-300 font-mono text-xs font-semibold transition-all">4. Outlets</button>
+              <div class="flex-1"></div>
+              <button type="button" id="hcPrevBtn" aria-label="Previous Hydrocarbon stage" class="px-3 py-2.5 rounded-lg border border-[var(--border)] hover:border-amber-400/50 font-mono text-xs transition-colors disabled:opacity-35 disabled:pointer-events-none">←</button>
+              <button type="button" id="hcStepBtn" class="px-5 py-2.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-mono text-xs font-bold shadow-md shadow-amber-500/20 transition-all whitespace-nowrap">Next Stage →</button>
+              <button type="button" id="hcResetBtn" class="px-3.5 py-2.5 rounded-lg border border-[var(--border)] hover:border-amber-400/50 font-mono text-xs transition-colors">Reset</button>
+            </div>
+
+            <!-- Download Footer Bar -->
+            <div class="mt-4 pt-4 border-t border-[var(--border)]/70 flex flex-wrap items-center justify-between gap-3">
+              <a id="dlHydrocarbonBtn" href="Hydrocarbon_Flash.dwxmz" download="Hydrocarbon_Flash.dwxmz" title="Requires free DWSIM software to open" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-600 dark:text-amber-300 font-mono text-xs font-semibold transition-colors">
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
                 Download .dwxmz File
               </a>
@@ -756,54 +1017,160 @@
           </article>
 
           <!-- DWSIM 2: Ethanol-Water Flash Distillation -->
-          <article class="glass-card spotlight-card tilt-card rounded-2xl p-6 reveal">
-            <div class="flex items-start justify-between gap-3">
+          <article class="glass-card spotlight-card rounded-2xl p-5 sm:p-7 reveal border-cyan-500/25">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <span class="font-mono text-[11px] uppercase tracking-wider text-cyan-500">Simulation 02 · Binary VLE</span>
-                <h3 class="mt-1 font-display font-bold text-xl">Ethanol–Water Flash Distillation</h3>
+                <h3 class="mt-1 font-display font-bold text-2xl leading-snug">Ethanol–Water Flash Distillation</h3>
               </div>
-              <span class="shrink-0 px-2.5 py-1 rounded-full text-[11px] font-mono bg-cyan-500/15 text-cyan-400 border border-cyan-500/30">NRTL</span>
+              <span class="self-start sm:self-auto shrink-0 px-3 py-1 rounded-full text-xs font-mono font-semibold bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 border border-cyan-500/30">NRTL</span>
             </div>
 
-            <div class="mt-5 rounded-xl border border-[var(--border)] bg-[#060a13] p-3.5 overflow-x-auto">
-              <svg viewBox="0 0 460 148" class="w-full min-w-[350px] h-auto">
-                <line x1="12" y1="76" x2="114" y2="76" stroke="#06b6d4" stroke-width="2.5" />
-                <line x1="12" y1="76" x2="114" y2="76" stroke="#cffafe" stroke-width="1.6" class="flow-dash" />
-                <text x="14" y="62" fill="#67e8f9" font-family="JetBrains Mono, monospace" font-size="9">50/50 Feed</text>
-                <text x="14" y="92" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="8">300 K</text>
+            <!-- Interactive Animated PFD Box -->
+            <div class="mt-5 rounded-2xl border border-[var(--border)] bg-[#060a13] overflow-hidden">
+              <!-- Live Mini SCADA HUD -->
+              <div class="px-4 py-2.5 border-b border-slate-800/80 flex items-center justify-between gap-2 font-mono text-[10px] sm:text-[11px]">
+                <span id="ewStateBadge" aria-live="polite" class="inline-flex items-center gap-2 text-cyan-300 font-semibold truncate">
+                  <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse shrink-0"></span>
+                  OVERVIEW · Steady State
+                </span>
+                <span id="ewLiveReadout" class="shrink-0 px-2.5 py-0.5 rounded-md bg-slate-900/90 border border-slate-700/70 text-slate-300">300 K → 360 K</span>
+              </div>
 
-                <rect x="118" y="54" width="56" height="44" rx="10" fill="#0f172a" stroke="#f59e0b" stroke-width="1.8" class="pulse-heat" />
-                <text x="146" y="74" text-anchor="middle" fill="#fbbf24" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700">HEATER</text>
-                <text x="146" y="88" text-anchor="middle" fill="#fde68a" font-family="JetBrains Mono, monospace" font-size="8">360 K</text>
+              <div class="p-3 sm:p-5 overflow-x-auto">
+                <svg id="ewSvg" viewBox="0 0 760 180" class="w-full min-w-[540px] h-auto" role="img" aria-label="Interactive process flow diagram for ethanol-water flash distillation">
+                  <defs>
+                    <clipPath id="ewDrumClip">
+                      <rect x="424" y="38" width="66" height="100" rx="31" />
+                    </clipPath>
+                  </defs>
 
-                <line x1="174" y1="76" x2="238" y2="76" stroke="#f59e0b" stroke-width="2.5" />
-                <line x1="174" y1="76" x2="238" y2="76" stroke="#fde68a" stroke-width="1.6" class="flow-dash" />
+                  <!-- Stage 1: Binary 50/50 Feed -->
+                  <g id="ewUnitFeed" class="dwsim-unit dwsim-full">
+                    <line x1="24" y1="88" x2="176" y2="88" stroke="#06b6d4" stroke-width="3" />
+                    <line id="ewFlowFeed" x1="24" y1="88" x2="176" y2="88" stroke="#cffafe" stroke-width="1.8" class="flow-dash" />
+                    <polygon points="186,88 175,82.5 175,93.5" fill="#22d3ee" />
+                    <g id="ewDotsFeed" class="dwsim-dots dots-on" style="--dx: 152px;">
+                      <circle cx="24" cy="88" r="3.2" fill="#a5f3fc" class="dwsim-dot-right" />
+                      <circle cx="24" cy="88" r="2.7" fill="#22d3ee" class="dwsim-dot-right delay" />
+                    </g>
+                    <text x="26" y="68" fill="#67e8f9" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">50/50 Feed</text>
+                    <text x="26" y="109" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="9.5">300 K · Ethanol / Water</text>
+                  </g>
 
-                <rect x="242" y="30" width="54" height="92" rx="26" fill="#0f172a" stroke="#10b981" stroke-width="2" />
-                <path d="M244,82 L294,82 L294,96 A24,24 0 0,1 270,120 L268,120 A24,24 0 0,1 244,96 Z" fill="#06b6d4" fill-opacity="0.32" />
-                <circle cx="261" cy="64" r="2.2" fill="#34d399" class="bubble-rise" />
-                <circle cx="276" cy="70" r="1.8" fill="#67e8f9" class="bubble-rise b2" />
-                <text x="269" y="104" text-anchor="middle" fill="#bae6fd" font-family="JetBrains Mono, monospace" font-size="7.5">Flash</text>
+                  <!-- Stage 2: Thermal Heater & Heated Stream -->
+                  <g id="ewUnitHeater" class="dwsim-unit dwsim-full">
+                    <!-- Rising animated heat waves -->
+                    <g id="ewHeatWaves" class="heat-waves" fill="none" stroke="#fbbf24" stroke-width="1.9" stroke-linecap="round">
+                      <path d="M218,52 Q213,45 218,37" />
+                      <path d="M232,52 Q227,45 232,37" />
+                      <path d="M246,52 Q241,45 246,37" />
+                    </g>
 
-                <path d="M269,30 L269,16 L356,16" fill="none" stroke="#10b981" stroke-width="2.2" />
-                <path d="M269,30 L269,16 L356,16" fill="none" stroke="#a7f3d0" stroke-width="1.5" class="flow-dash" />
-                <text x="364" y="15" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="9">Ethanol-Rich</text>
-                <text x="364" y="27" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="8">Vapor overhead</text>
+                    <rect id="ewHeaterRect" x="190" y="60" width="84" height="56" rx="12" fill="#0f172a" stroke="#f59e0b" stroke-width="2.2" class="pulse-heat" />
+                    <text x="232" y="84" text-anchor="middle" fill="#fbbf24" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">HEATER</text>
+                    <text x="232" y="101" text-anchor="middle" fill="#fde68a" font-family="JetBrains Mono, monospace" font-size="9.5">360 K</text>
+                    <text x="232" y="134" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="9">Partial boil</text>
 
-                <path d="M269,122 L269,136 L356,136" fill="none" stroke="#06b6d4" stroke-width="2.2" />
-                <path d="M269,122 L269,136 L356,136" fill="none" stroke="#cffafe" stroke-width="1.5" class="flow-dash-slow" />
-                <text x="364" y="134" fill="#22d3ee" font-family="JetBrains Mono, monospace" font-size="9">Water-Rich</text>
-                <text x="364" y="146" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="8">Liquid bottoms</text>
-              </svg>
+                    <line id="ewHotPipe" x1="274" y1="88" x2="411" y2="88" stroke="#f59e0b" stroke-width="3" />
+                    <line id="ewFlowMid" x1="274" y1="88" x2="411" y2="88" stroke="#fde68a" stroke-width="1.8" class="flow-dash" />
+                    <polygon points="421,88 410,82.5 410,93.5" fill="#fbbf24" />
+                    <text x="346" y="75" text-anchor="middle" fill="#fde68a" font-family="JetBrains Mono, monospace" font-size="9">Heated feed</text>
+                    <g id="ewDotsMid" class="dwsim-dots dots-on" style="--dx: 137px;">
+                      <circle cx="274" cy="88" r="3" fill="#fef08a" class="dwsim-dot-right" />
+                      <circle cx="274" cy="88" r="2.5" fill="#f59e0b" class="dwsim-dot-right delay" />
+                    </g>
+                  </g>
+
+                  <!-- Stage 3: Single-Stage Flash Vessel -->
+                  <g id="ewUnitDrum" class="dwsim-unit dwsim-full">
+                    <rect x="422" y="36" width="70" height="104" rx="33" fill="#0f172a" stroke="#10b981" stroke-width="2.4" />
+                    <!-- Clipped Dynamic Liquid Level -->
+                    <g clip-path="url(#ewDrumClip)">
+                      <g id="ewLiquidGroup" class="dwsim-liquid" style="transform: translateY(0px);">
+                        <rect x="420" y="90" width="74" height="82" fill="#06b6d4" fill-opacity="0.35" />
+                        <line x1="422" y1="90" x2="492" y2="90" stroke="#67e8f9" stroke-width="1.8" stroke-opacity="0.9" />
+                      </g>
+                      <g id="ewBubbles">
+                        <circle cx="442" cy="78" r="2.5" fill="#34d399" class="bubble-rise" />
+                        <circle cx="457" cy="86" r="2.1" fill="#67e8f9" class="bubble-rise b2" />
+                        <circle cx="472" cy="76" r="2.3" fill="#a7f3d0" class="bubble-rise b3" />
+                      </g>
+                    </g>
+                    <text id="ewDrumTempText" x="457" y="120" text-anchor="middle" fill="#bae6fd" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600">Flash</text>
+                  </g>
+
+                  <!-- Stage 4a: Overhead Ethanol-Rich Vapor -->
+                  <g id="ewUnitTop" class="dwsim-unit dwsim-full">
+                    <path d="M457,36 L457,18 L596,18" fill="none" stroke="#10b981" stroke-width="2.6" />
+                    <path id="ewFlowTop" d="M457,36 L457,18 L596,18" fill="none" stroke="#a7f3d0" stroke-width="1.7" class="flow-dash" />
+                    <polygon points="605,18 594,12.5 594,23.5" fill="#34d399" />
+                    <g id="ewDotsTop" class="dwsim-dots dots-on" style="--dx-out: 138px; --dy-top: -18px;">
+                      <circle cx="457" cy="36" r="2.8" fill="#34d399" class="dwsim-dot-top" />
+                      <circle cx="457" cy="36" r="2.4" fill="#a7f3d0" class="dwsim-dot-top delay" />
+                    </g>
+                    <text x="615" y="17" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">Ethanol-Rich</text>
+                    <text x="615" y="31" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="9.5">Vapor overhead</text>
+                  </g>
+
+                  <!-- Stage 4b: Bottoms Water-Rich Liquid -->
+                  <g id="ewUnitBot" class="dwsim-unit dwsim-full">
+                    <path d="M457,140 L457,158 L596,158" fill="none" stroke="#06b6d4" stroke-width="2.6" />
+                    <path id="ewFlowBot" d="M457,140 L457,158 L596,158" fill="none" stroke="#cffafe" stroke-width="1.7" class="flow-dash-slow" />
+                    <polygon points="605,158 594,152.5 594,163.5" fill="#22d3ee" />
+                    <g id="ewDotsBot" class="dwsim-dots dots-on" style="--dx-out: 138px; --dy-bot: 18px;">
+                      <circle cx="457" cy="140" r="2.8" fill="#22d3ee" class="dwsim-dot-bot" />
+                      <circle cx="457" cy="140" r="2.4" fill="#a5f3fc" class="dwsim-dot-bot delay" />
+                    </g>
+                    <text x="615" y="156" fill="#22d3ee" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">Water-Rich</text>
+                    <text x="615" y="170" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="9.5">Liquid bottoms</text>
+                  </g>
+                </svg>
+              </div>
+
+              <!-- Animated Progress Strip -->
+              <div class="h-1 w-full bg-slate-900">
+                <div id="ewProgressBar" class="h-full w-0 bg-gradient-to-r from-cyan-500 via-emerald-400 to-amber-400 transition-all duration-500 ease-out"></div>
+              </div>
             </div>
 
-            <div class="mt-4 text-sm text-[var(--text-muted)] leading-relaxed">
-              <p class="mode-plain">Heating a <strong>50/50 ethanol–water mix</strong> from <strong>300 K to 360 K</strong> in a single vessel demonstrates partial boiling separation as ethanol concentrates in the vapor.</p>
-              <p class="mode-technical hidden font-mono text-xs leading-relaxed">Single-stage flash distillation in DWSIM using <strong>NRTL property package</strong> for non-ideal polar VLE. Partial flash separation with verified mass and energy balances.</p>
+            <!-- Dynamic Single Stage Pop-Up Info Box + Live Parameters -->
+            <div class="mt-5 grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+              <div id="ewInfoBox" aria-live="polite" class="dwsim-info-box lg:col-span-8 p-4 rounded-xl border border-[var(--border)] bg-[var(--bg)]/60 flex flex-col justify-center min-h-[126px]">
+                <!-- Populated dynamically per active stage -->
+              </div>
+
+              <div class="lg:col-span-4 grid grid-cols-3 lg:grid-cols-1 gap-2.5 font-mono">
+                <div id="ewParam0" class="dwsim-param-tile px-3 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--bg)]/60 flex flex-col lg:flex-row items-center justify-between gap-1 text-center lg:text-left">
+                  <span class="text-[9px] sm:text-[10px] uppercase tracking-wider text-[var(--text-muted)]">Feed Mix</span>
+                  <span class="text-[11px] sm:text-xs font-bold text-cyan-600 dark:text-cyan-400 whitespace-nowrap">50 / 50</span>
+                </div>
+                <div id="ewParam1" class="dwsim-param-tile px-3 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--bg)]/60 flex flex-col lg:flex-row items-center justify-between gap-1 text-center lg:text-left">
+                  <span class="text-[9px] sm:text-[10px] uppercase tracking-wider text-[var(--text-muted)]">Heater Temp</span>
+                  <span class="text-[11px] sm:text-xs font-bold text-cyan-600 dark:text-cyan-400 whitespace-nowrap">300→360 K</span>
+                </div>
+                <div id="ewParam2" class="dwsim-param-tile px-3 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--bg)]/60 flex flex-col lg:flex-row items-center justify-between gap-1 text-center lg:text-left">
+                  <span class="text-[9px] sm:text-[10px] uppercase tracking-wider text-[var(--text-muted)]">VLE Model</span>
+                  <span class="text-[11px] sm:text-xs font-bold text-cyan-600 dark:text-cyan-400 whitespace-nowrap">NRTL</span>
+                </div>
+              </div>
             </div>
 
-            <div class="mt-5 pt-4 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-3">
-              <a id="dlEthanolBtn" href="Ethanol_Water_Flash.dwxmz" download="Ethanol_Water_Flash.dwxmz" title="Requires free DWSIM software to open" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/40 text-cyan-300 font-mono text-xs font-semibold transition-colors">
+            <!-- Interactive Stage Controls -->
+            <div class="mt-5 pt-4 border-t border-[var(--border)] flex flex-wrap items-center gap-2">
+              <button type="button" data-ew-stage="1" class="ew-pill px-3 py-2 rounded-lg border border-cyan-500/40 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-600 dark:text-cyan-300 font-mono text-xs font-semibold transition-all">1. Feed</button>
+              <button type="button" data-ew-stage="2" class="ew-pill px-3 py-2 rounded-lg border border-cyan-500/40 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-600 dark:text-cyan-300 font-mono text-xs font-semibold transition-all">2. Heater</button>
+              <button type="button" data-ew-stage="3" class="ew-pill px-3 py-2 rounded-lg border border-cyan-500/40 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-600 dark:text-cyan-300 font-mono text-xs font-semibold transition-all">3. Flash Vessel</button>
+              <button type="button" data-ew-stage="4" class="ew-pill px-3 py-2 rounded-lg border border-cyan-500/40 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-600 dark:text-cyan-300 font-mono text-xs font-semibold transition-all">4. Outlets</button>
+              <div class="flex-1"></div>
+              <button type="button" id="ewPrevBtn" aria-label="Previous Ethanol-Water stage" class="px-3 py-2.5 rounded-lg border border-[var(--border)] hover:border-cyan-400/50 font-mono text-xs transition-colors disabled:opacity-35 disabled:pointer-events-none">←</button>
+              <button type="button" id="ewStepBtn" class="px-5 py-2.5 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-mono text-xs font-bold shadow-md shadow-cyan-500/20 transition-all whitespace-nowrap">Next Stage →</button>
+              <button type="button" id="ewResetBtn" class="px-3.5 py-2.5 rounded-lg border border-[var(--border)] hover:border-cyan-400/50 font-mono text-xs transition-colors">Reset</button>
+            </div>
+
+            <!-- Download Footer Bar -->
+            <div class="mt-4 pt-4 border-t border-[var(--border)]/70 flex flex-wrap items-center justify-between gap-3">
+              <a id="dlEthanolBtn" href="Ethanol_Water_Flash.dwxmz" download="Ethanol_Water_Flash.dwxmz" title="Requires free DWSIM software to open" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/40 text-cyan-600 dark:text-cyan-300 font-mono text-xs font-semibold transition-colors">
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
                 Download .dwxmz File
               </a>
@@ -899,8 +1266,8 @@
             <p class="font-mono text-xs text-emerald-400 mt-1">MOS Associate Certified</p>
           </div>
           <div class="glass-card spotlight-card tilt-card rounded-2xl p-6 reveal">
-            <div class="w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-500/35 text-amber-400 font-mono font-bold text-xs flex items-center justify-center mb-4">PY</div>
-            <h3 class="font-display font-bold text-xl">Python <span class="text-xs font-mono font-normal px-2 py-0.5 rounded-full border border-amber-500/30 bg-amber-500/10 text-amber-400 ml-1">Beginner</span></h3>
+            <div class="w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-500/35 text-amber-400 font-mono font-bold text-xs flex items-center justify-center mb-4">VP</div>
+            <h3 class="font-display font-bold text-xl">VPython <span class="text-xs font-mono font-normal px-2 py-0.5 rounded-full border border-amber-500/30 bg-amber-500/10 text-amber-400 ml-1">Beginner</span></h3>
             <p class="font-mono text-xs text-amber-400 mt-1">Foundational Scripting</p>
           </div>
         </div>
@@ -1001,14 +1368,12 @@
         toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
       }
 
+      /* Copy buttons using execCommand for iframe compatibility */
       document.querySelectorAll('[data-copy-target]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const val = btn.getAttribute('data-copy-target') === 'email' ? CONFIG.EMAIL : CONFIG.PHONE;
           const label = btn.getAttribute('data-copy-target') === 'email' ? 'Email copied' : 'Phone copied';
           try {
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-              navigator.clipboard.writeText(val).catch(() => {});
-            }
             const ta = document.createElement('textarea');
             ta.value = val;
             ta.setAttribute('readonly', '');
@@ -1173,13 +1538,13 @@
         card.addEventListener('mouseleave', () => { card.style.transform = ''; });
       });
 
-      /* Reveal & KPI Counters */
+      /* Reveal Observer */
       const io = new IntersectionObserver((es) => {
         es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
       }, { threshold: 0.1 });
       document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
 
-      /* Plain-Language vs Technical Toggle */
+      /* Plain-Language vs Technical Toggle (also toggles stage-by-stage items) */
       const modeThumb = document.getElementById('modeThumb');
       const modeBtns = document.querySelectorAll('.mode-btn');
       modeBtns.forEach((btn) => {
@@ -1376,7 +1741,7 @@
       const barHistory = new Array(16).fill(10);
 
       function renderWaveBars() {
-        waveBarsEl.innerHTML = barHistory.map((h, i) => `
+        waveBarsEl.innerHTML = barHistory.map((h) => `
           <div class="flex-1 rounded-t transition-all duration-150" style="height:${h}%; background:${h > 50 ? '#10b981' : h > 25 ? '#06b6d4' : '#334155'};"></div>
         `).join('');
       }
@@ -1430,6 +1795,523 @@
           autoTimer = setInterval(triggerStep, 950);
           autoBtn.textContent = 'Auto-Walk: ON';
         }
+      });
+
+      /* =====================================================================
+         INTERACTIVE DWSIM FLOWSHEET STAGE CONTROLLERS
+         ===================================================================== */
+      function isTechMode() {
+        const activeBtn = document.querySelector('.mode-btn.text-slate-950');
+        return activeBtn ? activeBtn.getAttribute('data-mode') === 'technical' : false;
+      }
+
+      function createDwsimController(cfg) {
+        try {
+          const p = cfg.prefix;
+          const badgeEl = document.getElementById(`${p}StateBadge`);
+          const readoutEl = document.getElementById(`${p}LiveReadout`);
+          const progressEl = document.getElementById(`${p}ProgressBar`);
+          const infoBoxEl = document.getElementById(`${p}InfoBox`);
+          const prevBtnEl = document.getElementById(`${p}PrevBtn`);
+          const stepBtnEl = document.getElementById(`${p}StepBtn`);
+          const resetBtnEl = document.getElementById(`${p}ResetBtn`);
+          const liquidEl = document.getElementById(`${p}LiquidGroup`);
+          const bubblesEl = document.getElementById(`${p}Bubbles`);
+          const drumTempEl = document.getElementById(`${p}DrumTempText`);
+          const pills = document.querySelectorAll(`.${p}-pill`);
+          const paramTiles = [0, 1, 2].map((idx) => document.getElementById(`${p}Param${idx}`));
+
+          if (!stepBtnEl || !resetBtnEl || !infoBoxEl) return;
+
+          const activePillClasses = cfg.accent === 'amber'
+            ? ['bg-amber-500', 'text-slate-950', 'border-amber-400', 'shadow-sm', 'shadow-amber-500/30']
+            : ['bg-cyan-500', 'text-slate-950', 'border-cyan-400', 'shadow-sm', 'shadow-cyan-500/30'];
+
+          const activeParamClasses = cfg.accent === 'amber'
+            ? ['border-amber-500/75', 'bg-amber-500/15', 'ring-1', 'ring-amber-400/45']
+            : ['border-cyan-500/75', 'bg-cyan-500/15', 'ring-1', 'ring-cyan-400/45'];
+
+          const activeBoxClasses = cfg.accent === 'amber'
+            ? ['border-amber-500/55', 'bg-amber-500/5', 'shadow-lg', 'shadow-amber-500/10']
+            : ['border-cyan-500/55', 'bg-cyan-500/5', 'shadow-lg', 'shadow-cyan-500/10'];
+
+          const dotColor = cfg.accent === 'amber' ? 'bg-amber-400' : 'bg-cyan-400';
+          const accentBadgeCls = cfg.accent === 'amber'
+            ? 'bg-amber-500/15 border-amber-500/35 text-amber-600 dark:text-amber-300'
+            : 'bg-cyan-500/15 border-cyan-500/35 text-cyan-600 dark:text-cyan-300';
+          const allUnitClasses = ['dwsim-dim', 'dwsim-soft', 'dwsim-full', 'dwsim-active-amber', 'dwsim-active-cyan', 'dwsim-active-emerald'];
+
+          let currentStage = 0;
+          let finished = false;
+
+          function renderInfoBox(stageIndex, st) {
+            const tech = isTechMode();
+            const plainCls = tech ? 'mode-plain hidden' : 'mode-plain';
+            const techCls = tech ? 'mode-technical' : 'mode-technical hidden';
+
+            // Update card frame highlight when stepping through a stage
+            activeBoxClasses.forEach((cls) => infoBoxEl.classList.toggle(cls, stageIndex > 0));
+            infoBoxEl.classList.toggle('border-[var(--border)]', stageIndex === 0);
+            infoBoxEl.classList.toggle('bg-[var(--bg)]/60', stageIndex === 0);
+
+            if (stageIndex === 0) {
+              infoBoxEl.innerHTML = `
+                <div class="dwsim-info-pop space-y-1.5">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="px-2 py-0.5 rounded-md border font-mono text-[10px] font-semibold ${accentBadgeCls}">Overview</span>
+                    <span class="font-mono text-[10px] text-[var(--text-muted)]">Click <strong>Next Stage →</strong> or choose 1–4 below</span>
+                  </div>
+                  <p class="${plainCls} text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">${st.plain}</p>
+                  <p class="${techCls} font-mono text-xs text-[var(--text-muted)] leading-relaxed">${st.tech}</p>
+                </div>
+              `;
+            } else {
+              const completeTag = finished
+                ? `<span class="px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-600 dark:text-emerald-300 font-mono text-[10px] font-semibold">Complete ✓</span>`
+                : '';
+
+              infoBoxEl.innerHTML = `
+                <div class="dwsim-info-pop flex items-start gap-3.5">
+                  <span class="shrink-0 w-9 h-9 rounded-xl border font-mono text-xs font-bold flex items-center justify-center ${accentBadgeCls}">0${stageIndex}</span>
+                  <div class="flex-1 min-w-0">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="font-display font-bold text-sm sm:text-base text-[var(--text)]">${st.title}</span>
+                        <span class="px-2 py-0.5 rounded-md border font-mono text-[10px] font-semibold ${accentBadgeCls}">${st.tag}</span>
+                        ${completeTag}
+                      </div>
+                      <span class="font-mono text-[10px] text-[var(--text-muted)]">Stage ${stageIndex} of 4</span>
+                    </div>
+                    <p class="${plainCls} mt-1.5 text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">${st.plain}</p>
+                    <p class="${techCls} mt-1.5 font-mono text-xs text-[var(--text-muted)] leading-relaxed">${st.tech}</p>
+                    <div class="mt-2.5 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-500/10 border border-[var(--border)] font-mono text-[10px] text-[var(--text-muted)]">
+                      <span class="w-1.5 h-1.5 rounded-full ${dotColor}"></span>
+                      <span class="${plainCls}">${st.cuePlain}</span>
+                      <span class="${techCls}">${st.cueTech}</span>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }
+
+            // Re-trigger pop-in animation cleanly on repeated updates
+            void infoBoxEl.offsetWidth;
+          }
+
+          function updateControls() {
+            pills.forEach((pill) => {
+              const s = parseInt(pill.getAttribute(`data-${p}-stage`), 10);
+              const isActive = s === currentStage;
+              activePillClasses.forEach((cls) => pill.classList.toggle(cls, isActive));
+              if (cfg.accent === 'amber') {
+                pill.classList.toggle('bg-amber-500/10', !isActive);
+                pill.classList.toggle('text-amber-600', !isActive);
+                pill.classList.toggle('dark:text-amber-300', !isActive);
+              } else {
+                pill.classList.toggle('bg-cyan-500/10', !isActive);
+                pill.classList.toggle('text-cyan-600', !isActive);
+                pill.classList.toggle('dark:text-cyan-300', !isActive);
+              }
+            });
+
+            if (prevBtnEl) prevBtnEl.disabled = currentStage === 0;
+
+            if (finished) {
+              stepBtnEl.textContent = '↺ Restart Cycle';
+            } else if (currentStage < 4) {
+              stepBtnEl.textContent = 'Next Stage →';
+            } else {
+              stepBtnEl.textContent = 'Finish Cycle ✓';
+            }
+          }
+
+          function applyStage(stageIndex) {
+            currentStage = stageIndex;
+            finished = false;
+            const st = cfg.stages[stageIndex] || cfg.stages[0];
+
+            // Update HUD badge, readout, and progress bar
+            if (badgeEl) {
+              badgeEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${dotColor} ${stageIndex === 0 ? 'animate-pulse' : ''} shrink-0"></span>${st.badge}`;
+            }
+            if (readoutEl) readoutEl.textContent = st.readout;
+            if (progressEl) progressEl.style.width = `${st.progress}%`;
+
+            // Highlight matching parameter tile
+            paramTiles.forEach((tile, idx) => {
+              if (!tile) return;
+              const active = idx === st.highlightParam;
+              activeParamClasses.forEach((cls) => tile.classList.toggle(cls, active));
+            });
+
+            // Apply SVG unit spotlight/dim states
+            Object.entries(st.unitStates).forEach(([id, state]) => {
+              const el = document.getElementById(id);
+              if (!el) return;
+              allUnitClasses.forEach((c) => el.classList.remove(c));
+              el.classList.add(state);
+            });
+
+            // Update dashed pipe speeds
+            cfg.allFlows.forEach((id) => {
+              const el = document.getElementById(id);
+              if (!el) return;
+              el.classList.remove('flow-fast', 'flow-paused');
+              if (st.pausedPipes.includes(id)) {
+                el.classList.add('flow-paused');
+              } else if (st.fastPipes.includes(id)) {
+                el.classList.add('flow-fast');
+              }
+            });
+
+            // Toggle moving tracer dots
+            cfg.allDots.forEach((id) => {
+              const el = document.getElementById(id);
+              if (!el) return;
+              el.classList.toggle('dots-on', st.activeDots.includes(id));
+            });
+
+            // Animate drum liquid level, label, and bubbles
+            if (liquidEl) liquidEl.style.transform = `translateY(${st.liquidY})`;
+            if (drumTempEl && st.tempLabel) drumTempEl.textContent = st.tempLabel;
+            if (bubblesEl) {
+              bubblesEl.setAttribute('opacity', st.bubbleMode === 'off' ? '0' : '1');
+              bubblesEl.classList.toggle('bubble-fast', st.bubbleMode === 'fast');
+            }
+
+            // Toggle special unit animations (valve JT mist / frost / heater heat waves)
+            Object.entries(cfg.specialEffects).forEach(([id, cls]) => {
+              const el = document.getElementById(id);
+              if (!el) return;
+              const enabled = Boolean(st.activeEffects && st.activeEffects.includes(id));
+              el.classList.toggle(cls, enabled);
+            });
+
+            renderInfoBox(stageIndex, st);
+            updateControls();
+          }
+
+          // Wire stage jump buttons, prev, next, and reset
+          document.querySelectorAll(`[data-${p}-stage]`).forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const s = parseInt(btn.getAttribute(`data-${p}-stage`), 10);
+              if (!Number.isNaN(s)) applyStage(s);
+            });
+          });
+
+          if (prevBtnEl) {
+            prevBtnEl.addEventListener('click', () => {
+              if (currentStage > 0) applyStage(currentStage - 1);
+            });
+          }
+
+          stepBtnEl.addEventListener('click', () => {
+            if (finished) {
+              applyStage(0);
+            } else if (currentStage < 4) {
+              applyStage(currentStage + 1);
+            } else {
+              finished = true;
+              renderInfoBox(currentStage, cfg.stages[currentStage]);
+              updateControls();
+              showToast(cfg.completeToast);
+            }
+          });
+
+          resetBtnEl.addEventListener('click', () => {
+            applyStage(0);
+          });
+
+          applyStage(0);
+        } catch (err) {
+          console.error('DWSIM controller error:', err);
+        }
+      }
+
+      /* Hydrocarbon Flash Separator (C1–C10) */
+      createDwsimController({
+        prefix: 'hc',
+        accent: 'amber',
+        completeToast: 'Hydrocarbon Flash complete — ~19 mol% light gases separated',
+        allFlows: ['hcFlowFeed', 'hcFlowMid', 'hcFlowTop', 'hcFlowBot'],
+        allDots: ['hcDotsFeed', 'hcDotsMid', 'hcDotsTop', 'hcDotsBot'],
+        specialEffects: {
+          hcValveBody: 'valve-active',
+          hcJtRing1: 'jt-ring-active',
+          hcJtRing2: 'jt-ring-active',
+          hcFrost1: 'jt-spark-active',
+          hcFrost2: 'jt-spark-active',
+          hcFrost3: 'jt-spark-active',
+        },
+        stages: [
+          {
+            badge: 'OVERVIEW · Steady State',
+            readout: '20 bar → 1 atm',
+            progress: 0,
+            liquidY: '0px',
+            tempLabel: '~14.7°C',
+            highlightParam: -1,
+            bubbleMode: 'normal',
+            plain: 'Dropping pressurized crude oil from <strong>20 bar to 1 atm</strong> through a valve naturally releases ~19% light gases and self-cools the mixture down to <strong>~14.7 °C</strong>.',
+            tech: '6-component feed (Methane C1 → n-Decane C10) modeled with <strong>Peng-Robinson EOS</strong>. Adiabatic throttling yields ~19 mol% vapor fraction at ~14.7 °C with full mass, energy, and component balance verification.',
+            unitStates: {
+              hcUnitFeed: 'dwsim-full',
+              hcUnitValve: 'dwsim-full',
+              hcUnitDrum: 'dwsim-full',
+              hcUnitTop: 'dwsim-full',
+              hcUnitBot: 'dwsim-full',
+            },
+            fastPipes: [],
+            pausedPipes: [],
+            activeDots: ['hcDotsFeed', 'hcDotsMid', 'hcDotsTop', 'hcDotsBot'],
+            activeEffects: [],
+          },
+          {
+            badge: 'STAGE 1/4 · Pressurized Feed',
+            readout: '20 bar · Single Phase',
+            progress: 25,
+            liquidY: '-14px',
+            tempLabel: 'Feed',
+            highlightParam: 0,
+            bubbleMode: 'off',
+            title: 'Pressurized Feed',
+            tag: '20 bar',
+            plain: 'A 6-hydrocarbon mix (methane to decane) enters at high pressure so the blend stays dissolved together in one stream.',
+            tech: 'Six-component feed (C1 Methane → n-Decane C10) enters at 20 bar under Peng-Robinson EOS for nonpolar VLE.',
+            cuePlain: 'Single mixed liquid stream',
+            cueTech: 'Feed: High-P Peng-Robinson VLE',
+            unitStates: {
+              hcUnitFeed: 'dwsim-active-amber',
+              hcUnitValve: 'dwsim-dim',
+              hcUnitDrum: 'dwsim-dim',
+              hcUnitTop: 'dwsim-dim',
+              hcUnitBot: 'dwsim-dim',
+            },
+            fastPipes: ['hcFlowFeed'],
+            pausedPipes: ['hcFlowMid', 'hcFlowTop', 'hcFlowBot'],
+            activeDots: ['hcDotsFeed'],
+            activeEffects: [],
+          },
+          {
+            badge: 'STAGE 2/4 · Valve Throttle',
+            readout: '20→1 atm · Cooling',
+            progress: 50,
+            liquidY: '-14px',
+            tempLabel: 'JT Drop',
+            highlightParam: 0,
+            bubbleMode: 'off',
+            title: 'Pressure-Drop Valve',
+            tag: '20→1 atm',
+            plain: 'A valve suddenly drops pressure to normal air level (1 atm), cooling the blend and letting lighter gases bubble out.',
+            tech: 'Adiabatic Joule-Thomson throttling (isenthalpic, ΔH ≈ 0) shifts the feed into the two-phase envelope.',
+            cuePlain: 'Natural self-cooling effect',
+            cueTech: 'Process: Isenthalpic ΔH ≈ 0',
+            unitStates: {
+              hcUnitFeed: 'dwsim-soft',
+              hcUnitValve: 'dwsim-active-cyan',
+              hcUnitDrum: 'dwsim-dim',
+              hcUnitTop: 'dwsim-dim',
+              hcUnitBot: 'dwsim-dim',
+            },
+            fastPipes: ['hcFlowMid'],
+            pausedPipes: ['hcFlowTop', 'hcFlowBot'],
+            activeDots: ['hcDotsMid'],
+            activeEffects: ['hcValveBody', 'hcJtRing1', 'hcJtRing2', 'hcFrost1', 'hcFrost2', 'hcFrost3'],
+          },
+          {
+            badge: 'STAGE 3/4 · Adiabatic Flash',
+            readout: '~14.7 °C · Two-Phase',
+            progress: 75,
+            liquidY: '5px',
+            tempLabel: '~14.7°C',
+            highlightParam: 1,
+            bubbleMode: 'fast',
+            title: 'Flash Drum',
+            tag: '~14.7 °C',
+            plain: 'Gravity splits the stream inside the vessel — light gas floats up while cooler oil settles below with no heater needed.',
+            tech: 'Adiabatic VLE flash at 1 atm and ~14.7 °C separates phases by gravity with verified mass and energy balances.',
+            cuePlain: 'No external heater needed',
+            cueTech: 'Equilibrium: Adiabatic VLE',
+            unitStates: {
+              hcUnitFeed: 'dwsim-dim',
+              hcUnitValve: 'dwsim-soft',
+              hcUnitDrum: 'dwsim-active-cyan',
+              hcUnitTop: 'dwsim-dim',
+              hcUnitBot: 'dwsim-dim',
+            },
+            fastPipes: ['hcFlowMid'],
+            pausedPipes: ['hcFlowFeed', 'hcFlowTop', 'hcFlowBot'],
+            activeDots: ['hcDotsMid'],
+            activeEffects: [],
+          },
+          {
+            badge: 'STAGE 4/4 · Product Outlets',
+            readout: '~19 mol% Vapor',
+            progress: 100,
+            liquidY: '5px',
+            tempLabel: '~14.7°C',
+            highlightParam: 2,
+            bubbleMode: 'normal',
+            title: 'Product Outlets',
+            tag: 'Vapor / Liq',
+            plain: 'Light gases (~19% of molecules) exit the top, while stabilized liquid oil drains from the bottom for safer storage.',
+            tech: 'Overhead vapor captures light ends (~19 mol% vapor fraction), leaving stabilized bottoms verified by mole balance.',
+            cuePlain: '~19% light gas exits overhead',
+            cueTech: 'Output: ~19 mol% vapor yield',
+            unitStates: {
+              hcUnitFeed: 'dwsim-dim',
+              hcUnitValve: 'dwsim-dim',
+              hcUnitDrum: 'dwsim-soft',
+              hcUnitTop: 'dwsim-active-cyan',
+              hcUnitBot: 'dwsim-active-amber',
+            },
+            fastPipes: ['hcFlowTop', 'hcFlowBot'],
+            pausedPipes: ['hcFlowFeed', 'hcFlowMid'],
+            activeDots: ['hcDotsTop', 'hcDotsBot'],
+            activeEffects: [],
+          },
+        ],
+      });
+
+      /* Ethanol–Water Flash Distillation (NRTL) */
+      createDwsimController({
+        prefix: 'ew',
+        accent: 'cyan',
+        completeToast: 'Ethanol–Water Flash complete — ethanol-rich vapor overhead',
+        allFlows: ['ewFlowFeed', 'ewFlowMid', 'ewFlowTop', 'ewFlowBot'],
+        allDots: ['ewDotsFeed', 'ewDotsMid', 'ewDotsTop', 'ewDotsBot'],
+        specialEffects: {
+          ewHeaterRect: 'heater-active',
+          ewHeatWaves: 'heat-waves-active',
+        },
+        stages: [
+          {
+            badge: 'OVERVIEW · Steady State',
+            readout: '300 K → 360 K',
+            progress: 0,
+            liquidY: '0px',
+            tempLabel: 'Flash',
+            highlightParam: -1,
+            bubbleMode: 'normal',
+            plain: 'Heating a <strong>50/50 ethanol–water mix</strong> from <strong>300 K to 360 K</strong> in a single vessel demonstrates partial boiling separation as ethanol concentrates in the vapor.',
+            tech: 'Single-stage flash distillation in DWSIM using <strong>NRTL property package</strong> for non-ideal polar VLE. Partial flash separation with verified mass and energy balances.',
+            unitStates: {
+              ewUnitFeed: 'dwsim-full',
+              ewUnitHeater: 'dwsim-full',
+              ewUnitDrum: 'dwsim-full',
+              ewUnitTop: 'dwsim-full',
+              ewUnitBot: 'dwsim-full',
+            },
+            fastPipes: [],
+            pausedPipes: [],
+            activeDots: ['ewDotsFeed', 'ewDotsMid', 'ewDotsTop', 'ewDotsBot'],
+            activeEffects: [],
+          },
+          {
+            badge: 'STAGE 1/4 · Binary Feed',
+            readout: '50/50 · 300 K',
+            progress: 25,
+            liquidY: '-15px',
+            tempLabel: '300 K',
+            highlightParam: 0,
+            bubbleMode: 'off',
+            title: 'Binary Liquid Feed',
+            tag: '300 K',
+            plain: 'An equal 50/50 blend of ethanol and water enters near room temperature (300 K / ~27 °C) as one mixed liquid.',
+            tech: '50/50 ethanol–water feed enters at 300 K, modeled with NRTL activity coefficients for polar non-ideal liquids.',
+            cuePlain: 'Room-temperature 50/50 liquid',
+            cueTech: 'Feed: Polar non-ideal binary mix',
+            unitStates: {
+              ewUnitFeed: 'dwsim-active-cyan',
+              ewUnitHeater: 'dwsim-dim',
+              ewUnitDrum: 'dwsim-dim',
+              ewUnitTop: 'dwsim-dim',
+              ewUnitBot: 'dwsim-dim',
+            },
+            fastPipes: ['ewFlowFeed'],
+            pausedPipes: ['ewFlowMid', 'ewFlowTop', 'ewFlowBot'],
+            activeDots: ['ewDotsFeed'],
+            activeEffects: [],
+          },
+          {
+            badge: 'STAGE 2/4 · Thermal Heater',
+            readout: '300 → 360 K',
+            progress: 50,
+            liquidY: '-15px',
+            tempLabel: '360 K',
+            highlightParam: 1,
+            bubbleMode: 'off',
+            title: 'Thermal Heater',
+            tag: '300→360 K',
+            plain: 'A heater warms the mix to 360 K (~87 °C) — boiling more ethanol while keeping most of the water liquid.',
+            tech: 'Heat addition brings the stream from 300 K to 360 K into the two-phase bubble–dew envelope for partial boiling.',
+            cuePlain: 'Warmed to ~87 °C partial boil',
+            cueTech: 'Zone: Bubble–dew VLE envelope',
+            unitStates: {
+              ewUnitFeed: 'dwsim-soft',
+              ewUnitHeater: 'dwsim-active-amber',
+              ewUnitDrum: 'dwsim-dim',
+              ewUnitTop: 'dwsim-dim',
+              ewUnitBot: 'dwsim-dim',
+            },
+            fastPipes: ['ewFlowMid'],
+            pausedPipes: ['ewFlowTop', 'ewFlowBot'],
+            activeDots: ['ewDotsMid'],
+            activeEffects: ['ewHeaterRect', 'ewHeatWaves'],
+          },
+          {
+            badge: 'STAGE 3/4 · VLE Flash Drum',
+            readout: 'NRTL · Boiling',
+            progress: 75,
+            liquidY: '6px',
+            tempLabel: '360 K',
+            highlightParam: 2,
+            bubbleMode: 'fast',
+            title: 'Flash Vessel',
+            tag: 'Single Stage',
+            plain: 'Inside the drum, ethanol-rich vapor rises naturally upward while the heavier, water-rich liquid collects below.',
+            tech: 'Single-stage flash reaches VLE equilibrium under NRTL thermodynamics, solving coupled mass and energy balances.',
+            cuePlain: 'Lighter ethanol vapor rises up',
+            cueTech: 'Model: Coupled NRTL flash balance',
+            unitStates: {
+              ewUnitFeed: 'dwsim-dim',
+              ewUnitHeater: 'dwsim-soft',
+              ewUnitDrum: 'dwsim-active-emerald',
+              ewUnitTop: 'dwsim-dim',
+              ewUnitBot: 'dwsim-dim',
+            },
+            fastPipes: ['ewFlowMid'],
+            pausedPipes: ['ewFlowFeed', 'ewFlowTop', 'ewFlowBot'],
+            activeDots: ['ewDotsMid'],
+            activeEffects: [],
+          },
+          {
+            badge: 'STAGE 4/4 · Product Outlets',
+            readout: 'EtOH Overhead',
+            progress: 100,
+            liquidY: '6px',
+            tempLabel: 'Flash',
+            highlightParam: 2,
+            bubbleMode: 'normal',
+            title: 'Product Outlets',
+            tag: 'Vapor / Liq',
+            plain: 'Vapor enriched in ethanol exits out the top overhead line, while water-rich liquid leaves from the bottom.',
+            tech: 'Overhead vapor concentrates the more volatile ethanol component, leaving water-rich liquid bottoms verified.',
+            cuePlain: 'Ethanol-rich top, water-rich bottom',
+            cueTech: 'Output: Verified volatile separation',
+            unitStates: {
+              ewUnitFeed: 'dwsim-dim',
+              ewUnitHeater: 'dwsim-dim',
+              ewUnitDrum: 'dwsim-soft',
+              ewUnitTop: 'dwsim-active-emerald',
+              ewUnitBot: 'dwsim-active-cyan',
+            },
+            fastPipes: ['ewFlowTop', 'ewFlowBot'],
+            pausedPipes: ['ewFlowFeed', 'ewFlowMid'],
+            activeDots: ['ewDotsTop', 'ewDotsBot'],
+            activeEffects: [],
+          },
+        ],
       });
     })();
   </script>
