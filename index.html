@@ -431,6 +431,230 @@
       45% { opacity: 0.95; transform: translateY(-4px); }
     }
 
+    /* =====================================================================
+       CINEMATIC OPENING INTRO SEQUENCE
+       ===================================================================== */
+    #cinemaIntro {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      pointer-events: auto;
+      animation: cinemaSafetyFade 4.8s ease forwards;
+    }
+    #cinemaIntro.cinema-hidden {
+      display: none !important;
+      pointer-events: none;
+    }
+    @keyframes cinemaSafetyFade {
+      0%, 92% { opacity: 1; visibility: visible; }
+      100% { opacity: 0; visibility: hidden; pointer-events: none; }
+    }
+
+    /* Split shutter panels for cinematic reveal */
+    .cinema-panel {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 50.5%;
+      background:
+        radial-gradient(640px circle at 50% 100%, rgba(6, 182, 212, 0.14), transparent 65%),
+        #050811;
+      transition: transform 0.85s var(--ease-out-expo);
+      z-index: 1;
+      will-change: transform;
+    }
+    .cinema-panel-top {
+      top: 0;
+      background-image:
+        radial-gradient(640px circle at 50% 100%, rgba(6, 182, 212, 0.16), transparent 65%),
+        radial-gradient(circle at 1px 1px, rgba(148, 163, 184, 0.08) 1px, transparent 0);
+      background-size: auto, 28px 28px;
+    }
+    .cinema-panel-bottom {
+      bottom: 0;
+      background-image:
+        radial-gradient(640px circle at 50% 0%, rgba(16, 185, 129, 0.14), transparent 65%),
+        radial-gradient(circle at 1px 1px, rgba(148, 163, 184, 0.08) 1px, transparent 0);
+      background-size: auto, 28px 28px;
+    }
+
+    /* Laser scanline sweep across the shutter */
+    .cinema-scanline {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: -10%;
+      height: 2px;
+      z-index: 2;
+      pointer-events: none;
+      background: linear-gradient(90deg, transparent 5%, rgba(6, 182, 212, 0.55) 35%, rgba(16, 185, 129, 0.7) 50%, rgba(245, 158, 11, 0.45) 65%, transparent 95%);
+      box-shadow: 0 0 18px rgba(6, 182, 212, 0.55);
+      opacity: 0;
+      animation: cinemaScan 1.9s ease-in-out 0.15s forwards;
+    }
+    @keyframes cinemaScan {
+      0% { transform: translateY(0); opacity: 0; }
+      12% { opacity: 0.9; }
+      85% { opacity: 0.7; }
+      100% { transform: translateY(120vh); opacity: 0; }
+    }
+
+    /* Center seam flash right before curtains part */
+    .cinema-seam {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 2px;
+      transform: translateY(-50%) scaleX(0);
+      transform-origin: center;
+      z-index: 4;
+      pointer-events: none;
+      background: linear-gradient(90deg, transparent, #22d3ee 22%, #10b981 50%, #f59e0b 78%, transparent);
+      box-shadow: 0 0 24px rgba(6, 182, 212, 0.95), 0 0 42px rgba(16, 185, 129, 0.65);
+      opacity: 0;
+    }
+    .cinema-seam-fire {
+      animation: cinemaSeamFlash 0.65s var(--ease-out-expo) forwards;
+    }
+    @keyframes cinemaSeamFlash {
+      0% { opacity: 0; transform: translateY(-50%) scaleX(0); }
+      35% { opacity: 1; transform: translateY(-50%) scaleX(1); }
+      100% { opacity: 0; transform: translateY(-50%) scaleX(1.06); }
+    }
+
+    /* Core centered emblem & typography */
+    .cinema-core {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 0 1.5rem;
+      transition: transform 0.48s var(--ease-out-expo), opacity 0.42s ease, filter 0.42s ease;
+    }
+
+    /* Hexagonal molecular ring animations */
+    .cinema-orbit {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: cinemaOrbitSpin 10s linear infinite;
+    }
+    @keyframes cinemaOrbitSpin {
+      to { transform: rotate(360deg); }
+    }
+    .cinema-hex-outer {
+      stroke-dasharray: 310;
+      stroke-dashoffset: 310;
+      animation: cinemaDrawHex 1.05s var(--ease-out-expo) 0.08s forwards;
+      filter: drop-shadow(0 0 10px rgba(6, 182, 212, 0.6));
+    }
+    .cinema-hex-inner {
+      stroke-dasharray: 240;
+      stroke-dashoffset: 240;
+      animation: cinemaDrawHex 0.95s var(--ease-out-expo) 0.25s forwards;
+    }
+    @keyframes cinemaDrawHex {
+      to { stroke-dashoffset: 0; }
+    }
+    .cinema-node {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: cinemaNodePop 0.45s var(--ease-out-expo) forwards;
+    }
+    .cinema-node.n1 { animation-delay: 0.28s; }
+    .cinema-node.n2 { animation-delay: 0.40s; }
+    .cinema-node.n3 { animation-delay: 0.52s; }
+    .cinema-node.n4 { animation-delay: 0.64s; }
+    .cinema-node.n5 { animation-delay: 0.76s; }
+    .cinema-node.n6 { animation-delay: 0.88s; }
+    @keyframes cinemaNodePop {
+      0% { opacity: 0; transform: scale(0.2); }
+      70% { opacity: 1; transform: scale(1.35); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .cinema-monogram {
+      opacity: 0;
+      filter: blur(6px);
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: cinemaMonoIn 0.75s var(--ease-out-expo) 0.42s forwards;
+    }
+    @keyframes cinemaMonoIn {
+      from { opacity: 0; filter: blur(6px); transform: scale(0.84); }
+      to { opacity: 1; filter: blur(0); transform: scale(1); }
+    }
+
+    .cinema-name {
+      opacity: 0;
+      letter-spacing: 0.42em;
+      filter: blur(8px);
+      animation: cinemaNameIn 0.95s var(--ease-out-expo) 0.55s forwards;
+    }
+    @keyframes cinemaNameIn {
+      0% { opacity: 0; letter-spacing: 0.42em; filter: blur(8px); transform: translateY(12px); }
+      100% { opacity: 1; letter-spacing: 0.16em; filter: blur(0); transform: translateY(0); }
+    }
+
+    .cinema-sub {
+      opacity: 0;
+      animation: cinemaFadeUp 0.7s var(--ease-out-expo) 0.92s forwards;
+    }
+    @keyframes cinemaFadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .cinema-bar-fill {
+      transform: scaleX(0);
+      transform-origin: left;
+      animation: cinemaBarProgress 1.75s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+    }
+    @keyframes cinemaBarProgress {
+      to { transform: scaleX(1); }
+    }
+
+    /* Exit state: split shutters open + emblem dissolves forward */
+    #cinemaIntro.cinema-exit {
+      pointer-events: none;
+    }
+    #cinemaIntro.cinema-exit .cinema-core {
+      opacity: 0;
+      transform: scale(1.1);
+      filter: blur(10px);
+    }
+    #cinemaIntro.cinema-exit .cinema-panel-top {
+      transform: translateY(-102%);
+      transition-delay: 0.12s;
+    }
+    #cinemaIntro.cinema-exit .cinema-panel-bottom {
+      transform: translateY(102%);
+      transition-delay: 0.12s;
+    }
+    #cinemaIntro.cinema-exit #cinemaSkipBtn,
+    #cinemaIntro.cinema-exit .cinema-scanline {
+      opacity: 0;
+    }
+
+    /* Subtle hero settle synchronized with shutters opening */
+    .hero-cinema-stage.cinema-primed {
+      opacity: 0;
+      transform: translateY(20px) scale(0.985);
+    }
+    .hero-cinema-stage.cinema-hero-in {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      transition: opacity 0.85s var(--ease-out-expo), transform 0.95s var(--ease-out-expo);
+    }
+
     /* Toast */
     #toast {
       position: fixed;
@@ -457,6 +681,7 @@
         transition-duration: 0.01ms !important;
       }
       .reveal { opacity: 1; transform: none; }
+      #cinemaIntro { display: none !important; }
     }
   </style>
 </head>
@@ -466,6 +691,52 @@
   <div class="cursor-aura" aria-hidden="true"></div>
   <canvas id="molecularCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-75 dark:opacity-65" aria-hidden="true"></canvas>
   <div id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Cinematic Opening Intro Sequence -->
+  <div id="cinemaIntro" role="presentation" aria-label="Opening animation">
+    <div class="cinema-panel cinema-panel-top"></div>
+    <div class="cinema-panel cinema-panel-bottom"></div>
+    <div class="cinema-scanline" aria-hidden="true"></div>
+    <div id="cinemaSeam" class="cinema-seam" aria-hidden="true"></div>
+
+    <div class="cinema-core">
+      <!-- Animated Benzene-Inspired Molecular Emblem -->
+      <svg viewBox="0 0 120 120" class="w-28 h-28 sm:w-32 sm:h-32 mb-6" aria-hidden="true">
+        <defs>
+          <linearGradient id="cinemaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#22d3ee" />
+            <stop offset="50%" stop-color="#10b981" />
+            <stop offset="100%" stop-color="#f59e0b" />
+          </linearGradient>
+        </defs>
+        <circle cx="60" cy="60" r="54" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="1" stroke-dasharray="4 6" class="cinema-orbit" />
+        <polygon points="60,10 103,35 103,85 60,110 17,85 17,35" fill="rgba(6,182,212,0.06)" stroke="url(#cinemaGrad)" stroke-width="2.4" stroke-linejoin="round" class="cinema-hex-outer" />
+        <polygon points="60,22 93,41 93,79 60,98 27,79 27,41" fill="none" stroke="rgba(34,211,238,0.45)" stroke-width="1.2" stroke-linejoin="round" class="cinema-hex-inner" />
+        <circle cx="60" cy="10" r="3" fill="#22d3ee" class="cinema-node n1" />
+        <circle cx="103" cy="35" r="3" fill="#34d399" class="cinema-node n2" />
+        <circle cx="103" cy="85" r="3" fill="#f59e0b" class="cinema-node n3" />
+        <circle cx="60" cy="110" r="3" fill="#22d3ee" class="cinema-node n4" />
+        <circle cx="17" cy="85" r="3" fill="#34d399" class="cinema-node n5" />
+        <circle cx="17" cy="35" r="3" fill="#f59e0b" class="cinema-node n6" />
+        <text x="60" y="65" text-anchor="middle" fill="#f1f5f9" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-weight="800" font-size="28" class="cinema-monogram">MJ</text>
+      </svg>
+
+      <div class="cinema-name font-display font-extrabold text-lg sm:text-2xl text-slate-100 uppercase pl-[0.16em]">
+        Mohammad Moeen Jan
+      </div>
+      <div class="cinema-sub mt-2.5 font-mono text-[10px] sm:text-xs tracking-[0.2em] uppercase text-cyan-300/85">
+        Chemical Engineering · AUM · 4.0 GPA
+      </div>
+
+      <div class="mt-7 w-48 sm:w-64 h-[2px] rounded-full bg-slate-800/90 overflow-hidden">
+        <div class="cinema-bar-fill h-full w-full bg-gradient-to-r from-cyan-400 via-emerald-400 to-amber-400 shadow-[0_0_12px_rgba(34,211,238,0.85)]"></div>
+      </div>
+    </div>
+
+    <button id="cinemaSkipBtn" type="button" class="fixed bottom-6 right-6 z-10 px-3.5 py-1.5 rounded-full border border-slate-700/80 bg-slate-900/70 hover:border-cyan-400/60 hover:text-cyan-300 text-slate-300 font-mono text-[11px] backdrop-blur-md transition-all">
+      Skip Intro →
+    </button>
+  </div>
 
   <!-- Toast Notification -->
   <div id="toast" class="px-4 py-2.5 rounded-xl bg-slate-950/95 border border-cyan-500/45 text-slate-100 font-mono text-xs shadow-2xl backdrop-blur-md flex items-center gap-2">
@@ -525,13 +796,19 @@
     <!-- ================= HERO ================= -->
     <section class="relative overflow-hidden border-b border-[var(--border)]">
       <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
-        <div class="max-w-3xl">
-          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-emerald-500/35 bg-emerald-500/10 text-emerald-600 dark:text-emerald-300 font-mono text-xs mb-6">
-            <span class="relative flex h-2 w-2">
-              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
-            </span>
-            AUM Kuwait · B.S. Chemical Engineering Freshman (Spring 2026)
+        <div class="max-w-3xl hero-cinema-stage">
+          <div class="flex flex-wrap items-center gap-2.5 mb-6">
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-emerald-500/35 bg-emerald-500/10 text-emerald-600 dark:text-emerald-300 font-mono text-xs">
+              <span class="relative flex h-2 w-2">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+              </span>
+              AUM Kuwait · B.S. Chemical Engineering Freshman (Spring 2026)
+            </div>
+            <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-amber-500/40 bg-amber-500/10 text-amber-600 dark:text-amber-300 font-mono text-xs font-semibold">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+              4.0 GPA
+            </div>
           </div>
 
           <h1 class="font-display font-extrabold text-4xl sm:text-6xl lg:text-7xl tracking-tight leading-[1.06]">
@@ -540,7 +817,7 @@
           </h1>
 
           <p class="mt-5 text-base sm:text-lg text-[var(--text-muted)] max-w-2xl leading-relaxed">
-            Known as <strong class="text-[var(--text)]">Moeen</strong> — building interactive process simulations, <strong class="text-cyan-500">Team WildCard's</strong> hydrogen fuel cell Chem-E-Car, and circular-economy <strong class="text-emerald-500">Tyre-to-Tile</strong> energy harvesting systems.
+            Known as <strong class="text-[var(--text)]">Moeen</strong> — maintaining a <strong class="text-amber-500">4.0 GPA</strong> while building interactive process simulations, <strong class="text-cyan-500">Team WildCard's</strong> hydrogen fuel cell Chem-E-Car, and circular-economy <strong class="text-emerald-500">Tyre-to-Tile</strong> energy harvesting systems.
           </p>
 
           <div class="mt-8 flex flex-wrap items-center gap-3.5">
@@ -736,8 +1013,10 @@
       <article class="glass-card spotlight-card rounded-2xl p-5 sm:p-7 reveal border-amber-500/25">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
           <div>
-            <div class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-amber-500">
+            <div class="inline-flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-amber-500">
               <span>Circular Economy Prototype</span>
+              <span>•</span>
+              <span>1st Place — Tyre-to-Tile</span>
               <span>•</span>
               <span>42 Million Waste Tyres</span>
             </div>
@@ -1198,6 +1477,12 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="cred-item glass-card spotlight-card rounded-2xl p-6 reveal" data-cat="honor">
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-amber-500/15 text-amber-400 border border-amber-500/30 mb-3">Honor</span>
+          <h3 class="font-display font-bold text-lg">1st Place — Tyre-to-Tile Project</h3>
+          <p class="mt-2 font-mono text-xs text-[var(--text-muted)]">Circular Economy · Piezoelectric Energy Harvester</p>
+        </div>
+
         <div class="cred-item glass-card spotlight-card rounded-2xl p-6 reveal" data-cat="honor">
           <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 mb-3">Honor</span>
           <h3 class="font-display font-bold text-lg">3rd Place — AUM Chem-E-Car Competition</h3>
@@ -2169,146 +2454,78 @@
         ],
       });
 
-      /* Ethanol–Water Flash Distillation (NRTL) */
-      createDwsimController({
-        prefix: 'ew',
-        accent: 'cyan',
-        completeToast: 'Ethanol–Water Flash complete — ethanol-rich vapor overhead',
-        allFlows: ['ewFlowFeed', 'ewFlowMid', 'ewFlowTop', 'ewFlowBot'],
-        allDots: ['ewDotsFeed', 'ewDotsMid', 'ewDotsTop', 'ewDotsBot'],
-        specialEffects: {
-          ewHeaterRect: 'heater-active',
-          ewHeatWaves: 'heat-waves-active',
-        },
-        stages: [
-          {
-            badge: 'OVERVIEW · Steady State',
-            readout: '300 K → 360 K',
-            progress: 0,
-            liquidY: '0px',
-            tempLabel: 'Flash',
-            highlightParam: -1,
-            bubbleMode: 'normal',
-            plain: 'Heating a <strong>50/50 ethanol–water mix</strong> from <strong>300 K to 360 K</strong> in a single vessel demonstrates partial boiling separation as ethanol concentrates in the vapor.',
-            tech: 'Single-stage flash distillation in DWSIM using <strong>NRTL property package</strong> for non-ideal polar VLE. Partial flash separation with verified mass and energy balances.',
-            unitStates: {
-              ewUnitFeed: 'dwsim-full',
-              ewUnitHeater: 'dwsim-full',
-              ewUnitDrum: 'dwsim-full',
-              ewUnitTop: 'dwsim-full',
-              ewUnitBot: 'dwsim-full',
-            },
-            fastPipes: [],
-            pausedPipes: [],
-            activeDots: ['ewDotsFeed', 'ewDotsMid', 'ewDotsTop', 'ewDotsBot'],
-            activeEffects: [],
-          },
-          {
-            badge: 'STAGE 1/4 · Binary Feed',
-            readout: '50/50 · 300 K',
-            progress: 25,
-            liquidY: '-15px',
-            tempLabel: '300 K',
-            highlightParam: 0,
-            bubbleMode: 'off',
-            title: 'Binary Liquid Feed',
-            tag: '300 K',
-            plain: 'An equal 50/50 blend of ethanol and water enters near room temperature (300 K / ~27 °C) as one mixed liquid.',
-            tech: '50/50 ethanol–water feed enters at 300 K, modeled with NRTL activity coefficients for polar non-ideal liquids.',
-            cuePlain: 'Room-temperature 50/50 liquid',
-            cueTech: 'Feed: Polar non-ideal binary mix',
-            unitStates: {
-              ewUnitFeed: 'dwsim-active-cyan',
-              ewUnitHeater: 'dwsim-dim',
-              ewUnitDrum: 'dwsim-dim',
-              ewUnitTop: 'dwsim-dim',
-              ewUnitBot: 'dwsim-dim',
-            },
-            fastPipes: ['ewFlowFeed'],
-            pausedPipes: ['ewFlowMid', 'ewFlowTop', 'ewFlowBot'],
-            activeDots: ['ewDotsFeed'],
-            activeEffects: [],
-          },
-          {
-            badge: 'STAGE 2/4 · Thermal Heater',
-            readout: '300 → 360 K',
-            progress: 50,
-            liquidY: '-15px',
-            tempLabel: '360 K',
-            highlightParam: 1,
-            bubbleMode: 'off',
-            title: 'Thermal Heater',
-            tag: '300→360 K',
-            plain: 'A heater warms the mix to 360 K (~87 °C) — boiling more ethanol while keeping most of the water liquid.',
-            tech: 'Heat addition brings the stream from 300 K to 360 K into the two-phase bubble–dew envelope for partial boiling.',
-            cuePlain: 'Warmed to ~87 °C partial boil',
-            cueTech: 'Zone: Bubble–dew VLE envelope',
-            unitStates: {
-              ewUnitFeed: 'dwsim-soft',
-              ewUnitHeater: 'dwsim-active-amber',
-              ewUnitDrum: 'dwsim-dim',
-              ewUnitTop: 'dwsim-dim',
-              ewUnitBot: 'dwsim-dim',
-            },
-            fastPipes: ['ewFlowMid'],
-            pausedPipes: ['ewFlowTop', 'ewFlowBot'],
-            activeDots: ['ewDotsMid'],
-            activeEffects: ['ewHeaterRect', 'ewHeatWaves'],
-          },
-          {
-            badge: 'STAGE 3/4 · VLE Flash Drum',
-            readout: 'NRTL · Boiling',
-            progress: 75,
-            liquidY: '6px',
-            tempLabel: '360 K',
-            highlightParam: 2,
-            bubbleMode: 'fast',
-            title: 'Flash Vessel',
-            tag: 'Single Stage',
-            plain: 'Inside the drum, ethanol-rich vapor rises naturally upward while the heavier, water-rich liquid collects below.',
-            tech: 'Single-stage flash reaches VLE equilibrium under NRTL thermodynamics, solving coupled mass and energy balances.',
-            cuePlain: 'Lighter ethanol vapor rises up',
-            cueTech: 'Model: Coupled NRTL flash balance',
-            unitStates: {
-              ewUnitFeed: 'dwsim-dim',
-              ewUnitHeater: 'dwsim-soft',
-              ewUnitDrum: 'dwsim-active-emerald',
-              ewUnitTop: 'dwsim-dim',
-              ewUnitBot: 'dwsim-dim',
-            },
-            fastPipes: ['ewFlowMid'],
-            pausedPipes: ['ewFlowFeed', 'ewFlowTop', 'ewFlowBot'],
-            activeDots: ['ewDotsMid'],
-            activeEffects: [],
-          },
-          {
-            badge: 'STAGE 4/4 · Product Outlets',
-            readout: 'EtOH Overhead',
-            progress: 100,
-            liquidY: '6px',
-            tempLabel: 'Flash',
-            highlightParam: 2,
-            bubbleMode: 'normal',
-            title: 'Product Outlets',
-            tag: 'Vapor / Liq',
-            plain: 'Vapor enriched in ethanol exits out the top overhead line, while water-rich liquid leaves from the bottom.',
-            tech: 'Overhead vapor concentrates the more volatile ethanol component, leaving water-rich liquid bottoms verified.',
-            cuePlain: 'Ethanol-rich top, water-rich bottom',
-            cueTech: 'Output: Verified volatile separation',
-            unitStates: {
-              ewUnitFeed: 'dwsim-dim',
-              ewUnitHeater: 'dwsim-dim',
-              ewUnitDrum: 'dwsim-soft',
-              ewUnitTop: 'dwsim-active-emerald',
-              ewUnitBot: 'dwsim-active-cyan',
-            },
-            fastPipes: ['ewFlowTop', 'ewFlowBot'],
-            pausedPipes: ['ewFlowFeed', 'ewFlowMid'],
-            activeDots: ['ewDotsTop', 'ewDotsBot'],
-            activeEffects: [],
-          },
-        ],
-      });
+      /* =====================================================================
+         CINEMATIC OPENING INTRO SEQUENCE
+         ===================================================================== */
+      try {
+        const introEl = document.getElementById('cinemaIntro');
+        const seamEl = document.getElementById('cinemaSeam');
+        const skipBtn = document.getElementById('cinemaSkipBtn');
+        const heroStage = document.querySelector('.hero-cinema-stage');
+
+        if (introEl && !reducedMotion) {
+          let finishedIntro = false;
+          let autoTimer = null;
+          let seamTimer = null;
+          let hideTimer = null;
+
+          // Lock scroll only while intro shutters are closed and prepare hero lift-in
+          document.body.classList.add('overflow-hidden');
+          if (heroStage) heroStage.classList.add('cinema-primed');
+
+          const cleanupTimers = () => {
+            if (autoTimer) clearTimeout(autoTimer);
+            if (seamTimer) clearTimeout(seamTimer);
+            if (hideTimer) clearTimeout(hideTimer);
+          };
+
+          const finishIntro = () => {
+            if (finishedIntro) return;
+            finishedIntro = true;
+            cleanupTimers();
+
+            if (seamEl) seamEl.classList.add('cinema-seam-fire');
+            introEl.classList.add('cinema-exit');
+            document.body.classList.remove('overflow-hidden');
+
+            // Smoothly settle hero content as the shutters part
+            if (heroStage) {
+              requestAnimationFrame(() => {
+                heroStage.classList.remove('cinema-primed');
+                heroStage.classList.add('cinema-hero-in');
+              });
+            }
+
+            // Fully remove overlay from layout after shutter exit completes
+            hideTimer = setTimeout(() => {
+              introEl.classList.add('cinema-hidden');
+            }, 1000);
+          };
+
+          // Fire center seam beam slightly before the curtain opens
+          seamTimer = setTimeout(() => {
+            if (!finishedIntro && seamEl) seamEl.classList.add('cinema-seam-fire');
+          }, 1820);
+
+          // Automatically open the shutters once the emblem & bar complete
+          autoTimer = setTimeout(finishIntro, 2080);
+
+          // Allow manual skip via button or Escape key
+          if (skipBtn) skipBtn.addEventListener('click', finishIntro);
+          window.addEventListener('keydown', (e) => {
+            if (!finishedIntro && e.key === 'Escape') {
+              finishIntro();
+            }
+          });
+        } else if (introEl) {
+          introEl.classList.add('cinema-hidden');
+          document.body.classList.remove('overflow-hidden');
+        }
+      } catch (err) {
+        const fallbackIntro = document.getElementById('cinemaIntro');
+        if (fallbackIntro) fallbackIntro.classList.add('cinema-hidden');
+        document.body.classList.remove('overflow-hidden');
+      }
     })();
   </script>
 </body>
