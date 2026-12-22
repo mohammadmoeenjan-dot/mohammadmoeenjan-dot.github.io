@@ -1,0 +1,524 @@
+﻿Property / Streams,Units,After Valve,Feed,Light Gas,Stabilized Oil
+Type,,Inner,Feed,Product,Product
+Temperature,K,287.855,300,287.855,287.855
+Pressure,Pa,101325,2E+06,101325,101325
+Mass Flow,kg/s,9.52926,9.52926,0.722255,8.80694
+Molar Flow,mol/s,100,100,19.0214,80.9786
+Volumetric Flow,m3/s,0.455818,0.0142807,0.443214,0.0126007
+Density (Mixture),kg/m3,20.9058,667.285,1.62958,698.925
+Molecular Weight (Mixture),kg/kmol,95.2926,95.2926,37.9706,108.756
+Specific Enthalpy (Mixture),kJ/kg,-349.374,-349.374,-20.3902,-376.354
+Specific Entropy (Mixture),kJ/[kg.K],-0.780381,-0.735255,0.330982,-0.871524
+Molar Enthalpy (Mixture),kJ/kmol,-33292.7,-33292.7,-774.229,-40930.9
+Molar Entropy (Mixture),kJ/[kmol.K],-74.3646,-70.0644,12.5676,-94.7838
+Thermal Conductivity (Mixture),W/[m.K],0.108806,0.121249,0.0212665,0.129368
+Density (Vapor),kg/m3,1.62958,0,1.62958,0
+Molecular Weight (Vapor),kg/kmol,37.9706,0,37.9706,0
+Specific Enthalpy (Vapor),kJ/kg,-20.3902,0,-20.3902,0
+Specific Entropy (Vapor),kJ/[kg.K],0.330982,0,0.330982,0
+Molar Enthalpy (Vapor),kJ/kmol,-774.229,0,-774.229,0
+Molar Entropy (Vapor),kJ/[kmol.K],12.5676,0,12.5676,0
+Thermal Conductivity (Vapor),W/[m.K],0.0212665,0,0.0212665,0
+Kinematic Viscosity (Vapor),m2/s,5.57708E-06,0,5.57708E-06,0
+Dynamic Viscosity (Vapor),Pa.s,9.08832E-06,0,9.08832E-06,0
+Heat Capacity (Vapor),kJ/[kg.K],1.74085,0,1.74085,0
+Heat Capacity Ratio (Vapor),,1.1545,,1.1545,
+Mass Flow (Vapor),kg/s,0.722255,0,0.722255,0
+Molar Flow (Vapor),mol/s,19.0214,0,19.0214,0
+Volumetric Flow (Vapor),m3/s,0.443214,0,0.443214,0
+Compressibility Factor (Vapor),,0.986515,0,0.986515,0
+Molar Fraction (Vapor),,0.190214,0,1,0
+Mass Fraction (Vapor),,0.0757939,0,1,0
+Volumetric Fraction (Vapor),,0.972348,0,1,0
+Density (Overall Liquid),kg/m3,698.925,667.285,0,698.925
+Molecular Weight (Overall Liquid),kg/kmol,108.756,95.2926,,108.756
+Specific Enthalpy (Overall Liquid),kJ/kg,-376.354,-349.374,0,-376.354
+Specific Entropy (Overall Liquid),kJ/[kg.K],-0.871524,-0.735255,0,-0.871524
+Molar Enthalpy (Overall Liquid),kJ/kmol,-40930.9,-33292.7,,-40930.9
+Molar Entropy (Overall Liquid),kJ/[kmol.K],-94.7838,-70.0644,,-94.7838
+Thermal Conductivity (Overall Liquid),W/[m.K],0.129368,0.121249,0,0.129368
+Kinematic Viscosity (Overall Liquid),m2/s,9.0612E-07,6.93638E-07,0,9.0612E-07
+Dynamic Viscosity (Overall Liquid),Pa.s,0.00063331,0.000462854,0,0.00063331
+Heat Capacity (Overall Liquid),kJ/[kg.K],1.97205,2.06502,0,1.97205
+Heat Capacity Ratio (Overall Liquid),,1.09259,1.11511,,1.09259
+Mass Flow (Overall Liquid),kg/s,8.80694,9.52926,0,8.80694
+Molar Flow (Overall Liquid),mol/s,80.9786,100,0,80.9786
+Volumetric Flow (Overall Liquid),m3/s,0.0126007,0.0142807,0,0.0126007
+Compressibility Factor (Overall Liquid),,0.00666801,0.115376,0,0.00666801
+Molar Fraction (Overall Liquid),,0.809786,1,0,1
+Mass Fraction (Overall Liquid),,0.924206,1,0,1
+Volumetric Fraction (Overall Liquid),,0.0276441,1,0,1
+Density (Liquid 1),kg/m3,698.925,667.285,0,698.925
+Molar Weight (Liquid 1),kg/kmol,108.756,95.2926,0,108.756
+Specific Enthalpy (Liquid 1),kJ/kg,-376.354,-349.374,0,-376.354
+Specific Entropy (Liquid 1),kJ/[kg.K],-0.871524,-0.735255,0,-0.871524
+Molar Enthalpy (Liquid 1),kJ/kmol,-40930.9,-33292.7,0,-40930.9
+Molar Entropy (Liquid 1),kJ/[kmol.K],-94.7838,-70.0644,0,-94.7838
+Thermal Conductivity (Liquid 1),W/[m.K],0.129368,0.121249,0,0.129368
+Kinematic Viscosity (Liquid 1),m2/s,9.0612E-07,6.93638E-07,0,9.0612E-07
+Dynamic Viscosity (Liquid 1),Pa.s,0.00063331,0.000462854,0,0.00063331
+Heat Capacity (Liquid 1),kJ/[kg.K],1.97205,2.06502,0,1.97205
+Heat Capacity Ratio (Liquid 1),,1.09259,1.11511,,1.09259
+Mass Flow (Liquid 1),kg/s,8.80694,9.52926,0,8.80694
+Molar Flow (Liquid 1),mol/s,80.9786,100,0,80.9786
+Volumetric Flow (Liquid 1),m3/s,0.0126007,0.0142807,0,0.0126007
+Compressibility Factor (Liquid 1),,0.00666801,0.115376,0,0.00666801
+Molar Fraction (Liquid 1),,0.809786,1,0,1
+Mass Fraction (Liquid 1),,0.924206,1,0,1
+Volumetric Fraction (Liquid 1),,0.0276441,1,0,1
+Density (Liquid 2),kg/m3,0,0,0,0
+Molar Weight (Liquid 2),kg/kmol,0,0,0,0
+Specific Enthalpy (Liquid 2),kJ/kg,0,0,0,0
+Specific Entropy (Liquid 2),kJ/[kg.K],0,0,0,0
+Molar Enthalpy (Liquid 2),kJ/kmol,0,0,0,0
+Molar Entropy (Liquid 2),kJ/[kmol.K],0,0,0,0
+Thermal Conductivity (Liquid 2),W/[m.K],0,0,0,0
+Kinematic Viscosity (Liquid 2),m2/s,0,0,0,0
+Dynamic Viscosity (Liquid 2),Pa.s,0,0,0,0
+Heat Capacity (Liquid 2),kJ/[kg.K],0,0,0,0
+Heat Capacity Ratio (Liquid 2),,,,,
+Mass Flow (Liquid 2),kg/s,0,0,0,0
+Molar Flow (Liquid 2),mol/s,0,0,0,0
+Volumetric Flow (Liquid 2),m3/s,0,0,0,0
+Compressibility Factor (Liquid 2),,0,0,0,0
+Molar Fraction (Liquid 2),,0,0,0,0
+Mass Fraction (Liquid 2),,0,0,0,0
+Volumetric Fraction (Liquid 2),,0,0,0,0
+Density (Aqueous),kg/m3,0,0,0,0
+Molecular Weight (Aqueous),kg/kmol,0,0,0,0
+Specific Enthalpy (Aqueous),kJ/kg,0,0,0,0
+Specific Entropy (Aqueous),kJ/[kg.K],0,0,0,0
+Molar Enthalpy (Aqueous),kJ/kmol,0,0,0,0
+Molar Entropy (Aqueous),kJ/[kmol.K],0,0,0,0
+Thermal Conductivity (Aqueous),W/[m.K],0,0,0,0
+Kinematic Viscosity (Aqueous),m2/s,0,0,0,0
+Dynamic Viscosity (Aqueous),Pa.s,0,0,0,0
+Heat Capacity (Aqueous),kJ/[kg.K],0,0,0,0
+Heat Capacity Ratio (Aqueous),,,,,
+Mass Flow (Aqueous),kg/s,0,0,0,0
+Molar Flow (Aqueous),mol/s,0,0,0,0
+Volumetric Flow (Aqueous),m3/s,0,0,0,0
+Compressibility Factor (Aqueous),,0,0,0,0
+Molar Fraction (Aqueous),,0,0,0,0
+Aqueous Mass Fraction,,0,0,0,0
+Aqueous Volumetric Fraction,,0,0,0,0
+Density (Solid),kg/m3,0,0,0,0
+Molecular Weight (Solid),kg/kmol,0,0,0,0
+Specific Enthalpy (Solid),kJ/kg,0,0,0,0
+Specific Entropy (Solid),kJ/[kg.K],0,0,0,0
+Molar Enthalpy (Solid),kJ/kmol,0,0,0,0
+Molar Entropy (Solid),kJ/[kmol.K],0,0,0,0
+Thermal Conductivity (Solid),W/[m.K],0,0,0,0
+Kinematic Viscosity (Solid),m2/s,0,0,0,0
+Dynamic Viscosity (Solid),Pa.s,0,0,0,0
+Solid Heat Capacity (Cp),kJ/[kg.K],0,0,0,0
+Solid Heat Capacity Ratio (Cp/Cv),,,,,
+Mass Flow (Solid),kg/s,0,0,0,0
+Molar Flow (Solid),mol/s,0,0,0,0
+Volumetric Flow (Solid),m3/s,0,0,0,0
+Compressibility Factor (Solid),,0,0,0,0
+Molar Fraction (Solid),,0,0,0,0
+Mass Fraction (Solid),,0,0,0,0
+Volumetric Fraction (Solid),,0,0,0,0
+Molar Fraction (Mixture) / Methane,,0.05,0.05,0.256929,0.0013967
+Molar Fraction (Mixture) / Ethane,,0.05,0.05,0.224109,0.00910536
+Molar Fraction (Mixture) / Propane,,0.1,0.1,0.316937,0.0490461
+Molar Fraction (Mixture) / N-butane,,0.1,0.1,0.153458,0.0874438
+Molar Fraction (Mixture) / N-hexane,,0.3,0.3,0.0480318,0.359182
+Molar Fraction (Mixture) / N-decane,,0.4,0.4,0.000534951,0.493826
+Mass Fraction (Mixture) / Methane,,0.00841747,0.00841747,0.108552,0.000206025
+Mass Fraction (Mixture) / Ethane,,0.0157772,0.0157772,0.177473,0.00251746
+Mass Fraction (Mixture) / Propane,,0.0462739,0.0462739,0.368061,0.0198859
+Mass Fraction (Mixture) / N-butane,,0.0609934,0.0609934,0.2349,0.0467322
+Mass Fraction (Mixture) / N-hexane,,0.271297,0.271297,0.109009,0.284605
+Mass Fraction (Mixture) / N-decane,,0.597241,0.597241,0.00200454,0.646053
+Molar Flow (Mixture) / Methane,mol/s,5,5,4.88715,0.113103
+Molar Flow (Mixture) / Ethane,mol/s,5,5,4.26287,0.737339
+Molar Flow (Mixture) / Propane,mol/s,10,10,6.02859,3.97168
+Molar Flow (Mixture) / N-butane,mol/s,10,10,2.91899,7.08108
+Molar Flow (Mixture) / N-hexane,mol/s,30,30,0.913632,29.0861
+Molar Flow (Mixture) / N-decane,mol/s,40,40,0.0101755,39.9893
+Mass Flow (Mixture) / Methane,kg/s,0.0802123,0.0802123,0.0784019,0.00181445
+Mass Flow (Mixture) / Ethane,kg/s,0.150345,0.150345,0.128181,0.0221711
+Mass Flow (Mixture) / Propane,kg/s,0.440956,0.440956,0.265834,0.175134
+Mass Flow (Mixture) / N-butane,kg/s,0.581222,0.581222,0.169658,0.411568
+Mass Flow (Mixture) / N-hexane,kg/s,2.58526,2.58526,0.0787325,2.5065
+Mass Flow (Mixture) / N-decane,kg/s,5.69127,5.69127,0.00144779,5.68975
+Molar Fraction (Vapor) / Methane,,0.256929,0.749095,0.256929,0
+Molar Fraction (Vapor) / Ethane,,0.224109,0.131346,0.224109,0
+Molar Fraction (Vapor) / Propane,,0.316937,0.0832543,0.316937,0
+Molar Fraction (Vapor) / N-butane,,0.153458,0.0271348,0.153458,0
+Molar Fraction (Vapor) / N-hexane,,0.0480318,0.00896716,0.0480318,0
+Molar Fraction (Vapor) / N-decane,,0.000534951,0.000203396,0.000534951,0
+Molar Fraction (Overall Liquid) / Methane,,0.0013967,0.05,,0.0013967
+Molar Fraction (Overall Liquid) / Ethane,,0.00910536,0.05,,0.00910536
+Molar Fraction (Overall Liquid) / Propane,,0.0490461,0.1,,0.0490461
+Molar Fraction (Overall Liquid) / N-butane,,0.0874438,0.1,,0.0874438
+Molar Fraction (Overall Liquid) / N-hexane,,0.359182,0.3,,0.359182
+Molar Fraction (Overall Liquid) / N-decane,,0.493826,0.4,,0.493826
+Molar Fraction (Liquid 1) / Methane,,0.0013967,0.05,0,0.0013967
+Molar Fraction (Liquid 1) / Ethane,,0.00910536,0.05,0,0.00910536
+Molar Fraction (Liquid 1) / Propane,,0.0490461,0.1,0,0.0490461
+Molar Fraction (Liquid 1) / N-butane,,0.0874438,0.1,0,0.0874438
+Molar Fraction (Liquid 1) / N-hexane,,0.359182,0.3,0,0.359182
+Molar Fraction (Liquid 1) / N-decane,,0.493826,0.4,0,0.493826
+Molar Fraction (Liquid 2) / Methane,,0,0,0,0
+Molar Fraction (Liquid 2) / Ethane,,0,0,0,0
+Molar Fraction (Liquid 2) / Propane,,0,0,0,0
+Molar Fraction (Liquid 2) / N-butane,,0,0,0,0
+Molar Fraction (Liquid 2) / N-hexane,,0,0,0,0
+Molar Fraction (Liquid 2) / N-decane,,0,0,0,0
+Molar Fraction (Aqueous) / Methane,,0,0,0,0
+Molar Fraction (Aqueous) / Ethane,,0,0,0,0
+Molar Fraction (Aqueous) / Propane,,0,0,0,0
+Molar Fraction (Aqueous) / N-butane,,0,0,0,0
+Molar Fraction (Aqueous) / N-hexane,,0,0,0,0
+Molar Fraction (Aqueous) / N-decane,,0,0,0,0
+Mass Fraction (Vapor) / Methane,,0.108552,0.545827,0.108552,0
+Mass Fraction (Vapor) / Ethane,,0.177473,0.179384,0.177473,0
+Mass Fraction (Vapor) / Propane,,0.368061,0.166744,0.368061,0
+Mass Fraction (Vapor) / N-butane,,0.2349,0.0716335,0.2349,0
+Mass Fraction (Vapor) / N-hexane,,0.109009,0.0350982,0.109009,0
+Mass Fraction (Vapor) / N-decane,,0.00200454,0.00131443,0.00200454,0
+Mass Fraction (Overall Liquid) / Methane,,0.000206025,0.00841747,,0.000206025
+Mass Fraction (Overall Liquid) / Ethane,,0.00251746,0.0157772,,0.00251746
+Mass Fraction (Overall Liquid) / Propane,,0.0198859,0.0462739,,0.0198859
+Mass Fraction (Overall Liquid) / N-butane,,0.0467322,0.0609934,,0.0467322
+Mass Fraction (Overall Liquid) / N-hexane,,0.284605,0.271297,,0.284605
+Mass Fraction (Overall Liquid) / N-decane,,0.646053,0.597241,,0.646053
+Mass Fraction (Liquid 1) / Methane,,0.000206025,0.00841747,0,0.000206025
+Mass Fraction (Liquid 1) / Ethane,,0.00251746,0.0157772,0,0.00251746
+Mass Fraction (Liquid 1) / Propane,,0.0198859,0.0462739,0,0.0198859
+Mass Fraction (Liquid 1) / N-butane,,0.0467322,0.0609934,0,0.0467322
+Mass Fraction (Liquid 1) / N-hexane,,0.284605,0.271297,0,0.284605
+Mass Fraction (Liquid 1) / N-decane,,0.646053,0.597241,0,0.646053
+Mass Fraction (Liquid 2) / Methane,,0,0,0,0
+Mass Fraction (Liquid 2) / Ethane,,0,0,0,0
+Mass Fraction (Liquid 2) / Propane,,0,0,0,0
+Mass Fraction (Liquid 2) / N-butane,,0,0,0,0
+Mass Fraction (Liquid 2) / N-hexane,,0,0,0,0
+Mass Fraction (Liquid 2) / N-decane,,0,0,0,0
+Mass Fraction (Aqueous) / Methane,,0,0,0,0
+Mass Fraction (Aqueous) / Ethane,,0,0,0,0
+Mass Fraction (Aqueous) / Propane,,0,0,0,0
+Mass Fraction (Aqueous) / N-butane,,0,0,0,0
+Mass Fraction (Aqueous) / N-hexane,,0,0,0,0
+Mass Fraction (Aqueous) / N-decane,,0,0,0,0
+Molar Flow (Vapor) / Methane,mol/s,4.88715,0,4.88715,0
+Molar Flow (Vapor) / Ethane,mol/s,4.26287,0,4.26287,0
+Molar Flow (Vapor) / Propane,mol/s,6.02859,0,6.02859,0
+Molar Flow (Vapor) / N-butane,mol/s,2.91899,0,2.91899,0
+Molar Flow (Vapor) / N-hexane,mol/s,0.913632,0,0.913632,0
+Molar Flow (Vapor) / N-decane,mol/s,0.0101755,0,0.0101755,0
+Molar Flow (Overall Liquid) / Methane,mol/s,0.113103,5,,0.113103
+Molar Flow (Overall Liquid) / Ethane,mol/s,0.737339,5,,0.737339
+Molar Flow (Overall Liquid) / Propane,mol/s,3.97168,10,,3.97168
+Molar Flow (Overall Liquid) / N-butane,mol/s,7.08108,10,,7.08108
+Molar Flow (Overall Liquid) / N-hexane,mol/s,29.0861,30,,29.0861
+Molar Flow (Overall Liquid) / N-decane,mol/s,39.9893,40,,39.9893
+Molar Flow (Liquid 1) / Methane,mol/s,0.113103,5,0,0.113103
+Molar Flow (Liquid 1) / Ethane,mol/s,0.737339,5,0,0.737339
+Molar Flow (Liquid 1) / Propane,mol/s,3.97168,10,0,3.97168
+Molar Flow (Liquid 1) / N-butane,mol/s,7.08108,10,0,7.08108
+Molar Flow (Liquid 1) / N-hexane,mol/s,29.0861,30,0,29.0861
+Molar Flow (Liquid 1) / N-decane,mol/s,39.9893,40,0,39.9893
+Molar Flow (Liquid 2) / Methane,mol/s,0,0,0,0
+Molar Flow (Liquid 2) / Ethane,mol/s,0,0,0,0
+Molar Flow (Liquid 2) / Propane,mol/s,0,0,0,0
+Molar Flow (Liquid 2) / N-butane,mol/s,0,0,0,0
+Molar Flow (Liquid 2) / N-hexane,mol/s,0,0,0,0
+Molar Flow (Liquid 2) / N-decane,mol/s,0,0,0,0
+Molar Flow (Aqueous) / Methane,mol/s,,,,
+Molar Flow (Aqueous) / Ethane,mol/s,,,,
+Molar Flow (Aqueous) / Propane,mol/s,,,,
+Molar Flow (Aqueous) / N-butane,mol/s,,,,
+Molar Flow (Aqueous) / N-hexane,mol/s,,,,
+Molar Flow (Aqueous) / N-decane,mol/s,,,,
+Mass Flow (Vapor) / Methane,kg/s,0.0784019,0,0.0784019,0
+Mass Flow (Vapor) / Ethane,kg/s,0.128181,0,0.128181,0
+Mass Flow (Vapor) / Propane,kg/s,0.265834,0,0.265834,0
+Mass Flow (Vapor) / N-butane,kg/s,0.169658,0,0.169658,0
+Mass Flow (Vapor) / N-hexane,kg/s,0.0787325,0,0.0787325,0
+Mass Flow (Vapor) / N-decane,kg/s,0.00144779,0,0.00144779,0
+Mass Flow (Overall Liquid) / Methane,kg/s,0.00181445,0.0802123,,0.00181445
+Mass Flow (Overall Liquid) / Ethane,kg/s,0.0221711,0.150345,,0.0221711
+Mass Flow (Overall Liquid) / Propane,kg/s,0.175134,0.440956,,0.175134
+Mass Flow (Overall Liquid) / N-butane,kg/s,0.411568,0.581222,,0.411568
+Mass Flow (Overall Liquid) / N-hexane,kg/s,2.5065,2.58526,,2.5065
+Mass Flow (Overall Liquid) / N-decane,kg/s,5.68975,5.69127,,5.68975
+Mass Flow (Liquid 1) / Methane,kg/s,0.00181445,0.0802123,0,0.00181445
+Mass Flow (Liquid 1) / Ethane,kg/s,0.0221711,0.150345,0,0.0221711
+Mass Flow (Liquid 1) / Propane,kg/s,0.175134,0.440956,0,0.175134
+Mass Flow (Liquid 1) / N-butane,kg/s,0.411568,0.581222,0,0.411568
+Mass Flow (Liquid 1) / N-hexane,kg/s,2.5065,2.58526,0,2.5065
+Mass Flow (Liquid 1) / N-decane,kg/s,5.68975,5.69127,0,5.68975
+Mass Flow (Liquid 2) / Methane,kg/s,0,0,0,0
+Mass Flow (Liquid 2) / Ethane,kg/s,0,0,0,0
+Mass Flow (Liquid 2) / Propane,kg/s,0,0,0,0
+Mass Flow (Liquid 2) / N-butane,kg/s,0,0,0,0
+Mass Flow (Liquid 2) / N-hexane,kg/s,0,0,0,0
+Mass Flow (Liquid 2) / N-decane,kg/s,0,0,0,0
+Mass Flow (Aqueous) / Methane,kg/s,0,0,0,0
+Mass Flow (Aqueous) / Ethane,kg/s,0,0,0,0
+Mass Flow (Aqueous) / Propane,kg/s,0,0,0,0
+Mass Flow (Aqueous) / N-butane,kg/s,0,0,0,0
+Mass Flow (Aqueous) / N-hexane,kg/s,0,0,0,0
+Mass Flow (Aqueous) / N-decane,kg/s,0,0,0,0
+Mole Fraction (Solid) / Methane,,0,0,0,0
+Mole Fraction (Solid) / Ethane,,0,0,0,0
+Mole Fraction (Solid) / Propane,,0,0,0,0
+Mole Fraction (Solid) / N-butane,,0,0,0,0
+Mole Fraction (Solid) / N-hexane,,0,0,0,0
+Mole Fraction (Solid) / N-decane,,0,0,0,0
+Mass Fraction (Solid) / Methane,,0,0,0,0
+Mass Fraction (Solid) / Ethane,,0,0,0,0
+Mass Fraction (Solid) / Propane,,0,0,0,0
+Mass Fraction (Solid) / N-butane,,0,0,0,0
+Mass Fraction (Solid) / N-hexane,,0,0,0,0
+Mass Fraction (Solid) / N-decane,,0,0,0,0
+Mole Flow (Solid) / Methane,mol/s,0,0,0,0
+Mole Flow (Solid) / Ethane,mol/s,0,0,0,0
+Mole Flow (Solid) / Propane,mol/s,0,0,0,0
+Mole Flow (Solid) / N-butane,mol/s,0,0,0,0
+Mole Flow (Solid) / N-hexane,mol/s,0,0,0,0
+Mole Flow (Solid) / N-decane,mol/s,0,0,0,0
+Mass Flow (Solid) / Methane,kg/s,0,0,0,0
+Mass Flow (Solid) / Ethane,kg/s,0,0,0,0
+Mass Flow (Solid) / Propane,kg/s,0,0,0,0
+Mass Flow (Solid) / N-butane,kg/s,0,0,0,0
+Mass Flow (Solid) / N-hexane,kg/s,0,0,0,0
+Mass Flow (Solid) / N-decane,kg/s,0,0,0,0
+Bubble Pressure at Stream Temperature,Pa,0,0,0,0
+Dew Pressure at Stream Temperature,Pa,0,0,0,0
+Bubble Temperature at Stream Pressure,K,0,0,0,0
+Dew Temperature at Stream Pressure,K,0,0,0,0
+Phases,,V+L,L,V,L
+pH (Liquid 1),,0,0,0,0
+Osmotic Coefficient (Liquid 1),,0,0,0,0
+Mean Ionic Activity Coefficient (Liquid 1),,0,0,0,0
+Freezing Point (Liquid 1),K,0,0,0,0
+Freezing Point Depression (Liquid 1),K.,0,0,0,0
+Isothermal Compressibility (Vapor),1/Pa,1.00072E-05,0,1.00072E-05,0
+Bulk Modulus (Vapor),Pa,99927.8,0,99927.8,0
+Speed of Sound (Vapor),m/s,266.074,0,266.074,0
+Joule-Thomson Coefficient (Vapor),K/Pa,1.35453E-05,0,1.35453E-05,0
+Internal Energy (Vapor),kJ/kg,-82.5686,0,-82.5686,0
+Gibbs Free Energy (Vapor),kJ/kg,-115.665,0,-115.665,0
+Helmholtz Free Energy (Vapor),kJ/kg,-177.844,0,-177.844,0
+Isothermal Compressibility (Overall Liquid),1/Pa,0,0,0,0
+Bulk Modulus (Overall Liquid),Pa,0,0,0,0
+Speed of Sound (Overall Liquid),m/s,0,0,0,0
+Joule-Thomson Coefficient (Overall Liquid),K/Pa,0,0,0,0
+Internal Energy (Overall Liquid),kJ/kg,-376.5,-352.394,0,-376.5
+Gibbs Free Energy (Overall Liquid),kJ/kg,-125.481,-128.797,0,-125.481
+Helmholtz Free Energy (Overall Liquid),kJ/kg,-125.628,-131.817,0,-125.628
+Bulk Modulus (Liquid 1),Pa,6.98148E+08,5.15108E+08,0,6.98148E+08
+Speed of Sound (Liquid 1),m/s,1044.69,927.796,0,1044.69
+Joule-Thomson Coefficient (Liquid 1),K/Pa,-5.65098E-07,-5.02154E-07,0,-5.65098E-07
+Internal Energy (Liquid 1),kJ/kg,-376.5,-352.394,0,-376.5
+Gibbs Free Energy (Liquid 1),kJ/kg,-125.481,-128.797,0,-125.481
+Helmholtz Free Energy (Liquid 1),kJ/kg,-125.628,-131.817,0,-125.628
+Isothermal Compressibility (Liquid 1),1/Pa,1.43236E-09,1.94134E-09,0,1.43236E-09
+Bulk Modulus (Liquid 2),Pa,0,0,0,0
+Speed of Sound (Liquid 2),m/s,0,0,0,0
+Joule-Thomson Coefficient (Liquid 2),K/Pa,0,0,0,0
+Internal Energy (Liquid 2),kJ/kg,0,0,0,0
+Gibbs Free Energy (Liquid 2),kJ/kg,0,0,0,0
+Helmholtz Free Energy (Liquid 2),kJ/kg,0,0,0,0
+Isothermal Compressibility (Liquid 2),1/Pa,0,0,0,0
+Bulk Modulus (Liquid 3),Pa,0,0,0,0
+Speed of Sound (Liquid 3),m/s,0,0,0,0
+Joule-Thomson Coefficient (Liquid 3),K/Pa,0,0,0,0
+Internal Energy (Liquid 3),kJ/kg,0,0,0,0
+Gibbs Free Energy (Liquid 3),kJ/kg,0,0,0,0
+Helmholtz Free Energy (Liquid 3),kJ/kg,0,0,0,0
+Isothermal Compressibility (Liquid 3),1/Pa,0,0,0,0
+Bulk Modulus (Aqueous),Pa,0,0,0,0
+Speed of Sound (Aqueous),m/s,0,0,0,0
+Joule-Thomson Coefficient (Aqueous),K/Pa,0,0,0,0
+Internal Energy (Aqueous),kJ/kg,0,0,0,0
+Gibbs Free Energy (Aqueous),kJ/kg,0,0,0,0
+Helmholtz Free Energy (Aqueous),kJ/kg,0,0,0,0
+Isothermal Compressibility (Aqueous),1/Pa,0,0,0,0
+Bulk Modulus (Solid),Pa,0,0,0,0
+Speed of Sound (Solid),m/s,0,0,0,0
+Joule-Thomson Coefficient (Solid),K/Pa,0,0,0,0
+Internal Energy (Solid),kJ/kg,0,0,0,0
+Gibbs Free Energy (Solid),kJ/kg,0,0,0,0
+Helmholtz Free Energy (Solid),kJ/kg,0,0,0,0
+Isothermal Compressibility (Solid),1/Pa,0,0,0,0
+Internal Energy (Mixture),kJ/kg,-354.222,-352.394,-82.5686,-376.5
+Gibbs Free Energy (Mixture),kJ/kg,-124.737,-128.797,-115.665,-125.481
+Helmholtz Free Energy (Mixture),kJ/kg,-129.585,-131.817,-177.844,-125.628
+Molar Internal Energy (Mixture),kJ/kmol,-33754.8,-33580.5,-3135.18,-40946.8
+Molar Gibbs Free Energy (Mixture),kJ/kmol,-11886.5,-12273.4,-4391.88,-13646.9
+Molar Helmholtz Free Energy (Mixture),kJ/kmol,-12348.5,-12561.2,-6752.84,-13662.8
+Molar Internal Energy (Vapor),kJ/kmol,-3135.18,0,-3135.18,0
+Molar Gibbs Free Energy (Vapor),kJ/kmol,-4391.88,0,-4391.88,0
+Molar Helmholtz Free Energy (Vapor),kJ/kmol,-6752.84,0,-6752.84,0
+Molar Internal Energy (Overall Liquid),kJ/kmol,-40946.8,-33580.5,,-40946.8
+Molar Gibbs Free Energy (Overall Liquid),kJ/kmol,-13646.9,-12273.4,,-13646.9
+Molar Helmholtz Free Energy (Overall Liquid),kJ/kmol,-13662.8,-12561.2,,-13662.8
+Molar Internal Energy (Liquid 1),kJ/kmol,-40946.8,-33580.5,0,-40946.8
+Molar Gibbs Free Energy (Liquid 1),kJ/kmol,-13646.9,-12273.4,0,-13646.9
+Molar Helmholtz Free Energy (Liquid 1),kJ/kmol,-13662.8,-12561.2,0,-13662.8
+Molar Internal Energy (Liquid 2),kJ/kmol,0,0,0,0
+Molar Gibbs Free Energy (Liquid 2),kJ/kmol,0,0,0,0
+Molar Helmholtz Free Energy (Liquid 2),kJ/kmol,0,0,0,0
+Molar Internal Energy (Liquid 3),kJ/kmol,0,0,0,0
+Molar Gibbs Free Energy (Liquid 3),kJ/kmol,0,0,0,0
+Molar Helmholtz Free Energy (Liquid 3),kJ/kmol,0,0,0,0
+Molar Internal Energy (Aqueous Phase),kJ/kmol,0,0,0,0
+Molar Gibbs Free Energy (Aqueous Phase),kJ/kmol,0,0,0,0
+Molar Helmholtz Free Energy (Aqueous Phase),kJ/kmol,0,0,0,0
+Molar Internal Energy (Solid),kJ/kmol,0,0,0,0
+Molar Gibbs Free Energy (Solid),kJ/kmol,0,0,0,0
+Molar Helmholtz Free Energy (Solid),kJ/kmol,0,0,0,0
+Molality (Mixture) / Methane,mol/Kg Water,0,0,0,0
+Molality (Mixture) / Ethane,mol/Kg Water,0,0,0,0
+Molality (Mixture) / Propane,mol/Kg Water,0,0,0,0
+Molality (Mixture) / N-butane,mol/Kg Water,0,0,0,0
+Molality (Mixture) / N-hexane,mol/Kg Water,0,0,0,0
+Molality (Mixture) / N-decane,mol/Kg Water,0,0,0,0
+Molality (Vapor Phase) / Methane,mol/Kg Water,0,0,0,0
+Molality (Vapor Phase) / Ethane,mol/Kg Water,0,0,0,0
+Molality (Vapor Phase) / Propane,mol/Kg Water,0,0,0,0
+Molality (Vapor Phase) / N-butane,mol/Kg Water,0,0,0,0
+Molality (Vapor Phase) / N-hexane,mol/Kg Water,0,0,0,0
+Molality (Vapor Phase) / N-decane,mol/Kg Water,0,0,0,0
+Molality (Overall Liquid) / Methane,mol/Kg Water,0,0,0,0
+Molality (Overall Liquid) / Ethane,mol/Kg Water,0,0,0,0
+Molality (Overall Liquid) / Propane,mol/Kg Water,0,0,0,0
+Molality (Overall Liquid) / N-butane,mol/Kg Water,0,0,0,0
+Molality (Overall Liquid) / N-hexane,mol/Kg Water,0,0,0,0
+Molality (Overall Liquid) / N-decane,mol/Kg Water,0,0,0,0
+Molality (Liquid Phase 1) / Methane,mol/Kg Water,0,0,0,0
+Molality (Liquid Phase 1) / Ethane,mol/Kg Water,0,0,0,0
+Molality (Liquid Phase 1) / Propane,mol/Kg Water,0,0,0,0
+Molality (Liquid Phase 1) / N-butane,mol/Kg Water,0,0,0,0
+Molality (Liquid Phase 1) / N-hexane,mol/Kg Water,0,0,0,0
+Molality (Liquid Phase 1) / N-decane,mol/Kg Water,0,0,0,0
+Molality (Liquid Phase 2) / Methane,mol/Kg Water,0,0,0,0
+Molality (Liquid Phase 2) / Ethane,mol/Kg Water,0,0,0,0
+Molality (Liquid Phase 2) / Propane,mol/Kg Water,0,0,0,0
+Molality (Liquid Phase 2) / N-butane,mol/Kg Water,0,0,0,0
+Molality (Liquid Phase 2) / N-hexane,mol/Kg Water,0,0,0,0
+Molality (Liquid Phase 2) / N-decane,mol/Kg Water,0,0,0,0
+Molality (Solid Phase) / Methane,mol/Kg Water,0,0,0,0
+Molality (Solid Phase) / Ethane,mol/Kg Water,0,0,0,0
+Molality (Solid Phase) / Propane,mol/Kg Water,0,0,0,0
+Molality (Solid Phase) / N-butane,mol/Kg Water,0,0,0,0
+Molality (Solid Phase) / N-hexane,mol/Kg Water,0,0,0,0
+Molality (Solid Phase) / N-decane,mol/Kg Water,0,0,0,0
+Molarity (Mixture) / Methane,mol/m3,10.9693,350.124,11.0266,8.97592
+Molarity (Mixture) / Ethane,mol/m3,10.9693,350.124,9.61809,58.5158
+Molarity (Mixture) / Propane,mol/m3,21.9386,700.248,13.602,315.195
+Molarity (Mixture) / N-butane,mol/m3,21.9386,700.248,6.58595,561.959
+Molarity (Mixture) / N-hexane,mol/m3,65.8157,2100.74,2.06138,2308.29
+Molarity (Mixture) / N-decane,mol/m3,87.7543,2800.99,0.0229585,3173.58
+Molarity (Vapor Phase) / Methane,mol/m3,11.0266,0,11.0266,0
+Molarity (Vapor Phase) / Ethane,mol/m3,9.61809,0,9.61809,0
+Molarity (Vapor Phase) / Propane,mol/m3,13.602,0,13.602,0
+Molarity (Vapor Phase) / N-butane,mol/m3,6.58595,0,6.58595,0
+Molarity (Vapor Phase) / N-hexane,mol/m3,2.06138,0,2.06138,0
+Molarity (Vapor Phase) / N-decane,mol/m3,0.0229585,0,0.0229585,0
+Molarity (Overall Liquid) / Methane,mol/m3,8.97592,350.124,0,8.97592
+Molarity (Overall Liquid) / Ethane,mol/m3,58.5158,350.124,0,58.5158
+Molarity (Overall Liquid) / Propane,mol/m3,315.195,700.248,0,315.195
+Molarity (Overall Liquid) / N-butane,mol/m3,561.959,700.248,0,561.959
+Molarity (Overall Liquid) / N-hexane,mol/m3,2308.29,2100.74,0,2308.29
+Molarity (Overall Liquid) / N-decane,mol/m3,3173.58,2800.99,0,3173.58
+Molarity (Liquid Phase 1) / Methane,mol/m3,8.97592,350.124,0,8.97592
+Molarity (Liquid Phase 1) / Ethane,mol/m3,58.5158,350.124,0,58.5158
+Molarity (Liquid Phase 1) / Propane,mol/m3,315.195,700.248,0,315.195
+Molarity (Liquid Phase 1) / N-butane,mol/m3,561.959,700.248,0,561.959
+Molarity (Liquid Phase 1) / N-hexane,mol/m3,2308.29,2100.74,0,2308.29
+Molarity (Liquid Phase 1) / N-decane,mol/m3,3173.58,2800.99,0,3173.58
+Molarity (Liquid Phase 2) / Methane,mol/m3,0,0,0,0
+Molarity (Liquid Phase 2) / Ethane,mol/m3,0,0,0,0
+Molarity (Liquid Phase 2) / Propane,mol/m3,0,0,0,0
+Molarity (Liquid Phase 2) / N-butane,mol/m3,0,0,0,0
+Molarity (Liquid Phase 2) / N-hexane,mol/m3,0,0,0,0
+Molarity (Liquid Phase 2) / N-decane,mol/m3,0,0,0,0
+Molarity (Aqueous Phase) / Methane,mol/m3,0,0,0,0
+Molarity (Aqueous Phase) / Ethane,mol/m3,0,0,0,0
+Molarity (Aqueous Phase) / Propane,mol/m3,0,0,0,0
+Molarity (Aqueous Phase) / N-butane,mol/m3,0,0,0,0
+Molarity (Aqueous Phase) / N-hexane,mol/m3,0,0,0,0
+Molarity (Aqueous Phase) / N-decane,mol/m3,0,0,0,0
+Molarity (Solid Phase) / Methane,mol/m3,0,0,0,0
+Molarity (Solid Phase) / Ethane,mol/m3,0,0,0,0
+Molarity (Solid Phase) / Propane,mol/m3,0,0,0,0
+Molarity (Solid Phase) / N-butane,mol/m3,0,0,0,0
+Molarity (Solid Phase) / N-hexane,mol/m3,0,0,0,0
+Molarity (Solid Phase) / N-decane,mol/m3,0,0,0,0
+Energy Flow,kW,-21412.3,-21412.3,-1889.54,-19522.6
+Activity Coefficient, Liquid Phase 1 / Methane,,0.37327,0.307414,0.317064,0.37327
+Activity Coefficient, Liquid Phase 1 / Ethane,,0.735813,0.713553,0.699944,0.735813
+Activity Coefficient, Liquid Phase 1 / Propane,,0.878257,0.894955,0.856033,0.878257
+Activity Coefficient, Liquid Phase 1 / N-butane,,0.987567,1.03112,0.971036,0.987567
+Activity Coefficient, Liquid Phase 1 / N-hexane,,1.04428,1.12205,1.02809,1.04428
+Activity Coefficient, Liquid Phase 1 / N-decane,,1.19216,1.40563,1.18224,1.19216
+Activity Coefficient, Liquid Phase 2 / Methane,,0,0,0,0
+Activity Coefficient, Liquid Phase 2 / Ethane,,0,0,0,0
+Activity Coefficient, Liquid Phase 2 / Propane,,0,0,0,0
+Activity Coefficient, Liquid Phase 2 / N-butane,,0,0,0,0
+Activity Coefficient, Liquid Phase 2 / N-hexane,,0,0,0,0
+Activity Coefficient, Liquid Phase 2 / N-decane,,0,0,0,0
+Fugacity Coefficient, Vapor Phase / Methane,Pa,1.00195,0.964712,1.00195,1.00263
+Fugacity Coefficient, Vapor Phase / Ethane,Pa,0.991035,0.855953,0.991035,0.992093
+Fugacity Coefficient, Vapor Phase / Propane,Pa,0.982169,0.77839,0.982169,0.983636
+Fugacity Coefficient, Vapor Phase / N-butane,Pa,0.973372,0.708984,0.973372,0.975157
+Fugacity Coefficient, Vapor Phase / N-hexane,Pa,0.955027,0.583471,0.955027,0.957543
+Fugacity Coefficient, Vapor Phase / N-decane,Pa,0.920639,0.400562,0.920639,0.924653
+Fugacity Coefficient, Liquid Phase 1 / Methane,Pa,184.302,10.0643,196.658,184.302
+Fugacity Coefficient, Liquid Phase 1 / Ethane,Pa,24.3907,1.56381,29.1026,24.3907
+Fugacity Coefficient, Liquid Phase 1 / Propane,Pa,6.3464,0.450088,8.11061,6.3464
+Fugacity Coefficient, Liquid Phase 1 / N-butane,Pa,1.70809,0.133431,2.3426,1.70809
+Fugacity Coefficient, Liquid Phase 1 / N-hexane,Pa,0.127704,0.0120557,0.201181,0.127704
+Fugacity Coefficient, Liquid Phase 1 / N-decane,Pa,0.000997247,0.000139961,0.00204997,0.000997247
+Fugacity Coefficient, Liquid Phase 2 / Methane,Pa,,,,
+Fugacity Coefficient, Liquid Phase 2 / Ethane,Pa,,,,
+Fugacity Coefficient, Liquid Phase 2 / Propane,Pa,,,,
+Fugacity Coefficient, Liquid Phase 2 / N-butane,Pa,,,,
+Fugacity Coefficient, Liquid Phase 2 / N-hexane,Pa,,,,
+Fugacity Coefficient, Liquid Phase 2 / N-decane,Pa,,,,
+Diffusion Coefficient, Vapor Phase / Methane,m2/s,8.71177E-11,4.74461E-12,8.71177E-11,8.71177E-11
+Diffusion Coefficient, Vapor Phase / Ethane,m2/s,4.27466E-11,2.32807E-12,4.27466E-11,4.27466E-11
+Diffusion Coefficient, Vapor Phase / Propane,m2/s,2.75615E-11,1.50106E-12,2.75615E-11,2.75615E-11
+Diffusion Coefficient, Vapor Phase / N-butane,m2/s,2.00509E-11,1.09202E-12,2.00509E-11,2.00509E-11
+Diffusion Coefficient, Vapor Phase / N-hexane,m2/s,1.27177E-11,6.92634E-13,1.27177E-11,1.27177E-11
+Diffusion Coefficient, Vapor Phase / N-decane,m2/s,7.10962E-12,3.87205E-13,7.10962E-12,7.10962E-12
+Diffusion Coefficient, Liquid Phase 1 / Methane,m2/s,2.22697E-07,3.17566E-07,,2.22697E-07
+Diffusion Coefficient, Liquid Phase 1 / Ethane,m2/s,,2.77648E-07,,
+Diffusion Coefficient, Liquid Phase 1 / Propane,m2/s,2.16212E-07,3.03333E-07,,2.16212E-07
+Diffusion Coefficient, Liquid Phase 1 / N-butane,m2/s,2.29375E-07,3.23501E-07,,2.29375E-07
+Diffusion Coefficient, Liquid Phase 1 / N-hexane,m2/s,2.38986E-07,3.38143E-07,,2.38986E-07
+Diffusion Coefficient, Liquid Phase 1 / N-decane,m2/s,2.41945E-07,3.42984E-07,,2.41945E-07
+Diffusion Coefficient, Liquid Phase 2 / Methane,m2/s,,,,
+Diffusion Coefficient, Liquid Phase 2 / Ethane,m2/s,,,,
+Diffusion Coefficient, Liquid Phase 2 / Propane,m2/s,,,,
+Diffusion Coefficient, Liquid Phase 2 / N-butane,m2/s,,,,
+Diffusion Coefficient, Liquid Phase 2 / N-hexane,m2/s,,,,
+Diffusion Coefficient, Liquid Phase 2 / N-decane,m2/s,,,,
+Ideal Gas Heat Capacity Cp (Vapor),kJ/kg,1.72927,1.93411,1.72927,1.768
+Ideal Gas Heat Capacity Cp (Liquid 1),kJ/kg,1.61027,1.67243,1.65462,1.61027
+Ideal Gas Heat Capacity Cp (Liquid 2),kJ/kg,0,0,0,0
+Ideal Gas Heat Capacity Cp (Overall Liquid),kJ/kg,0,0,0,0
+Ideal Gas Heat Capacity Cp (Solid),kJ/kg,0,0,0,0
+Ideal Gas Heat Capacity Ratio (Vapor),,1.14498,1.21217,1.14498,1.13318
+Ideal Gas Heat Capacity Ratio (Liquid 1),,1.04984,1.05504,1.04738,1.04984
+Ideal Gas Heat Capacity Ratio (Liquid 2),,0,0,0,0
+Ideal Gas Heat Capacity Ratio (Overall Liquid),,0,0,0,0
+Ideal Gas Heat Capacity Ratio (Solid),,0,0,0,0
+CO2 Loading,,0,0,0,0
+CO2 Partial Pressure,Pa,0,0,0,0
+H2S Loading,,0,0,0,0
+H2S Partial Pressure,Pa,0,0,0,0
+Mean Particle Size (Solid),mm,0,0,0,0
+Particle Size Standard Deviation (Solid),mm,0,0,0,0
+Volumetric Fraction (Vapor),,0.972356,0,1,0
+Volumetric Fraction (Overall Liquid),,0.0276443,1,0,1
+Volumetric Fraction (Liquid 1),,0.0276443,1,0,1
+Volumetric Fraction (Liquid 2),,0,0,0,0
+Volumetric Fraction (Solid),,0,0,0,0

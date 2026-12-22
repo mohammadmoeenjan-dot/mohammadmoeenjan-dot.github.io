@@ -1,0 +1,328 @@
+﻿Property / Streams,Units,Feed,Liquid,Two Phase,Vapor
+Type,,Feed,Product,Inner,Product
+Temperature,K,300,360,360,360
+Pressure,Pa,101325,101325,101325,101325
+Mass Flow,kg/s,1,0.361758,1,0.638235
+Molar Flow,mol/s,38.6076,17.4393,38.6076,21.1683
+Volumetric Flow,m3/s,0.00111568,0.000399476,0.625695,0.625291
+Density (Mixture),kg/m3,896.313,905.58,1.59822,1.0207
+Molecular Weight (Mixture),kg/kmol,25.9016,20.7438,25.9016,30.1505
+Specific Enthalpy (Mixture),kJ/kg,6.24988,240.339,1062.07,1527.84
+Specific Entropy (Mixture),kJ/[kg.K],0.0208962,0.731995,2.98129,4.25621
+Molar Enthalpy (Mixture),kJ/kmol,161.882,4985.54,27509.4,46065.2
+Molar Entropy (Mixture),kJ/[kmol.K],0.541247,15.1844,77.2202,128.327
+Thermal Conductivity (Mixture),W/[m.K],0.310282,0.487841,0.232751,0.0225977
+Density (Vapor),kg/m3,0,0,1.0207,1.0207
+Molecular Weight (Vapor),kg/kmol,0,0,30.1505,30.1505
+Specific Enthalpy (Vapor),kJ/kg,0,0,1527.84,1527.84
+Specific Entropy (Vapor),kJ/[kg.K],0,0,4.25621,4.25621
+Molar Enthalpy (Vapor),kJ/kmol,0,0,46065.2,46065.2
+Molar Entropy (Vapor),kJ/[kmol.K],0,0,128.327,128.327
+Thermal Conductivity (Vapor),W/[m.K],0,0,0.0225977,0.0225977
+Kinematic Viscosity (Vapor),m2/s,0,0,1.16458E-05,1.16458E-05
+Dynamic Viscosity (Vapor),Pa.s,0,0,1.18869E-05,1.18869E-05
+Heat Capacity (Vapor),kJ/[kg.K],0,0,1.73063,1.73063
+Heat Capacity Ratio (Vapor),,,,1.20347,1.20347
+Mass Flow (Vapor),kg/s,0,0,0.638235,0.638235
+Molar Flow (Vapor),mol/s,0,0,21.1683,21.1683
+Volumetric Flow (Vapor),m3/s,0,0,0.625291,0.625291
+Compressibility Factor (Vapor),,0,0,0.986178,0.986178
+Molar Fraction (Vapor),,0,0,0.548294,1
+Mass Fraction (Vapor),,0,0,0.63824,1
+Volumetric Fraction (Vapor),,0,0,0.999354,1
+Density (Overall Liquid),kg/m3,896.313,905.58,905.58,0
+Molecular Weight (Overall Liquid),kg/kmol,25.9016,20.7438,20.7438,
+Specific Enthalpy (Overall Liquid),kJ/kg,6.24988,240.339,240.339,0
+Specific Entropy (Overall Liquid),kJ/[kg.K],0.0208962,0.731995,0.731995,0
+Molar Enthalpy (Overall Liquid),kJ/kmol,161.882,4985.54,4985.54,
+Molar Entropy (Overall Liquid),kJ/[kmol.K],0.541247,15.1844,15.1844,
+Thermal Conductivity (Overall Liquid),W/[m.K],0.310282,0.487841,0.487841,0
+Kinematic Viscosity (Overall Liquid),m2/s,1.01656E-06,3.61483E-07,3.61483E-07,0
+Dynamic Viscosity (Overall Liquid),Pa.s,0.000911156,0.000327352,0.000327352,0
+Heat Capacity (Overall Liquid),kJ/[kg.K],3.32115,3.9721,3.9721,0
+Heat Capacity Ratio (Overall Liquid),,1,1,1,
+Mass Flow (Overall Liquid),kg/s,1,0.361758,0.361758,0
+Molar Flow (Overall Liquid),mol/s,38.6076,17.4393,17.4393,0
+Volumetric Flow (Overall Liquid),m3/s,0.00111568,0.000399476,0.000399476,0
+Compressibility Factor (Overall Liquid),,0.000976797,0.000789371,0.000789371,0
+Molar Fraction (Overall Liquid),,1,1,0.451706,0
+Mass Fraction (Overall Liquid),,1,1,0.36176,0
+Volumetric Fraction (Overall Liquid),,1,1,0.000638451,0
+Density (Liquid 1),kg/m3,896.313,905.58,905.58,0
+Molar Weight (Liquid 1),kg/kmol,25.9016,20.7438,20.7438,0
+Specific Enthalpy (Liquid 1),kJ/kg,6.24988,240.339,240.339,0
+Specific Entropy (Liquid 1),kJ/[kg.K],0.0208962,0.731995,0.731995,0
+Molar Enthalpy (Liquid 1),kJ/kmol,161.882,4985.54,4985.54,0
+Molar Entropy (Liquid 1),kJ/[kmol.K],0.541247,15.1844,15.1844,0
+Thermal Conductivity (Liquid 1),W/[m.K],0.310282,0.487841,0.487841,0
+Kinematic Viscosity (Liquid 1),m2/s,1.01656E-06,3.61483E-07,3.61483E-07,0
+Dynamic Viscosity (Liquid 1),Pa.s,0.000911156,0.000327352,0.000327352,0
+Heat Capacity (Liquid 1),kJ/[kg.K],3.32115,3.9721,3.9721,0
+Heat Capacity Ratio (Liquid 1),,1,1,1,
+Mass Flow (Liquid 1),kg/s,1,0.361758,0.361758,0
+Molar Flow (Liquid 1),mol/s,38.6076,17.4393,17.4393,0
+Volumetric Flow (Liquid 1),m3/s,0.00111568,0.000399476,0.000399476,0
+Compressibility Factor (Liquid 1),,0.000976797,0.000789371,0.000789371,0
+Molar Fraction (Liquid 1),,1,1,0.451706,0
+Mass Fraction (Liquid 1),,1,1,0.36176,0
+Volumetric Fraction (Liquid 1),,1,1,0.000638451,0
+Density (Liquid 2),kg/m3,0,0,0,0
+Molar Weight (Liquid 2),kg/kmol,0,0,0,0
+Specific Enthalpy (Liquid 2),kJ/kg,0,0,0,0
+Specific Entropy (Liquid 2),kJ/[kg.K],0,0,0,0
+Molar Enthalpy (Liquid 2),kJ/kmol,0,0,0,0
+Molar Entropy (Liquid 2),kJ/[kmol.K],0,0,0,0
+Thermal Conductivity (Liquid 2),W/[m.K],0,0,0,0
+Kinematic Viscosity (Liquid 2),m2/s,0,0,0,0
+Dynamic Viscosity (Liquid 2),Pa.s,0,0,0,0
+Heat Capacity (Liquid 2),kJ/[kg.K],0,0,0,0
+Heat Capacity Ratio (Liquid 2),,,,,
+Mass Flow (Liquid 2),kg/s,0,0,0,0
+Molar Flow (Liquid 2),mol/s,0,0,0,0
+Volumetric Flow (Liquid 2),m3/s,0,0,0,0
+Compressibility Factor (Liquid 2),,0,0,0,0
+Molar Fraction (Liquid 2),,0,0,0,0
+Mass Fraction (Liquid 2),,0,0,0,0
+Volumetric Fraction (Liquid 2),,0,0,0,0
+Density (Aqueous),kg/m3,0,0,0,0
+Molecular Weight (Aqueous),kg/kmol,0,0,0,0
+Specific Enthalpy (Aqueous),kJ/kg,0,0,0,0
+Specific Entropy (Aqueous),kJ/[kg.K],0,0,0,0
+Molar Enthalpy (Aqueous),kJ/kmol,0,0,0,0
+Molar Entropy (Aqueous),kJ/[kmol.K],0,0,0,0
+Thermal Conductivity (Aqueous),W/[m.K],0,0,0,0
+Kinematic Viscosity (Aqueous),m2/s,0,0,0,0
+Dynamic Viscosity (Aqueous),Pa.s,0,0,0,0
+Heat Capacity (Aqueous),kJ/[kg.K],0,0,0,0
+Heat Capacity Ratio (Aqueous),,,,,
+Mass Flow (Aqueous),kg/s,0,0,0,0
+Molar Flow (Aqueous),mol/s,0,0,0,0
+Volumetric Flow (Aqueous),m3/s,0,0,0,0
+Compressibility Factor (Aqueous),,0,0,0,0
+Molar Fraction (Aqueous),,0,0,0,0
+Aqueous Mass Fraction,,0,0,0,0
+Aqueous Volumetric Fraction,,0,0,0,0
+Density (Solid),kg/m3,0,0,0,0
+Molecular Weight (Solid),kg/kmol,0,0,0,0
+Specific Enthalpy (Solid),kJ/kg,0,0,0,0
+Specific Entropy (Solid),kJ/[kg.K],0,0,0,0
+Molar Enthalpy (Solid),kJ/kmol,0,0,0,0
+Molar Entropy (Solid),kJ/[kmol.K],0,0,0,0
+Thermal Conductivity (Solid),W/[m.K],0,0,0,0
+Kinematic Viscosity (Solid),m2/s,0,0,0,0
+Dynamic Viscosity (Solid),Pa.s,0,0,0,0
+Solid Heat Capacity (Cp),kJ/[kg.K],0,0,0,0
+Solid Heat Capacity Ratio (Cp/Cv),,,,,
+Mass Flow (Solid),kg/s,0,0,0,0
+Molar Flow (Solid),mol/s,0,0,0,0
+Volumetric Flow (Solid),m3/s,0,0,0,0
+Compressibility Factor (Solid),,0,0,0,0
+Molar Fraction (Solid),,0,0,0,0
+Mass Fraction (Solid),,0,0,0,0
+Volumetric Fraction (Solid),,0,0,0,0
+Molar Fraction (Mixture) / Water,,0.718879,0.902738,0.718879,0.567421
+Molar Fraction (Mixture) / Ethanol,,0.281121,0.0972622,0.281121,0.432579
+Mass Fraction (Mixture) / Water,,0.5,0.783997,0.5,0.339041
+Mass Fraction (Mixture) / Ethanol,,0.5,0.216003,0.5,0.660959
+Molar Flow (Mixture) / Water,mol/s,27.7542,15.7431,27.7542,12.0113
+Molar Flow (Mixture) / Ethanol,mol/s,10.8534,1.69619,10.8534,9.15698
+Mass Flow (Mixture) / Water,kg/s,0.5,0.283617,0.5,0.216388
+Mass Flow (Mixture) / Ethanol,kg/s,0.5,0.0781406,0.5,0.421848
+Molar Fraction (Vapor) / Water,,0.508121,0,0.567421,0.567421
+Molar Fraction (Vapor) / Ethanol,,0.491879,0,0.432579,0.432579
+Molar Fraction (Overall Liquid) / Water,,0.718879,0.902738,0.902738,
+Molar Fraction (Overall Liquid) / Ethanol,,0.281121,0.0972622,0.0972622,
+Molar Fraction (Liquid 1) / Water,,0.718879,0.902738,0.902738,0
+Molar Fraction (Liquid 1) / Ethanol,,0.281121,0.0972622,0.0972622,0
+Molar Fraction (Liquid 2) / Water,,0,0,0,0
+Molar Fraction (Liquid 2) / Ethanol,,0,0,0,0
+Molar Fraction (Aqueous) / Water,,0,0,0,0
+Molar Fraction (Aqueous) / Ethanol,,0,0,0,0
+Mass Fraction (Vapor) / Water,,0.287733,0,0.339041,0.339041
+Mass Fraction (Vapor) / Ethanol,,0.712267,0,0.660959,0.660959
+Mass Fraction (Overall Liquid) / Water,,0.5,0.783997,0.783997,
+Mass Fraction (Overall Liquid) / Ethanol,,0.5,0.216003,0.216003,
+Mass Fraction (Liquid 1) / Water,,0.5,0.783997,0.783997,0
+Mass Fraction (Liquid 1) / Ethanol,,0.5,0.216003,0.216003,0
+Mass Fraction (Liquid 2) / Water,,0,0,0,0
+Mass Fraction (Liquid 2) / Ethanol,,0,0,0,0
+Mass Fraction (Aqueous) / Water,,0,0,0,0
+Mass Fraction (Aqueous) / Ethanol,,0,0,0,0
+Molar Flow (Vapor) / Water,mol/s,0,0,12.0113,12.0113
+Molar Flow (Vapor) / Ethanol,mol/s,0,0,9.15698,9.15698
+Molar Flow (Overall Liquid) / Water,mol/s,27.7542,15.7431,15.7431,
+Molar Flow (Overall Liquid) / Ethanol,mol/s,10.8534,1.69619,1.69619,
+Molar Flow (Liquid 1) / Water,mol/s,27.7542,15.7431,15.7431,0
+Molar Flow (Liquid 1) / Ethanol,mol/s,10.8534,1.69619,1.69619,0
+Molar Flow (Liquid 2) / Water,mol/s,0,0,0,0
+Molar Flow (Liquid 2) / Ethanol,mol/s,0,0,0,0
+Molar Flow (Aqueous) / Water,mol/s,,,,
+Molar Flow (Aqueous) / Ethanol,mol/s,,,,
+Mass Flow (Vapor) / Water,kg/s,0,0,0.216388,0.216388
+Mass Flow (Vapor) / Ethanol,kg/s,0,0,0.421848,0.421848
+Mass Flow (Overall Liquid) / Water,kg/s,0.5,0.283617,0.283617,
+Mass Flow (Overall Liquid) / Ethanol,kg/s,0.5,0.0781406,0.0781406,
+Mass Flow (Liquid 1) / Water,kg/s,0.5,0.283617,0.283617,0
+Mass Flow (Liquid 1) / Ethanol,kg/s,0.5,0.0781406,0.0781406,0
+Mass Flow (Liquid 2) / Water,kg/s,0,0,0,0
+Mass Flow (Liquid 2) / Ethanol,kg/s,0,0,0,0
+Mass Flow (Aqueous) / Water,kg/s,0,0,0,0
+Mass Flow (Aqueous) / Ethanol,kg/s,0,0,0,0
+Mole Fraction (Solid) / Water,,0,0,0,0
+Mole Fraction (Solid) / Ethanol,,0,0,0,0
+Mass Fraction (Solid) / Water,,0,0,0,0
+Mass Fraction (Solid) / Ethanol,,0,0,0,0
+Mole Flow (Solid) / Water,mol/s,0,0,0,0
+Mole Flow (Solid) / Ethanol,mol/s,0,0,0,0
+Mass Flow (Solid) / Water,kg/s,0,0,0,0
+Mass Flow (Solid) / Ethanol,kg/s,0,0,0,0
+Bubble Pressure at Stream Temperature,Pa,0,0,0,0
+Dew Pressure at Stream Temperature,Pa,0,0,0,0
+Bubble Temperature at Stream Pressure,K,0,0,0,0
+Dew Temperature at Stream Pressure,K,0,0,0,0
+Phases,,L,L,V+L,V
+pH (Liquid 1),,0,0,0,0
+Osmotic Coefficient (Liquid 1),,0,0,0,0
+Mean Ionic Activity Coefficient (Liquid 1),,0,0,0,0
+Freezing Point (Liquid 1),K,0,0,0,0
+Freezing Point Depression (Liquid 1),K.,0,0,0,0
+Isothermal Compressibility (Vapor),1/Pa,0,0,-0.000130285,-0.000130285
+Bulk Modulus (Vapor),Pa,0,0,-7675.49,-7675.49
+Speed of Sound (Vapor),m/s,0,0,,
+Joule-Thomson Coefficient (Vapor),K/Pa,0,0,6.35492E-08,6.35492E-08
+Internal Energy (Vapor),kJ/kg,0,0,1429.94,1429.94
+Gibbs Free Energy (Vapor),kJ/kg,0,0,-4.39509,-4.39509
+Helmholtz Free Energy (Vapor),kJ/kg,0,0,-102.293,-102.293
+Isothermal Compressibility (Overall Liquid),1/Pa,0,0,0,0
+Bulk Modulus (Overall Liquid),Pa,0,0,0,0
+Speed of Sound (Overall Liquid),m/s,0,0,0,0
+Joule-Thomson Coefficient (Overall Liquid),K/Pa,0,0,0,0
+Internal Energy (Overall Liquid),kJ/kg,6.15582,240.225,240.225,0
+Gibbs Free Energy (Overall Liquid),kJ/kg,-0.0189918,-23.1795,-23.1795,0
+Helmholtz Free Energy (Overall Liquid),kJ/kg,-0.113053,-23.2934,-23.2934,0
+Bulk Modulus (Liquid 1),Pa,-492.476,6495.9,6495.9,0
+Speed of Sound (Liquid 1),m/s,,2.67828,2.67828,0
+Joule-Thomson Coefficient (Liquid 1),K/Pa,-1.57862E-10,-1.30641E-10,-1.30641E-10,0
+Internal Energy (Liquid 1),kJ/kg,6.15582,240.225,240.225,0
+Gibbs Free Energy (Liquid 1),kJ/kg,-0.0189918,-23.1795,-23.1795,0
+Helmholtz Free Energy (Liquid 1),kJ/kg,-0.113053,-23.2934,-23.2934,0
+Isothermal Compressibility (Liquid 1),1/Pa,-0.00203056,0.000153943,0.000153943,0
+Bulk Modulus (Liquid 2),Pa,0,0,0,0
+Speed of Sound (Liquid 2),m/s,0,0,0,0
+Joule-Thomson Coefficient (Liquid 2),K/Pa,0,0,0,0
+Internal Energy (Liquid 2),kJ/kg,0,0,0,0
+Gibbs Free Energy (Liquid 2),kJ/kg,0,0,0,0
+Helmholtz Free Energy (Liquid 2),kJ/kg,0,0,0,0
+Isothermal Compressibility (Liquid 2),1/Pa,0,0,0,0
+Bulk Modulus (Liquid 3),Pa,0,0,0,0
+Speed of Sound (Liquid 3),m/s,0,0,0,0
+Joule-Thomson Coefficient (Liquid 3),K/Pa,0,0,0,0
+Internal Energy (Liquid 3),kJ/kg,0,0,0,0
+Gibbs Free Energy (Liquid 3),kJ/kg,0,0,0,0
+Helmholtz Free Energy (Liquid 3),kJ/kg,0,0,0,0
+Isothermal Compressibility (Liquid 3),1/Pa,0,0,0,0
+Bulk Modulus (Aqueous),Pa,0,0,0,0
+Speed of Sound (Aqueous),m/s,0,0,0,0
+Joule-Thomson Coefficient (Aqueous),K/Pa,0,0,0,0
+Internal Energy (Aqueous),kJ/kg,0,0,0,0
+Gibbs Free Energy (Aqueous),kJ/kg,0,0,0,0
+Helmholtz Free Energy (Aqueous),kJ/kg,0,0,0,0
+Isothermal Compressibility (Aqueous),1/Pa,0,0,0,0
+Bulk Modulus (Solid),Pa,0,0,0,0
+Speed of Sound (Solid),m/s,0,0,0,0
+Joule-Thomson Coefficient (Solid),K/Pa,0,0,0,0
+Internal Energy (Solid),kJ/kg,0,0,0,0
+Gibbs Free Energy (Solid),kJ/kg,0,0,0,0
+Helmholtz Free Energy (Solid),kJ/kg,0,0,0,0
+Isothermal Compressibility (Solid),1/Pa,0,0,0,0
+Internal Energy (Mixture),kJ/kg,6.15582,240.225,999.55,1429.94
+Gibbs Free Energy (Mixture),kJ/kg,-0.0189918,-23.1795,-11.1905,-4.39509
+Helmholtz Free Energy (Mixture),kJ/kg,-0.113053,-23.2934,-73.7141,-102.293
+Molar Internal Energy (Mixture),kJ/kmol,159.446,4983.17,25890,43113.5
+Molar Gibbs Free Energy (Mixture),kJ/kmol,-0.491918,-480.831,-289.853,-132.514
+Molar Helmholtz Free Energy (Mixture),kJ/kmol,-2.92825,-483.194,-1909.31,-3084.19
+Molar Internal Energy (Vapor),kJ/kmol,0,0,43113.5,43113.5
+Molar Gibbs Free Energy (Vapor),kJ/kmol,0,0,-132.514,-132.514
+Molar Helmholtz Free Energy (Vapor),kJ/kmol,0,0,-3084.19,-3084.19
+Molar Internal Energy (Overall Liquid),kJ/kmol,159.446,4983.17,4983.17,
+Molar Gibbs Free Energy (Overall Liquid),kJ/kmol,-0.491918,-480.831,-480.831,
+Molar Helmholtz Free Energy (Overall Liquid),kJ/kmol,-2.92825,-483.194,-483.194,
+Molar Internal Energy (Liquid 1),kJ/kmol,159.446,4983.17,4983.17,0
+Molar Gibbs Free Energy (Liquid 1),kJ/kmol,-0.491918,-480.831,-480.831,0
+Molar Helmholtz Free Energy (Liquid 1),kJ/kmol,-2.92825,-483.194,-483.194,0
+Molar Internal Energy (Liquid 2),kJ/kmol,0,0,0,0
+Molar Gibbs Free Energy (Liquid 2),kJ/kmol,0,0,0,0
+Molar Helmholtz Free Energy (Liquid 2),kJ/kmol,0,0,0,0
+Molar Internal Energy (Liquid 3),kJ/kmol,0,0,0,0
+Molar Gibbs Free Energy (Liquid 3),kJ/kmol,0,0,0,0
+Molar Helmholtz Free Energy (Liquid 3),kJ/kmol,0,0,0,0
+Molar Internal Energy (Aqueous Phase),kJ/kmol,0,0,0,0
+Molar Gibbs Free Energy (Aqueous Phase),kJ/kmol,0,0,0,0
+Molar Helmholtz Free Energy (Aqueous Phase),kJ/kmol,0,0,0,0
+Molar Internal Energy (Solid),kJ/kmol,0,0,0,0
+Molar Gibbs Free Energy (Solid),kJ/kmol,0,0,0,0
+Molar Helmholtz Free Energy (Solid),kJ/kmol,0,0,0,0
+Molality (Mixture) / Water,mol/Kg Water,0,0,0,0
+Molality (Mixture) / Ethanol,mol/Kg Water,0,0,0,0
+Molality (Vapor Phase) / Water,mol/Kg Water,0,0,0,0
+Molality (Vapor Phase) / Ethanol,mol/Kg Water,0,0,0,0
+Molality (Overall Liquid) / Water,mol/Kg Water,0,0,0,0
+Molality (Overall Liquid) / Ethanol,mol/Kg Water,0,0,0,0
+Molality (Liquid Phase 1) / Water,mol/Kg Water,0,0,0,0
+Molality (Liquid Phase 1) / Ethanol,mol/Kg Water,0,0,0,0
+Molality (Liquid Phase 2) / Water,mol/Kg Water,0,0,0,0
+Molality (Liquid Phase 2) / Ethanol,mol/Kg Water,0,0,0,0
+Molality (Solid Phase) / Water,mol/Kg Water,0,0,0,0
+Molality (Solid Phase) / Ethanol,mol/Kg Water,0,0,0,0
+Molarity (Mixture) / Water,mol/m3,24876.5,39409.5,44.3574,19.2092
+Molarity (Mixture) / Ethanol,mol/m3,9728.06,4246.03,17.3462,14.6443
+Molarity (Vapor Phase) / Water,mol/m3,0,0,19.2092,19.2092
+Molarity (Vapor Phase) / Ethanol,mol/m3,0,0,14.6443,14.6443
+Molarity (Overall Liquid) / Water,mol/m3,24876.5,39409.5,39409.5,0
+Molarity (Overall Liquid) / Ethanol,mol/m3,9728.06,4246.03,4246.03,0
+Molarity (Liquid Phase 1) / Water,mol/m3,24876.5,39409.5,39409.5,0
+Molarity (Liquid Phase 1) / Ethanol,mol/m3,9728.06,4246.03,4246.03,0
+Molarity (Liquid Phase 2) / Water,mol/m3,0,0,0,0
+Molarity (Liquid Phase 2) / Ethanol,mol/m3,0,0,0,0
+Molarity (Aqueous Phase) / Water,mol/m3,0,0,0,0
+Molarity (Aqueous Phase) / Ethanol,mol/m3,0,0,0,0
+Molarity (Solid Phase) / Water,mol/m3,0,0,0,0
+Molarity (Solid Phase) / Ethanol,mol/m3,0,0,0,0
+Energy Flow,kW,-9255.12,-4118.48,-8199.29,-4080.82
+Activity Coefficient, Liquid Phase 1 / Water,,1.21044,1.02384,1.02384,0
+Activity Coefficient, Liquid Phase 1 / Ethanol,,1.92433,3.25885,3.25885,0
+Activity Coefficient, Liquid Phase 2 / Water,,0,0,0,0
+Activity Coefficient, Liquid Phase 2 / Ethanol,,0,0,0,0
+Fugacity Coefficient, Vapor Phase / Water,Pa,1,0,1,1
+Fugacity Coefficient, Vapor Phase / Ethanol,Pa,1,0,1,1
+Fugacity Coefficient, Liquid Phase 1 / Water,Pa,0.0423037,0.628569,0.628569,0
+Fugacity Coefficient, Liquid Phase 1 / Ethanol,Pa,0.166483,4.45028,4.45028,0
+Fugacity Coefficient, Liquid Phase 2 / Water,Pa,,0,,0
+Fugacity Coefficient, Liquid Phase 2 / Ethanol,Pa,,0,,0
+Diffusion Coefficient, Vapor Phase / Water,m2/s,3.2332E-10,4.44836E-10,4.44836E-10,4.44836E-10
+Diffusion Coefficient, Vapor Phase / Ethanol,m2/s,8.09284E-11,1.11344E-10,1.11344E-10,1.11344E-10
+Diffusion Coefficient, Liquid Phase 1 / Water,m2/s,2.93496E-09,9.63299E-09,9.63299E-09,
+Diffusion Coefficient, Liquid Phase 1 / Ethanol,m2/s,1.43688E-09,,,
+Diffusion Coefficient, Liquid Phase 2 / Water,m2/s,,,,
+Diffusion Coefficient, Liquid Phase 2 / Ethanol,m2/s,,,,
+Ideal Gas Heat Capacity Cp (Vapor),kJ/kg,0,0,1.71454,1.71454
+Ideal Gas Heat Capacity Cp (Liquid 1),kJ/kg,1.6452,1.83008,1.83008,0
+Ideal Gas Heat Capacity Cp (Liquid 2),kJ/kg,0,0,0,0
+Ideal Gas Heat Capacity Cp (Overall Liquid),kJ/kg,0,0,0,0
+Ideal Gas Heat Capacity Cp (Solid),kJ/kg,0,0,0,0
+Ideal Gas Heat Capacity Ratio (Vapor),,0,0,1.19165,1.19165
+Ideal Gas Heat Capacity Ratio (Liquid 1),,1.2424,1.28042,1.28042,0
+Ideal Gas Heat Capacity Ratio (Liquid 2),,0,0,0,0
+Ideal Gas Heat Capacity Ratio (Overall Liquid),,0,0,0,0
+Ideal Gas Heat Capacity Ratio (Solid),,0,0,0,0
+CO2 Loading,,0,0,0,0
+CO2 Partial Pressure,Pa,0,0,0,0
+H2S Loading,,0,0,0,0
+H2S Partial Pressure,Pa,0,0,0,0
+Mean Particle Size (Solid),mm,0,0,0,0
+Particle Size Standard Deviation (Solid),mm,0,0,0,0
+Volumetric Fraction (Vapor),,0,0,0.999362,1
+Volumetric Fraction (Overall Liquid),,1,1,0.000638456,0
+Volumetric Fraction (Liquid 1),,1,1,0.000638456,0
+Volumetric Fraction (Liquid 2),,0,0,0,0
+Volumetric Fraction (Solid),,0,0,0,0
