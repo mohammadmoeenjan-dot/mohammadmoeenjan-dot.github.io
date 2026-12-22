@@ -6,9 +6,48 @@
   <title>Mohammad Moeen Jan | Chemical Engineering Portfolio</title>
   <meta
     name="description"
-    content="Portfolio of Mohammad Moeen Jan (Moeen), B.S. Chemical Engineering freshman at American University of the Middle East (AUM), Kuwait. Featuring interactive DWSIM process simulations, Team WildCard Hydrogen Fuel Cell Chem-E-Car, and Tyre-to-Tile piezoelectric energy harvester."
+    content="Portfolio of Mohammad Moeen Jan (Moeen), B.S. Chemical Engineering student at American University of the Middle East (AUM), Kuwait. 4.00 GPA (Dean's Honor List), 1st Place Tyre-to-Tile, 3rd Place Team WildCard H2 Chem-E-Car, AIChE Safety trained, and downloadable DWSIM flowsheets."
   />
   <meta name="theme-color" content="#070b14" />
+  <link rel="canonical" href="https://mohammadmoeenjan-dot.github.io/" />
+
+  <!-- Open Graph / Social Preview (LinkedIn, Teams, WhatsApp, Slack) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://mohammadmoeenjan-dot.github.io/" />
+  <meta property="og:title" content="Mohammad Moeen Jan | Chemical Engineering Portfolio" />
+  <meta
+    property="og:description"
+    content="4.00 GPA Chemical Engineering student at AUM Kuwait (Dean's Honor List). 1st Place Tyre-to-Tile, 3rd Place Team WildCard H2 Chem-E-Car, AIChE Safety trained, and downloadable DWSIM flowsheets."
+  />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Mohammad Moeen Jan | Chemical Engineering Portfolio" />
+  <meta
+    name="twitter:description"
+    content="Interactive DWSIM flowsheets (.dwxmz), Team WildCard H2 Chem-E-Car, and Tyre-to-Tile simulations by Mohammad Moeen Jan (AUM Kuwait, 4.00 GPA)."
+  />
+
+  <!-- Structured Data for Search Engines -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Mohammad Moeen Jan",
+      "alternateName": "Moeen",
+      "url": "https://mohammadmoeenjan-dot.github.io/",
+      "sameAs": [
+        "https://www.linkedin.com/in/mohammad-jan/"
+      ],
+      "jobTitle": "Chemical Engineering Undergraduate",
+      "affiliation": {
+        "@type": "CollegeOrUniversity",
+        "name": "American University of the Middle East (AUM)"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "KW"
+      }
+    }
+  </script>
 
   <!-- Inline SVG Favicon -->
   <link
@@ -69,9 +108,9 @@
     :root {
       --bg: #f8fafc;
       --bg-elev: #ffffff;
-      --card: rgba(255, 255, 255, 0.9);
-      --border: rgba(15, 23, 42, 0.1);
-      --border-strong: rgba(6, 182, 212, 0.45);
+      --card: rgba(255, 255, 255, 0.92);
+      --border: rgba(15, 23, 42, 0.11);
+      --border-strong: rgba(6, 182, 212, 0.5);
       --text: #0f172a;
       --text-muted: #475569;
       --cyan: #0891b2;
@@ -256,10 +295,11 @@
     @keyframes wheelSpin { to { transform: rotate(360deg); } }
 
     /* Smooth Car Group Motion */
-    #simCarGroup { transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+    #simCarGroup { transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1); }
 
-    /* Tyre-to-Tile press animation */
-    #simTilePad { transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), filter 0.14s ease; }
+    /* Tyre-to-Tile press animation & keyboard focus ring */
+    #simTilePad { transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), filter 0.14s ease; outline: none; }
+    #simTilePad:focus-visible rect:first-child { stroke: #fbbf24; stroke-width: 3.5; }
     .tile-depressed { transform: translateY(6px) scale(0.985); filter: drop-shadow(0 0 14px rgba(16, 185, 129, 0.6)); }
     .led-glow {
       fill: #34d399 !important;
@@ -400,9 +440,6 @@
       100% { transform: translateY(-9px); opacity: 0; }
     }
 
-    .dwsim-stage-card {
-      transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
-    }
     .dwsim-param-tile {
       transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
     }
@@ -432,7 +469,7 @@
     }
 
     /* =====================================================================
-       CINEMATIC OPENING INTRO SEQUENCE
+       CINEMATIC OPENING INTRO SEQUENCE (Recruiter-paced, once per session)
        ===================================================================== */
     #cinemaIntro {
       position: fixed;
@@ -444,7 +481,7 @@
       justify-content: center;
       overflow: hidden;
       pointer-events: auto;
-      animation: cinemaSafetyFade 4.8s ease forwards;
+      animation: cinemaSafetyFade 3.6s ease forwards;
     }
     #cinemaIntro.cinema-hidden {
       display: none !important;
@@ -455,7 +492,6 @@
       100% { opacity: 0; visibility: hidden; pointer-events: none; }
     }
 
-    /* Split shutter panels for cinematic reveal */
     .cinema-panel {
       position: absolute;
       left: 0;
@@ -464,7 +500,7 @@
       background:
         radial-gradient(640px circle at 50% 100%, rgba(6, 182, 212, 0.14), transparent 65%),
         #050811;
-      transition: transform 0.85s var(--ease-out-expo);
+      transition: transform 0.72s var(--ease-out-expo);
       z-index: 1;
       will-change: transform;
     }
@@ -483,7 +519,6 @@
       background-size: auto, 28px 28px;
     }
 
-    /* Laser scanline sweep across the shutter */
     .cinema-scanline {
       position: absolute;
       left: 0;
@@ -495,7 +530,7 @@
       background: linear-gradient(90deg, transparent 5%, rgba(6, 182, 212, 0.55) 35%, rgba(16, 185, 129, 0.7) 50%, rgba(245, 158, 11, 0.45) 65%, transparent 95%);
       box-shadow: 0 0 18px rgba(6, 182, 212, 0.55);
       opacity: 0;
-      animation: cinemaScan 1.9s ease-in-out 0.15s forwards;
+      animation: cinemaScan 1.35s ease-in-out 0.1s forwards;
     }
     @keyframes cinemaScan {
       0% { transform: translateY(0); opacity: 0; }
@@ -504,7 +539,6 @@
       100% { transform: translateY(120vh); opacity: 0; }
     }
 
-    /* Center seam flash right before curtains part */
     .cinema-seam {
       position: absolute;
       left: 0;
@@ -520,7 +554,7 @@
       opacity: 0;
     }
     .cinema-seam-fire {
-      animation: cinemaSeamFlash 0.65s var(--ease-out-expo) forwards;
+      animation: cinemaSeamFlash 0.55s var(--ease-out-expo) forwards;
     }
     @keyframes cinemaSeamFlash {
       0% { opacity: 0; transform: translateY(-50%) scaleX(0); }
@@ -528,7 +562,6 @@
       100% { opacity: 0; transform: translateY(-50%) scaleX(1.06); }
     }
 
-    /* Core centered emblem & typography */
     .cinema-core {
       position: relative;
       z-index: 3;
@@ -537,10 +570,9 @@
       align-items: center;
       text-align: center;
       padding: 0 1.5rem;
-      transition: transform 0.48s var(--ease-out-expo), opacity 0.42s ease, filter 0.42s ease;
+      transition: transform 0.42s var(--ease-out-expo), opacity 0.36s ease, filter 0.36s ease;
     }
 
-    /* Hexagonal molecular ring animations */
     .cinema-orbit {
       transform-box: fill-box;
       transform-origin: center;
@@ -552,13 +584,13 @@
     .cinema-hex-outer {
       stroke-dasharray: 310;
       stroke-dashoffset: 310;
-      animation: cinemaDrawHex 1.05s var(--ease-out-expo) 0.08s forwards;
+      animation: cinemaDrawHex 0.8s var(--ease-out-expo) 0.05s forwards;
       filter: drop-shadow(0 0 10px rgba(6, 182, 212, 0.6));
     }
     .cinema-hex-inner {
       stroke-dasharray: 240;
       stroke-dashoffset: 240;
-      animation: cinemaDrawHex 0.95s var(--ease-out-expo) 0.25s forwards;
+      animation: cinemaDrawHex 0.72s var(--ease-out-expo) 0.16s forwards;
     }
     @keyframes cinemaDrawHex {
       to { stroke-dashoffset: 0; }
@@ -567,14 +599,14 @@
       opacity: 0;
       transform-box: fill-box;
       transform-origin: center;
-      animation: cinemaNodePop 0.45s var(--ease-out-expo) forwards;
+      animation: cinemaNodePop 0.35s var(--ease-out-expo) forwards;
     }
-    .cinema-node.n1 { animation-delay: 0.28s; }
-    .cinema-node.n2 { animation-delay: 0.40s; }
-    .cinema-node.n3 { animation-delay: 0.52s; }
-    .cinema-node.n4 { animation-delay: 0.64s; }
-    .cinema-node.n5 { animation-delay: 0.76s; }
-    .cinema-node.n6 { animation-delay: 0.88s; }
+    .cinema-node.n1 { animation-delay: 0.18s; }
+    .cinema-node.n2 { animation-delay: 0.26s; }
+    .cinema-node.n3 { animation-delay: 0.34s; }
+    .cinema-node.n4 { animation-delay: 0.42s; }
+    .cinema-node.n5 { animation-delay: 0.50s; }
+    .cinema-node.n6 { animation-delay: 0.58s; }
     @keyframes cinemaNodePop {
       0% { opacity: 0; transform: scale(0.2); }
       70% { opacity: 1; transform: scale(1.35); }
@@ -586,7 +618,7 @@
       filter: blur(6px);
       transform-box: fill-box;
       transform-origin: center;
-      animation: cinemaMonoIn 0.75s var(--ease-out-expo) 0.42s forwards;
+      animation: cinemaMonoIn 0.55s var(--ease-out-expo) 0.25s forwards;
     }
     @keyframes cinemaMonoIn {
       from { opacity: 0; filter: blur(6px); transform: scale(0.84); }
@@ -595,64 +627,85 @@
 
     .cinema-name {
       opacity: 0;
-      letter-spacing: 0.42em;
-      filter: blur(8px);
-      animation: cinemaNameIn 0.95s var(--ease-out-expo) 0.55s forwards;
+      letter-spacing: 0.36em;
+      filter: blur(6px);
+      animation: cinemaNameIn 0.72s var(--ease-out-expo) 0.36s forwards;
     }
     @keyframes cinemaNameIn {
-      0% { opacity: 0; letter-spacing: 0.42em; filter: blur(8px); transform: translateY(12px); }
+      0% { opacity: 0; letter-spacing: 0.36em; filter: blur(6px); transform: translateY(10px); }
       100% { opacity: 1; letter-spacing: 0.16em; filter: blur(0); transform: translateY(0); }
     }
 
     .cinema-sub {
       opacity: 0;
-      animation: cinemaFadeUp 0.7s var(--ease-out-expo) 0.92s forwards;
+      animation: cinemaFadeUp 0.55s var(--ease-out-expo) 0.62s forwards;
     }
     @keyframes cinemaFadeUp {
-      from { opacity: 0; transform: translateY(10px); }
+      from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
     .cinema-bar-fill {
       transform: scaleX(0);
       transform-origin: left;
-      animation: cinemaBarProgress 1.75s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+      animation: cinemaBarProgress 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
     }
     @keyframes cinemaBarProgress {
       to { transform: scaleX(1); }
     }
 
-    /* Exit state: split shutters open + emblem dissolves forward */
     #cinemaIntro.cinema-exit {
       pointer-events: none;
     }
     #cinemaIntro.cinema-exit .cinema-core {
       opacity: 0;
-      transform: scale(1.1);
-      filter: blur(10px);
+      transform: scale(1.08);
+      filter: blur(8px);
     }
     #cinemaIntro.cinema-exit .cinema-panel-top {
       transform: translateY(-102%);
-      transition-delay: 0.12s;
+      transition-delay: 0.08s;
     }
     #cinemaIntro.cinema-exit .cinema-panel-bottom {
       transform: translateY(102%);
-      transition-delay: 0.12s;
+      transition-delay: 0.08s;
     }
     #cinemaIntro.cinema-exit #cinemaSkipBtn,
     #cinemaIntro.cinema-exit .cinema-scanline {
       opacity: 0;
     }
 
-    /* Subtle hero settle synchronized with shutters opening */
     .hero-cinema-stage.cinema-primed {
       opacity: 0;
-      transform: translateY(20px) scale(0.985);
+      transform: translateY(18px) scale(0.988);
     }
     .hero-cinema-stage.cinema-hero-in {
       opacity: 1;
       transform: translateY(0) scale(1);
-      transition: opacity 0.85s var(--ease-out-expo), transform 0.95s var(--ease-out-expo);
+      transition: opacity 0.72s var(--ease-out-expo), transform 0.8s var(--ease-out-expo);
+    }
+
+    /* Scroll-triggered GPA Meter */
+    .gpa-peak-glow {
+      box-shadow: 0 0 28px -8px rgba(245, 158, 11, 0.55), 0 0 48px -18px rgba(16, 185, 129, 0.45);
+      border-color: rgba(245, 158, 11, 0.55) !important;
+    }
+    .gpa-value-pop {
+      animation: gpaValuePop 0.45s var(--ease-out-expo) both;
+    }
+    @keyframes gpaValuePop {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+      100% { transform: scale(1); }
+    }
+    .gpa-needle-halo {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: gpaHaloPulse 1.8s ease-in-out infinite;
+    }
+    @keyframes gpaHaloPulse {
+      0%, 100% { opacity: 0.35; transform: scale(0.9); }
+      50% { opacity: 0.85; transform: scale(1.35); }
     }
 
     /* Toast */
@@ -674,6 +727,30 @@
       mix-blend-mode: normal;
     }
 
+    /* Clean PDF / Print output for recruiters */
+    @media print {
+      #cinemaIntro, .ambient-glow, .cursor-aura, #molecularCanvas, #scrollProgress, #toast, header, button {
+        display: none !important;
+      }
+      body, html {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .glass-card {
+        backdrop-filter: none !important;
+        background: #ffffff !important;
+        border: 1px solid #cbd5e1 !important;
+        break-inside: avoid;
+      }
+      section {
+        break-inside: avoid;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -692,7 +769,7 @@
   <canvas id="molecularCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-75 dark:opacity-65" aria-hidden="true"></canvas>
   <div id="scrollProgress" aria-hidden="true"></div>
 
-  <!-- Cinematic Opening Intro Sequence -->
+  <!-- Cinematic Opening Intro Sequence (Plays once per session) -->
   <div id="cinemaIntro" role="presentation" aria-label="Opening animation">
     <div class="cinema-panel cinema-panel-top"></div>
     <div class="cinema-panel cinema-panel-bottom"></div>
@@ -725,7 +802,7 @@
         Mohammad Moeen Jan
       </div>
       <div class="cinema-sub mt-2.5 font-mono text-[10px] sm:text-xs tracking-[0.2em] uppercase text-cyan-300/85">
-        Chemical Engineering · AUM · 4.0 GPA
+        Chemical Engineering · AUM · 4.00 GPA
       </div>
 
       <div class="mt-7 w-48 sm:w-64 h-[2px] rounded-full bg-slate-800/90 overflow-hidden">
@@ -739,16 +816,16 @@
   </div>
 
   <!-- Toast Notification -->
-  <div id="toast" class="px-4 py-2.5 rounded-xl bg-slate-950/95 border border-cyan-500/45 text-slate-100 font-mono text-xs shadow-2xl backdrop-blur-md flex items-center gap-2">
+  <div id="toast" role="status" aria-live="polite" class="px-4 py-2.5 rounded-xl bg-slate-950/95 border border-cyan-500/45 text-slate-100 font-mono text-xs shadow-2xl backdrop-blur-md flex items-center gap-2">
     <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
     <span id="toastMsg">Copied!</span>
   </div>
 
   <!-- ================= NAVBAR ================= -->
-  <header class="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--bg)]/80 backdrop-blur-xl">
+  <header class="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--bg)]/85 backdrop-blur-xl">
     <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between" aria-label="Main navigation">
       <a href="#top" class="flex items-center gap-3 group">
-        <span class="w-9 h-9 rounded-xl bg-cyan-500/15 border border-cyan-500/45 text-cyan-400 font-display font-bold text-sm flex items-center justify-center group-hover:scale-105 transition-transform">
+        <span class="w-9 h-9 rounded-xl bg-cyan-500/15 border border-cyan-500/45 text-cyan-600 dark:text-cyan-400 font-display font-bold text-sm flex items-center justify-center group-hover:scale-105 transition-transform">
           MJ
         </span>
         <div class="leading-tight">
@@ -758,11 +835,11 @@
       </a>
 
       <div class="hidden md:flex items-center gap-1 p-1 rounded-xl border border-[var(--border)] bg-[var(--card)]">
-        <a href="#simulations" class="nav-spy-link px-3.5 py-1.5 rounded-lg text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text)] transition-colors">Simulations</a>
-        <a href="#dwsim" class="nav-spy-link px-3.5 py-1.5 rounded-lg text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text)] transition-colors">DWSIM PFDs</a>
-        <a href="#credentials" class="nav-spy-link px-3.5 py-1.5 rounded-lg text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text)] transition-colors">Credentials</a>
-        <a href="#tools" class="nav-spy-link px-3.5 py-1.5 rounded-lg text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text)] transition-colors">Tools</a>
-        <a href="#contact" class="nav-spy-link px-3.5 py-1.5 rounded-lg text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text)] transition-colors">Contact</a>
+        <a href="#simulations" data-spy="simulations" class="nav-spy-link px-3.5 py-1.5 rounded-lg border border-transparent text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text)] transition-colors">Simulations</a>
+        <a href="#dwsim" data-spy="dwsim" class="nav-spy-link px-3.5 py-1.5 rounded-lg border border-transparent text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text)] transition-colors">DWSIM PFDs</a>
+        <a href="#credentials" data-spy="credentials" class="nav-spy-link px-3.5 py-1.5 rounded-lg border border-transparent text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text)] transition-colors">Credentials</a>
+        <a href="#tools" data-spy="tools" class="nav-spy-link px-3.5 py-1.5 rounded-lg border border-transparent text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text)] transition-colors">Tools</a>
+        <a href="#contact" data-spy="contact" class="nav-spy-link px-3.5 py-1.5 rounded-lg border border-transparent text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text)] transition-colors">Contact</a>
       </div>
 
       <div class="flex items-center gap-2">
@@ -795,19 +872,19 @@
   <main id="top" class="relative z-10">
     <!-- ================= HERO ================= -->
     <section class="relative overflow-hidden border-b border-[var(--border)]">
-      <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
-        <div class="max-w-3xl hero-cinema-stage">
+      <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+        <div class="max-w-4xl hero-cinema-stage">
           <div class="flex flex-wrap items-center gap-2.5 mb-6">
-            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-emerald-500/35 bg-emerald-500/10 text-emerald-600 dark:text-emerald-300 font-mono text-xs">
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-emerald-500/35 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-mono text-xs">
               <span class="relative flex h-2 w-2">
                 <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                 <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
               </span>
               AUM Kuwait · B.S. Chemical Engineering Freshman (Spring 2026)
             </div>
-            <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-amber-500/40 bg-amber-500/10 text-amber-600 dark:text-amber-300 font-mono text-xs font-semibold">
+            <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-300 font-mono text-xs font-semibold">
               <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
-              4.0 GPA
+              4.00 GPA · Dean's Honor List
             </div>
           </div>
 
@@ -817,10 +894,10 @@
           </h1>
 
           <p class="mt-5 text-base sm:text-lg text-[var(--text-muted)] max-w-2xl leading-relaxed">
-            Known as <strong class="text-[var(--text)]">Moeen</strong> — maintaining a <strong class="text-amber-500">4.0 GPA</strong> while building interactive process simulations, <strong class="text-cyan-500">Team WildCard's</strong> hydrogen fuel cell Chem-E-Car, and circular-economy <strong class="text-emerald-500">Tyre-to-Tile</strong> energy harvesting systems.
+            Known as <strong class="text-[var(--text)]">Moeen</strong> — maintaining a <strong class="text-amber-600 dark:text-amber-400">4.00 GPA</strong> while building interactive process simulations, <strong class="text-cyan-600 dark:text-cyan-400">Team WildCard's</strong> hydrogen fuel cell Chem-E-Car, and circular-economy <strong class="text-emerald-600 dark:text-emerald-400">Tyre-to-Tile</strong> energy harvesting systems.
           </p>
 
-          <div class="mt-8 flex flex-wrap items-center gap-3.5">
+          <div class="mt-8 flex flex-wrap items-center gap-3">
             <a href="#simulations" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-slate-950 font-semibold text-sm shadow-lg shadow-cyan-500/25 transition-all">
               Launch Live Simulations
               <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
@@ -828,15 +905,38 @@
             <a href="#dwsim" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl glass-card font-semibold text-sm hover:border-cyan-400/60 transition-colors">
               View DWSIM PFDs
             </a>
+            <a href="#contact" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl border border-[var(--border)] bg-[var(--card)]/70 font-semibold text-sm text-[var(--text-muted)] hover:text-[var(--text)] hover:border-emerald-400/60 transition-colors">
+              Contact / Email
+            </a>
+          </div>
+
+          <!-- At-a-Glance Recruiter Snapshot -->
+          <div class="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="glass-card rounded-xl px-4 py-3.5">
+              <div class="font-display font-extrabold text-xl text-amber-600 dark:text-amber-400 tabular-nums">4.00 / 4.00</div>
+              <div class="mt-0.5 font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">Cumulative GPA</div>
+            </div>
+            <div class="glass-card rounded-xl px-4 py-3.5">
+              <div class="font-display font-extrabold text-xl text-emerald-600 dark:text-emerald-400">1st Place</div>
+              <div class="mt-0.5 font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">Tyre-to-Tile Project</div>
+            </div>
+            <div class="glass-card rounded-xl px-4 py-3.5">
+              <div class="font-display font-extrabold text-xl text-cyan-600 dark:text-cyan-400">3rd Place</div>
+              <div class="mt-0.5 font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">AUM Chem-E-Car</div>
+            </div>
+            <div class="glass-card rounded-xl px-4 py-3.5">
+              <div class="font-display font-extrabold text-xl text-[var(--text)]">2 Models</div>
+              <div class="mt-0.5 font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">Downloadable .dwxmz</div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ================= LIVE INTERACTIVE HARDWARE SIMULATIONS ================= -->
-    <section id="simulations" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-24 space-y-10">
+    <section id="simulations" class="scroll-mt-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-24 space-y-10">
       <div class="reveal">
-        <span class="font-mono text-xs uppercase tracking-[0.2em] text-cyan-500">01 / Interactive Prototypes</span>
+        <span class="font-mono text-xs uppercase tracking-[0.2em] text-cyan-600 dark:text-cyan-500">01 / Interactive Prototypes</span>
         <h2 class="mt-2 font-display font-bold text-3xl sm:text-4xl tracking-tight">Live Engineering Simulations</h2>
         <p class="mt-2 text-sm sm:text-base text-[var(--text-muted)] max-w-2xl">
           Instead of static placeholder images, interact directly with how both hardware projects operate step by step.
@@ -847,16 +947,32 @@
       <article class="glass-card spotlight-card rounded-2xl p-5 sm:p-7 reveal border-emerald-500/25">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
           <div>
-            <div class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-emerald-500">
+            <div class="inline-flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
               <span>Team WildCard</span>
               <span>•</span>
               <span>3rd Place — AUM Chem-E-Car</span>
             </div>
             <h3 class="mt-1 font-display font-bold text-2xl">Hydrogen Fuel Cell Chem-E-Car — 4-Stage Cycle</h3>
           </div>
-          <span id="carStateBadge" class="self-start md:self-auto px-3 py-1 rounded-full font-mono text-xs font-semibold bg-slate-800/80 border border-slate-600/50 text-slate-200">
+          <span id="carStateBadge" class="self-start md:self-auto px-3 py-1 rounded-full font-mono text-xs font-semibold bg-slate-800/90 border border-slate-600/60 text-slate-100">
             IDLE — Ready to Fill
           </span>
+        </div>
+
+        <!-- Compact Engineering Snapshot -->
+        <div class="mb-5 grid grid-cols-1 sm:grid-cols-3 gap-2.5 font-mono text-[11px]">
+          <div class="px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--bg)]/60">
+            <span class="text-[10px] uppercase tracking-wider text-[var(--text-muted)] block">Result</span>
+            <span class="font-semibold text-emerald-700 dark:text-emerald-400">3rd Place — AUM Competition</span>
+          </div>
+          <div class="px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--bg)]/60">
+            <span class="text-[10px] uppercase tracking-wider text-[var(--text-muted)] block">Propulsion Stack</span>
+            <span class="font-semibold text-[var(--text)]">HYDROSTIK H₂ + PEM Fuel Cell</span>
+          </div>
+          <div class="px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--bg)]/60">
+            <span class="text-[10px] uppercase tracking-wider text-[var(--text-muted)] block">Stopping Control</span>
+            <span class="font-semibold text-[var(--text)]">Passive Water-Return Shutoff</span>
+          </div>
         </div>
 
         <!-- Side-View Interactive SVG Track & Car Schematic -->
@@ -970,8 +1086,8 @@
         <div class="mt-5 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
           <div class="lg:col-span-5 text-sm text-[var(--text-muted)] leading-relaxed">
             <div class="flex flex-wrap items-center gap-2 mb-1.5">
-              <span id="carStageIndicator" class="px-2 py-0.5 rounded-md bg-cyan-500/15 border border-cyan-500/35 text-cyan-400 font-mono text-[11px] font-semibold">Ready</span>
-              <span id="carCompleteBadge" class="hidden px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-500/45 text-emerald-300 font-mono text-[11px] font-semibold">Cycle Complete — Car Stopped Passively via Water Return</span>
+              <span id="carStageIndicator" class="px-2 py-0.5 rounded-md bg-cyan-500/15 border border-cyan-500/35 text-cyan-700 dark:text-cyan-400 font-mono text-[11px] font-semibold">Ready (0 of 4)</span>
+              <span id="carCompleteBadge" class="hidden px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-500/45 text-emerald-700 dark:text-emerald-300 font-mono text-[11px] font-semibold">Cycle Complete — Car Stopped Passively via Water Return</span>
             </div>
             <strong id="simStageTitle" class="text-[var(--text)] block mb-1">Click "Next Stage →" to step through the cycle at your own pace.</strong>
             <span id="simStageDesc">No separate stopping chemical is used — as hydrogen is consumed, water returns back into the tank and passively shuts off the H₂ supply to stop the car.</span>
@@ -980,29 +1096,29 @@
           <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-2.5 font-mono">
             <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--bg)]/60">
               <div class="text-[10px] text-[var(--text-muted)]">H₂ Pressure</div>
-              <div id="telPressure" class="text-sm font-bold text-cyan-400 mt-0.5 tabular-nums">0.0 bar</div>
+              <div id="telPressure" class="text-sm font-bold text-cyan-600 dark:text-cyan-400 mt-0.5 tabular-nums">0.0 bar</div>
             </div>
             <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--bg)]/60">
               <div class="text-[10px] text-[var(--text-muted)]">Tank Water</div>
-              <div id="telWater" class="text-sm font-bold text-sky-400 mt-0.5 tabular-nums">95%</div>
+              <div id="telWater" class="text-sm font-bold text-sky-600 dark:text-sky-400 mt-0.5 tabular-nums">95%</div>
             </div>
             <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--bg)]/60">
               <div class="text-[10px] text-[var(--text-muted)]">Fuel Cell</div>
-              <div id="telVolt" class="text-sm font-bold text-emerald-400 mt-0.5 tabular-nums">0.00 V</div>
+              <div id="telVolt" class="text-sm font-bold text-emerald-600 dark:text-emerald-400 mt-0.5 tabular-nums">0.00 V</div>
             </div>
             <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--bg)]/60">
               <div class="text-[10px] text-[var(--text-muted)]">Distance</div>
-              <div id="telDist" class="text-sm font-bold text-amber-400 mt-0.5 tabular-nums">0.0 m</div>
+              <div id="telDist" class="text-sm font-bold text-amber-600 dark:text-amber-400 mt-0.5 tabular-nums">0.0 m</div>
             </div>
           </div>
         </div>
 
         <!-- Interactive Stage Controls -->
         <div class="mt-5 pt-4 border-t border-[var(--border)] flex flex-wrap items-center gap-2">
-          <button type="button" data-car-stage="1" class="car-stage-btn px-3 py-2 rounded-lg border border-cyan-500/40 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-400 font-mono text-xs font-semibold transition-colors">1. Fill H₂</button>
-          <button type="button" data-car-stage="2" class="car-stage-btn px-3 py-2 rounded-lg border border-sky-500/40 bg-sky-500/10 hover:bg-sky-500/20 text-sky-400 font-mono text-xs font-semibold transition-colors">2. Displace Water</button>
-          <button type="button" data-car-stage="3" class="car-stage-btn px-3 py-2 rounded-lg border border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 font-mono text-xs font-semibold transition-colors">3. Drive Car</button>
-          <button type="button" data-car-stage="4" class="car-stage-btn px-3 py-2 rounded-lg border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 font-mono text-xs font-semibold transition-colors">4. Water-Return Stop</button>
+          <button type="button" data-car-stage="1" class="car-stage-btn px-3 py-2 rounded-lg border border-cyan-500/40 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-700 dark:text-cyan-400 font-mono text-xs font-semibold transition-colors">1. Fill H₂</button>
+          <button type="button" data-car-stage="2" class="car-stage-btn px-3 py-2 rounded-lg border border-sky-500/40 bg-sky-500/10 hover:bg-sky-500/20 text-sky-700 dark:text-sky-400 font-mono text-xs font-semibold transition-colors">2. Displace Water</button>
+          <button type="button" data-car-stage="3" class="car-stage-btn px-3 py-2 rounded-lg border border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 font-mono text-xs font-semibold transition-colors">3. Drive Car</button>
+          <button type="button" data-car-stage="4" class="car-stage-btn px-3 py-2 rounded-lg border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 text-amber-700 dark:text-amber-400 font-mono text-xs font-semibold transition-colors">4. Water-Return Stop</button>
           <div class="flex-1"></div>
           <button type="button" id="carStepBtn" class="px-5 py-2.5 rounded-lg bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-slate-950 font-mono text-xs font-bold shadow-md shadow-emerald-500/20 transition-all">Next Stage →</button>
           <button type="button" id="carResetBtn" class="px-3.5 py-2.5 rounded-lg border border-[var(--border)] hover:border-slate-400/50 font-mono text-xs transition-colors">Reset</button>
@@ -1013,7 +1129,7 @@
       <article class="glass-card spotlight-card rounded-2xl p-5 sm:p-7 reveal border-amber-500/25">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
           <div>
-            <div class="inline-flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-amber-500">
+            <div class="inline-flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-amber-700 dark:text-amber-400">
               <span>Circular Economy Prototype</span>
               <span>•</span>
               <span>1st Place — Tyre-to-Tile</span>
@@ -1026,9 +1142,25 @@
             <button type="button" id="stepTileBtn" class="px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-mono text-xs font-bold shadow-md shadow-amber-500/20 transition-colors">
               Step / Press Tile
             </button>
-            <button type="button" id="autoWalkBtn" class="px-3.5 py-2 rounded-lg border border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 font-mono text-xs font-semibold transition-colors">
+            <button type="button" id="autoWalkBtn" class="px-3.5 py-2 rounded-lg border border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 font-mono text-xs font-semibold transition-colors">
               Auto-Walk: OFF
             </button>
+          </div>
+        </div>
+
+        <!-- Compact Engineering Snapshot -->
+        <div class="mb-5 grid grid-cols-1 sm:grid-cols-3 gap-2.5 font-mono text-[11px]">
+          <div class="px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--bg)]/60">
+            <span class="text-[10px] uppercase tracking-wider text-[var(--text-muted)] block">Result</span>
+            <span class="font-semibold text-amber-700 dark:text-amber-400">1st Place — Tyre-to-Tile Project</span>
+          </div>
+          <div class="px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--bg)]/60">
+            <span class="text-[10px] uppercase tracking-wider text-[var(--text-muted)] block">Feedstock Problem</span>
+            <span class="font-semibold text-[var(--text)]">42M Waste Tyres Recycled Tile</span>
+          </div>
+          <div class="px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--bg)]/60">
+            <span class="text-[10px] uppercase tracking-wider text-[var(--text-muted)] block">Energy Chain</span>
+            <span class="font-semibold text-[var(--text)]">Piezo → Bridge Rectifier → ESP-32</span>
           </div>
         </div>
 
@@ -1036,15 +1168,15 @@
           <!-- Interactive SVG Prototype -->
           <div class="lg:col-span-8 rounded-2xl border border-[var(--border)] bg-[#060a13] p-3 sm:p-4 overflow-x-auto">
             <svg viewBox="0 0 640 200" class="w-full min-w-[500px] h-auto" role="img" aria-label="Tyre-to-Tile piezoelectric circuit simulator">
-              <!-- Clickable Recycled Rubber Tile -->
-              <g id="simTilePad" class="cursor-pointer">
+              <!-- Clickable & Keyboard-Focusable Recycled Rubber Tile -->
+              <g id="simTilePad" class="cursor-pointer" tabindex="0" role="button" aria-label="Press Tyre-to-Tile piezoelectric harvester">
                 <rect x="20" y="54" width="128" height="72" rx="12" fill="#1e293b" stroke="#10b981" stroke-width="2.5" />
                 <rect x="30" y="64" width="108" height="52" rx="8" fill="#334155" />
                 <!-- Recycling Symbol Badge -->
                 <circle cx="116" cy="82" r="10" fill="#064e3b" stroke="#34d399" stroke-width="1.2" />
                 <text x="116" y="85.5" text-anchor="middle" fill="#34d399" font-size="10">♻</text>
                 <text x="68" y="88" text-anchor="middle" fill="#f1f5f9" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">TYRE TILE</text>
-                <text x="68" y="102" text-anchor="middle" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="7.5">CLICK / SPACE</text>
+                <text x="68" y="102" text-anchor="middle" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="7.3">CLICK TO PRESS</text>
               </g>
 
               <!-- Piezo Disc Underneath + Compression Ripple -->
@@ -1089,15 +1221,15 @@
             <div class="grid grid-cols-3 lg:grid-cols-1 gap-2.5">
               <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--bg)]/60 flex items-center justify-between">
                 <span class="text-[11px] text-[var(--text-muted)]">Steps</span>
-                <span id="tileSteps" class="text-base font-bold text-amber-400 tabular-nums">0</span>
+                <span id="tileSteps" class="text-base font-bold text-amber-600 dark:text-amber-400 tabular-nums">0</span>
               </div>
               <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--bg)]/60 flex items-center justify-between">
                 <span class="text-[11px] text-[var(--text-muted)]">Peak Voltage</span>
-                <span id="tilePeakV" class="text-base font-bold text-cyan-400 tabular-nums">0.0 V</span>
+                <span id="tilePeakV" class="text-base font-bold text-cyan-600 dark:text-cyan-400 tabular-nums">0.0 V</span>
               </div>
               <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--bg)]/60 flex items-center justify-between">
                 <span class="text-[11px] text-[var(--text-muted)]">Harvested</span>
-                <span id="tileEnergy" class="text-base font-bold text-emerald-400 tabular-nums">0.0 mJ</span>
+                <span id="tileEnergy" class="text-base font-bold text-emerald-600 dark:text-emerald-400 tabular-nums">0.0 mJ</span>
               </div>
             </div>
 
@@ -1113,11 +1245,11 @@
     </section>
 
     <!-- ================= DWSIM PROCESS FLOW DIAGRAMS ================= -->
-    <section id="dwsim" class="border-y border-[var(--border)] bg-[var(--bg-elev)]/45 py-20 sm:py-24">
+    <section id="dwsim" class="scroll-mt-20 border-y border-[var(--border)] bg-[var(--bg-elev)]/45 py-20 sm:py-24">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
           <div>
-            <span class="font-mono text-xs uppercase tracking-[0.2em] text-cyan-500">02 / Process Simulation</span>
+            <span class="font-mono text-xs uppercase tracking-[0.2em] text-cyan-600 dark:text-cyan-500">02 / Process Simulation</span>
             <h2 class="mt-2 font-display font-bold text-3xl sm:text-4xl tracking-tight">DWSIM Flowsheets</h2>
           </div>
 
@@ -1133,10 +1265,10 @@
           <article class="glass-card spotlight-card rounded-2xl p-5 sm:p-7 reveal border-amber-500/25">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <span class="font-mono text-[11px] uppercase tracking-wider text-amber-500">Simulation 01 · Refinery Stabilization</span>
+                <span class="font-mono text-[11px] uppercase tracking-wider text-amber-600 dark:text-amber-500">Simulation 01 · Refinery Stabilization</span>
                 <h3 class="mt-1 font-display font-bold text-2xl leading-snug">6-Component Hydrocarbon Flash Separator</h3>
               </div>
-              <span class="self-start sm:self-auto shrink-0 px-3 py-1 rounded-full text-xs font-mono font-semibold bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30">Peng-Robinson</span>
+              <span class="self-start sm:self-auto shrink-0 px-3 py-1 rounded-full text-xs font-mono font-semibold bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/30">Peng-Robinson</span>
             </div>
 
             <!-- Interactive Animated PFD Box -->
@@ -1275,10 +1407,10 @@
 
             <!-- Interactive Stage Controls -->
             <div class="mt-5 pt-4 border-t border-[var(--border)] flex flex-wrap items-center gap-2">
-              <button type="button" data-hc-stage="1" class="hc-pill px-3 py-2 rounded-lg border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 dark:text-amber-300 font-mono text-xs font-semibold transition-all">1. Feed</button>
-              <button type="button" data-hc-stage="2" class="hc-pill px-3 py-2 rounded-lg border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 dark:text-amber-300 font-mono text-xs font-semibold transition-all">2. Valve Drop</button>
-              <button type="button" data-hc-stage="3" class="hc-pill px-3 py-2 rounded-lg border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 dark:text-amber-300 font-mono text-xs font-semibold transition-all">3. Flash Drum</button>
-              <button type="button" data-hc-stage="4" class="hc-pill px-3 py-2 rounded-lg border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 dark:text-amber-300 font-mono text-xs font-semibold transition-all">4. Outlets</button>
+              <button type="button" data-hc-stage="1" class="hc-pill px-3 py-2 rounded-lg border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 text-amber-700 dark:text-amber-300 font-mono text-xs font-semibold transition-all">1. Feed</button>
+              <button type="button" data-hc-stage="2" class="hc-pill px-3 py-2 rounded-lg border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 text-amber-700 dark:text-amber-300 font-mono text-xs font-semibold transition-all">2. Valve Drop</button>
+              <button type="button" data-hc-stage="3" class="hc-pill px-3 py-2 rounded-lg border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 text-amber-700 dark:text-amber-300 font-mono text-xs font-semibold transition-all">3. Flash Drum</button>
+              <button type="button" data-hc-stage="4" class="hc-pill px-3 py-2 rounded-lg border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 text-amber-700 dark:text-amber-300 font-mono text-xs font-semibold transition-all">4. Outlets</button>
               <div class="flex-1"></div>
               <button type="button" id="hcPrevBtn" aria-label="Previous Hydrocarbon stage" class="px-3 py-2.5 rounded-lg border border-[var(--border)] hover:border-amber-400/50 font-mono text-xs transition-colors disabled:opacity-35 disabled:pointer-events-none">←</button>
               <button type="button" id="hcStepBtn" class="px-5 py-2.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-mono text-xs font-bold shadow-md shadow-amber-500/20 transition-all whitespace-nowrap">Next Stage →</button>
@@ -1287,7 +1419,7 @@
 
             <!-- Download Footer Bar -->
             <div class="mt-4 pt-4 border-t border-[var(--border)]/70 flex flex-wrap items-center justify-between gap-3">
-              <a id="dlHydrocarbonBtn" href="Hydrocarbon_Flash.dwxmz" download="Hydrocarbon_Flash.dwxmz" title="Requires free DWSIM software to open" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-600 dark:text-amber-300 font-mono text-xs font-semibold transition-colors">
+              <a id="dlHydrocarbonBtn" href="Hydrocarbon_Flash.dwxmz" download="Hydrocarbon_Flash.dwxmz" title="Requires free DWSIM software to open" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-700 dark:text-amber-300 font-mono text-xs font-semibold transition-colors">
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
                 Download .dwxmz File
               </a>
@@ -1299,10 +1431,10 @@
           <article class="glass-card spotlight-card rounded-2xl p-5 sm:p-7 reveal border-cyan-500/25">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <span class="font-mono text-[11px] uppercase tracking-wider text-cyan-500">Simulation 02 · Binary VLE</span>
+                <span class="font-mono text-[11px] uppercase tracking-wider text-cyan-600 dark:text-cyan-500">Simulation 02 · Binary VLE</span>
                 <h3 class="mt-1 font-display font-bold text-2xl leading-snug">Ethanol–Water Flash Distillation</h3>
               </div>
-              <span class="self-start sm:self-auto shrink-0 px-3 py-1 rounded-full text-xs font-mono font-semibold bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 border border-cyan-500/30">NRTL</span>
+              <span class="self-start sm:self-auto shrink-0 px-3 py-1 rounded-full text-xs font-mono font-semibold bg-cyan-500/15 text-cyan-700 dark:text-cyan-400 border border-cyan-500/30">NRTL</span>
             </div>
 
             <!-- Interactive Animated PFD Box -->
@@ -1437,10 +1569,10 @@
 
             <!-- Interactive Stage Controls -->
             <div class="mt-5 pt-4 border-t border-[var(--border)] flex flex-wrap items-center gap-2">
-              <button type="button" data-ew-stage="1" class="ew-pill px-3 py-2 rounded-lg border border-cyan-500/40 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-600 dark:text-cyan-300 font-mono text-xs font-semibold transition-all">1. Feed</button>
-              <button type="button" data-ew-stage="2" class="ew-pill px-3 py-2 rounded-lg border border-cyan-500/40 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-600 dark:text-cyan-300 font-mono text-xs font-semibold transition-all">2. Heater</button>
-              <button type="button" data-ew-stage="3" class="ew-pill px-3 py-2 rounded-lg border border-cyan-500/40 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-600 dark:text-cyan-300 font-mono text-xs font-semibold transition-all">3. Flash Vessel</button>
-              <button type="button" data-ew-stage="4" class="ew-pill px-3 py-2 rounded-lg border border-cyan-500/40 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-600 dark:text-cyan-300 font-mono text-xs font-semibold transition-all">4. Outlets</button>
+              <button type="button" data-ew-stage="1" class="ew-pill px-3 py-2 rounded-lg border border-cyan-500/40 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-700 dark:text-cyan-300 font-mono text-xs font-semibold transition-all">1. Feed</button>
+              <button type="button" data-ew-stage="2" class="ew-pill px-3 py-2 rounded-lg border border-cyan-500/40 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-700 dark:text-cyan-300 font-mono text-xs font-semibold transition-all">2. Heater</button>
+              <button type="button" data-ew-stage="3" class="ew-pill px-3 py-2 rounded-lg border border-cyan-500/40 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-700 dark:text-cyan-300 font-mono text-xs font-semibold transition-all">3. Flash Vessel</button>
+              <button type="button" data-ew-stage="4" class="ew-pill px-3 py-2 rounded-lg border border-cyan-500/40 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-700 dark:text-cyan-300 font-mono text-xs font-semibold transition-all">4. Outlets</button>
               <div class="flex-1"></div>
               <button type="button" id="ewPrevBtn" aria-label="Previous Ethanol-Water stage" class="px-3 py-2.5 rounded-lg border border-[var(--border)] hover:border-cyan-400/50 font-mono text-xs transition-colors disabled:opacity-35 disabled:pointer-events-none">←</button>
               <button type="button" id="ewStepBtn" class="px-5 py-2.5 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-mono text-xs font-bold shadow-md shadow-cyan-500/20 transition-all whitespace-nowrap">Next Stage →</button>
@@ -1449,7 +1581,7 @@
 
             <!-- Download Footer Bar -->
             <div class="mt-4 pt-4 border-t border-[var(--border)]/70 flex flex-wrap items-center justify-between gap-3">
-              <a id="dlEthanolBtn" href="Ethanol_Water_Flash.dwxmz" download="Ethanol_Water_Flash.dwxmz" title="Requires free DWSIM software to open" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/40 text-cyan-600 dark:text-cyan-300 font-mono text-xs font-semibold transition-colors">
+              <a id="dlEthanolBtn" href="Ethanol_Water_Flash.dwxmz" download="Ethanol_Water_Flash.dwxmz" title="Requires free DWSIM software to open" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/40 text-cyan-700 dark:text-cyan-300 font-mono text-xs font-semibold transition-colors">
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
                 Download .dwxmz File
               </a>
@@ -1461,66 +1593,72 @@
     </section>
 
     <!-- ================= ACHIEVEMENTS, VOLUNTEERING & CERTIFICATIONS ================= -->
-    <section id="credentials" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-24">
+    <section id="credentials" class="scroll-mt-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-24">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal">
         <div>
-          <span class="font-mono text-xs uppercase tracking-[0.2em] text-cyan-500">03 / Verified Record</span>
+          <span class="font-mono text-xs uppercase tracking-[0.2em] text-cyan-600 dark:text-cyan-500">03 / Verified Record</span>
           <h2 class="mt-2 font-display font-bold text-3xl sm:text-4xl tracking-tight">Achievements, Volunteering &amp; Certs</h2>
         </div>
 
-        <div class="flex flex-wrap gap-2" role="tablist">
-          <button type="button" data-filter="all" class="cred-filter px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold bg-cyan-500 text-slate-950">All</button>
-          <button type="button" data-filter="honor" class="cred-filter px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--text-muted)]">Honors</button>
-          <button type="button" data-filter="volunteer" class="cred-filter px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--text-muted)]">Volunteering</button>
-          <button type="button" data-filter="cert" class="cred-filter px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--text-muted)]">Certifications</button>
+        <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter credentials">
+          <button type="button" role="tab" aria-selected="true" data-filter="all" class="cred-filter px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold bg-cyan-500 text-slate-950 transition-colors">All (9)</button>
+          <button type="button" role="tab" aria-selected="false" data-filter="honor" class="cred-filter px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--text-muted)] hover:text-[var(--text)] transition-colors">Honors (3)</button>
+          <button type="button" role="tab" aria-selected="false" data-filter="volunteer" class="cred-filter px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--text-muted)] hover:text-[var(--text)] transition-colors">Volunteering (4)</button>
+          <button type="button" role="tab" aria-selected="false" data-filter="cert" class="cred-filter px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--text-muted)] hover:text-[var(--text)] transition-colors">Certifications (2)</button>
         </div>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         <div class="cred-item glass-card spotlight-card rounded-2xl p-6 reveal" data-cat="honor">
-          <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-amber-500/15 text-amber-400 border border-amber-500/30 mb-3">Honor</span>
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/30 mb-3">Honor</span>
           <h3 class="font-display font-bold text-lg">1st Place — Tyre-to-Tile Project</h3>
           <p class="mt-2 font-mono text-xs text-[var(--text-muted)]">Circular Economy · Piezoelectric Energy Harvester</p>
         </div>
 
         <div class="cred-item glass-card spotlight-card rounded-2xl p-6 reveal" data-cat="honor">
-          <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 mb-3">Honor</span>
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30 mb-3">Honor</span>
           <h3 class="font-display font-bold text-lg">3rd Place — AUM Chem-E-Car Competition</h3>
           <p class="mt-2 font-mono text-xs text-[var(--text-muted)]">Team WildCard · Hydrogen Fuel Cell</p>
         </div>
 
         <div class="cred-item glass-card spotlight-card rounded-2xl p-6 reveal" data-cat="honor">
-          <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-amber-500/15 text-amber-400 border border-amber-500/30 mb-3">Honor</span>
-          <h3 class="font-display font-bold text-lg">AUM Honor List</h3>
-          <p class="mt-2 font-mono text-xs text-[var(--text-muted)]">Spring 2026</p>
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/30 mb-3">Honor</span>
+          <h3 class="font-display font-bold text-lg">Dean's Honor List — AUM</h3>
+          <p class="mt-2 font-mono text-xs text-[var(--text-muted)]">Spring 2026 · 4.00 GPA</p>
         </div>
 
         <div class="cred-item glass-card spotlight-card rounded-2xl p-6 reveal" data-cat="volunteer">
-          <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-cyan-500/15 text-cyan-400 border border-cyan-500/30 mb-3">Volunteering</span>
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-cyan-500/15 text-cyan-700 dark:text-cyan-400 border border-cyan-500/30 mb-3">Volunteering</span>
           <h3 class="font-display font-bold text-lg">NEXUS 2026 Exhibition</h3>
           <p class="mt-2 font-mono text-xs text-[var(--text-muted)]">Volunteer · 360 Mall, Kuwait</p>
         </div>
 
         <div class="cred-item glass-card spotlight-card rounded-2xl p-6 reveal" data-cat="volunteer">
-          <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 mb-3">Volunteering</span>
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30 mb-3">Volunteering</span>
           <h3 class="font-display font-bold text-lg">Green Energy Day</h3>
           <p class="mt-2 font-mono text-xs text-[var(--text-muted)]">Volunteer · AUM Campus, Kuwait</p>
         </div>
 
         <div class="cred-item glass-card spotlight-card rounded-2xl p-6 reveal" data-cat="volunteer">
-          <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 mb-3">Campus Role</span>
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30 mb-3">Campus Role</span>
           <h3 class="font-display font-bold text-lg">AUM Green Energy Club</h3>
           <p class="mt-2 font-mono text-xs text-[var(--text-muted)]">Active Member &amp; Public Outreach Representative</p>
         </div>
 
-        <div class="cred-item glass-card spotlight-card rounded-2xl p-6 reveal" data-cat="cert">
-          <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-cyan-500/15 text-cyan-400 border border-cyan-500/30 mb-3">Certification</span>
-          <h3 class="font-display font-bold text-lg">AIChE Chem-E-Car Safety Training Course</h3>
-          <p class="mt-2 font-mono text-xs text-[var(--text-muted)]">December 2026</p>
+        <div class="cred-item glass-card spotlight-card rounded-2xl p-6 reveal" data-cat="volunteer">
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30 mb-3">Volunteering</span>
+          <h3 class="font-display font-bold text-lg">KISR Event — AUM Green Energy Club</h3>
+          <p class="mt-2 font-mono text-xs text-[var(--text-muted)]">Volunteer · Kuwait Institute for Scientific Research</p>
         </div>
 
         <div class="cred-item glass-card spotlight-card rounded-2xl p-6 reveal" data-cat="cert">
-          <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-cyan-500/15 text-cyan-400 border border-cyan-500/30 mb-3">Certification</span>
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-cyan-500/15 text-cyan-700 dark:text-cyan-400 border border-cyan-500/30 mb-3">Safety Certification</span>
+          <h3 class="font-display font-bold text-lg">AIChE Chem-E-Car Safety Training Course</h3>
+          <p class="mt-2 font-mono text-xs text-[var(--text-muted)]">American Institute of Chemical Engineers · December 2026</p>
+        </div>
+
+        <div class="cred-item glass-card spotlight-card rounded-2xl p-6 reveal" data-cat="cert">
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-cyan-500/15 text-cyan-700 dark:text-cyan-400 border border-cyan-500/30 mb-3">Certification</span>
           <h3 class="font-display font-bold text-lg">Microsoft Office Specialist (MOS): Excel Associate</h3>
           <p class="mt-2 font-mono text-xs text-[var(--text-muted)]">Office 2019 · May 2025</p>
         </div>
@@ -1528,75 +1666,250 @@
     </section>
 
     <!-- ================= TOOLS (STRICTLY 3) ================= -->
-    <section id="tools" class="border-t border-[var(--border)] bg-[var(--bg-elev)]/45 py-20 sm:py-24">
+    <section id="tools" class="scroll-mt-20 border-t border-[var(--border)] bg-[var(--bg-elev)]/45 py-20 sm:py-24">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="mb-10 reveal">
-          <span class="font-mono text-xs uppercase tracking-[0.2em] text-cyan-500">04 / Core Stack</span>
+          <span class="font-mono text-xs uppercase tracking-[0.2em] text-cyan-600 dark:text-cyan-500">04 / Core Stack</span>
           <h2 class="mt-2 font-display font-bold text-3xl sm:text-4xl tracking-tight">Tools &amp; Software</h2>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div class="glass-card spotlight-card tilt-card rounded-2xl p-6 reveal">
-            <div class="w-11 h-11 rounded-xl bg-cyan-500/15 border border-cyan-500/35 text-cyan-400 font-mono font-bold text-xs flex items-center justify-center mb-4">DW</div>
+            <div class="w-11 h-11 rounded-xl bg-cyan-500/15 border border-cyan-500/35 text-cyan-700 dark:text-cyan-400 font-mono font-bold text-xs flex items-center justify-center mb-4">DW</div>
             <h3 class="font-display font-bold text-xl">DWSIM</h3>
-            <p class="font-mono text-xs text-cyan-400 mt-1">Process Simulation</p>
+            <p class="font-mono text-xs text-cyan-700 dark:text-cyan-400 mt-1">Process Simulation · PR &amp; NRTL</p>
           </div>
           <div class="glass-card spotlight-card tilt-card rounded-2xl p-6 reveal">
-            <div class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 font-mono font-bold text-xs flex items-center justify-center mb-4">XL</div>
+            <div class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-700 dark:text-emerald-400 font-mono font-bold text-xs flex items-center justify-center mb-4">XL</div>
             <h3 class="font-display font-bold text-xl">Microsoft Excel</h3>
-            <p class="font-mono text-xs text-emerald-400 mt-1">MOS Associate Certified</p>
+            <p class="font-mono text-xs text-emerald-700 dark:text-emerald-400 mt-1">MOS Associate Certified · May 2025</p>
           </div>
           <div class="glass-card spotlight-card tilt-card rounded-2xl p-6 reveal">
-            <div class="w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-500/35 text-amber-400 font-mono font-bold text-xs flex items-center justify-center mb-4">VP</div>
-            <h3 class="font-display font-bold text-xl">VPython <span class="text-xs font-mono font-normal px-2 py-0.5 rounded-full border border-amber-500/30 bg-amber-500/10 text-amber-400 ml-1">Beginner</span></h3>
-            <p class="font-mono text-xs text-amber-400 mt-1">Foundational Scripting</p>
+            <div class="w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-500/35 text-amber-700 dark:text-amber-400 font-mono font-bold text-xs flex items-center justify-center mb-4">VP</div>
+            <h3 class="font-display font-bold text-xl">VPython <span class="text-xs font-mono font-normal px-2 py-0.5 rounded-full border border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-400 ml-1">Beginner</span></h3>
+            <p class="font-mono text-xs text-amber-700 dark:text-amber-400 mt-1">Foundational Scripting</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SCROLL-TRIGGERED GPA METER ================= -->
+    <section id="gpa-meter" class="scroll-mt-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-20 sm:pb-24">
+      <div id="gpaCard" class="glass-card spotlight-card rounded-2xl p-6 sm:p-8 reveal border-amber-500/25 transition-all duration-500">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <!-- Radial Dial Gauge -->
+          <div class="lg:col-span-5 flex flex-col items-center justify-center rounded-2xl border border-[var(--border)] bg-[#060a13] px-4 pt-5 pb-4">
+            <svg viewBox="0 0 340 186" class="w-full max-w-[320px] h-auto" role="img" aria-label="Animated cumulative GPA gauge showing 4.00 out of 4.00">
+              <defs>
+                <linearGradient id="gpaGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#06b6d4" />
+                  <stop offset="50%" stop-color="#10b981" />
+                  <stop offset="100%" stop-color="#f59e0b" />
+                </linearGradient>
+                <filter id="gpaGlow" x="-25%" y="-25%" width="150%" height="150%">
+                  <feGaussianBlur stdDeviation="4" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+
+              <!-- Background Track -->
+              <path d="M 65 158 A 105 105 0 0 1 275 158" fill="none" stroke="#1e293b" stroke-width="14" stroke-linecap="round" />
+
+              <!-- Major & Minor Gauge Ticks -->
+              <g stroke="#475569" stroke-linecap="round">
+                <line x1="51" y1="158" x2="43" y2="158" stroke-width="2" />
+                <line x1="85.9" y1="73.9" x2="80.2" y2="68.2" stroke-width="2" />
+                <line x1="170" y1="39" x2="170" y2="31" stroke-width="2" />
+                <line x1="254.1" y1="73.9" x2="259.8" y2="68.2" stroke-width="2" />
+                <line x1="289" y1="158" x2="297" y2="158" stroke-width="2" stroke="#f59e0b" />
+                <!-- Minor 0.5 ticks -->
+                <line x1="60.1" y1="112.5" x2="54.5" y2="110.2" stroke-width="1.2" opacity="0.65" />
+                <line x1="124.5" y1="48.1" x2="122.2" y2="42.5" stroke-width="1.2" opacity="0.65" />
+                <line x1="215.5" y1="48.1" x2="217.8" y2="42.5" stroke-width="1.2" opacity="0.65" />
+                <line x1="279.9" y1="112.5" x2="285.5" y2="110.2" stroke-width="1.2" opacity="0.65" />
+              </g>
+
+              <!-- Scale Labels -->
+              <g font-family="JetBrains Mono, monospace" font-size="10" fill="#64748b" text-anchor="middle">
+                <text x="28" y="162">0.0</text>
+                <text x="68" y="61">1.0</text>
+                <text x="170" y="18">2.0</text>
+                <text x="272" y="61">3.0</text>
+                <text x="312" y="162" fill="#fbbf24" font-weight="700">4.0</text>
+              </g>
+
+              <!-- Animated Progress Arc -->
+              <path
+                id="gpaArcFill"
+                d="M 65 158 A 105 105 0 0 1 275 158"
+                fill="none"
+                stroke="url(#gpaGrad)"
+                stroke-width="14"
+                stroke-linecap="round"
+                stroke-dasharray="329.87"
+                stroke-dashoffset="329.87"
+                filter="url(#gpaGlow)"
+              />
+
+              <!-- Sliding Glowing Tip Indicator -->
+              <circle id="gpaNeedleHalo" cx="65" cy="158" r="10" fill="#22d3ee" class="gpa-needle-halo" />
+              <circle id="gpaNeedleDot" cx="65" cy="158" r="5" fill="#fef3c7" stroke="#0f172a" stroke-width="1.8" />
+
+              <!-- Centered Readout -->
+              <text id="gpaValueText" x="170" y="138" text-anchor="middle" fill="#f8fafc" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="46" font-weight="800" style="font-variant-numeric: tabular-nums;">0.00</text>
+              <text x="170" y="162" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10.5" letter-spacing="2">CUMULATIVE GPA / 4.00</text>
+            </svg>
+          </div>
+
+          <!-- Meter Details & Animated Linear Bar -->
+          <div class="lg:col-span-7 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <span class="font-mono text-xs uppercase tracking-[0.2em] text-amber-600 dark:text-amber-500">Academic Standing</span>
+                <h3 class="mt-1 font-display font-bold text-2xl sm:text-3xl tracking-tight">Cumulative GPA</h3>
+              </div>
+              <span id="gpaStatusBadge" class="px-3.5 py-1.5 rounded-full border border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-300 font-mono text-xs font-semibold transition-all">
+                Measuring...
+              </span>
+            </div>
+
+            <p class="text-sm text-[var(--text-muted)] leading-relaxed">
+              B.S. Chemical Engineering at <strong class="text-[var(--text)]">American University of the Middle East (AUM)</strong> — placed on the <strong class="text-amber-600 dark:text-amber-400">Dean's Honor List — AUM</strong> (Spring 2026).
+            </p>
+
+            <!-- Horizontal Companion Meter -->
+            <div class="space-y-2">
+              <div class="flex items-center justify-between font-mono text-[11px] text-[var(--text-muted)]">
+                <span>GPA Scale Progress</span>
+                <span id="gpaPercentText" class="font-bold text-amber-600 dark:text-amber-400 tabular-nums">0%</span>
+              </div>
+              <div class="relative h-3.5 w-full rounded-full bg-slate-900/90 border border-slate-700/70 overflow-visible">
+                <div
+                  id="gpaLinearFill"
+                  class="h-full w-0 rounded-full bg-gradient-to-r from-cyan-500 via-emerald-400 to-amber-400 shadow-[0_0_14px_rgba(245,158,11,0.55)]"
+                ></div>
+                <span
+                  id="gpaLinearDot"
+                  class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-amber-200 border-2 border-slate-950 shadow-[0_0_14px_rgba(251,191,36,0.9)]"
+                  style="left: 0%;"
+                ></span>
+              </div>
+              <div class="flex justify-between font-mono text-[10px] text-[var(--text-muted)] px-0.5">
+                <span>0.00</span>
+                <span>1.00</span>
+                <span>2.00</span>
+                <span>3.00</span>
+                <span class="text-amber-600 dark:text-amber-400 font-semibold">4.00</span>
+              </div>
+            </div>
+
+            <div class="pt-1 flex flex-wrap items-center gap-3">
+              <button
+                id="gpaReplayBtn"
+                type="button"
+                class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 text-amber-700 dark:text-amber-300 font-mono text-xs font-semibold transition-colors"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h5M20 20v-5h-5M5.64 18.36A9 9 0 1018.36 5.64" /></svg>
+                Replay Meter
+              </button>
+              <span class="font-mono text-[11px] text-[var(--text-muted)]">Spring 2026 · 4.00 / 4.00 Scale</span>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ================= CONTACT ================= -->
-    <section id="contact" class="border-t border-[var(--border)] py-20 sm:py-24">
+    <section id="contact" class="scroll-mt-20 border-t border-[var(--border)] bg-[var(--bg-elev)]/45 py-20 sm:py-24">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="mb-10 reveal">
-          <span class="font-mono text-xs uppercase tracking-[0.2em] text-cyan-500">05 / Contact</span>
-          <h2 class="mt-2 font-display font-bold text-3xl sm:text-4xl tracking-tight">Get in Touch</h2>
+          <span class="font-mono text-xs uppercase tracking-[0.2em] text-cyan-600 dark:text-cyan-500">05 / Get In Touch</span>
+          <h2 class="mt-2 font-display font-bold text-3xl sm:text-4xl tracking-tight">Connect &amp; Contact</h2>
+          <p class="mt-2 text-sm sm:text-base text-[var(--text-muted)] max-w-2xl">
+            Based in Kuwait · Open to chemical engineering research collaborations, internships, and green energy outreach opportunities.
+          </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 reveal">
-          <div class="glass-card spotlight-card rounded-2xl p-6 flex flex-col justify-between gap-4">
-            <div>
-              <div class="font-mono text-[11px] uppercase tracking-wider text-cyan-400">Email</div>
-              <a id="emailLink" href="#" class="mt-2 block font-mono text-xs sm:text-sm font-medium break-all hover:text-cyan-400 transition-colors"></a>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Email Card -->
+          <div class="glass-card spotlight-card rounded-2xl p-6 reveal flex flex-col justify-between gap-4 border-cyan-500/20">
+            <div class="flex items-start gap-3.5 min-w-0">
+              <div class="shrink-0 w-11 h-11 rounded-xl bg-cyan-500/15 border border-cyan-500/35 text-cyan-600 dark:text-cyan-400 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <div class="font-mono text-[11px] uppercase tracking-wider text-cyan-600 dark:text-cyan-400">Email</div>
+                <a id="emailLink" href="mailto:mohammadmoeenjan@gmail.com" class="mt-1 block font-mono text-xs sm:text-sm font-semibold text-[var(--text)] hover:text-cyan-500 transition-colors break-all">
+                  mohammadmoeenjan@gmail.com
+                </a>
+              </div>
             </div>
-            <button type="button" data-copy-target="email" class="w-full py-2.5 rounded-xl border border-[var(--border)] hover:border-cyan-400/50 font-mono text-xs font-semibold transition-colors">Copy Email</button>
+            <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-[var(--border)]/70">
+              <button type="button" data-copy-target="email" aria-label="Copy email address" class="px-3.5 py-2 rounded-lg border border-cyan-500/40 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-700 dark:text-cyan-300 font-mono text-xs font-semibold transition-colors">
+                Copy Email
+              </button>
+              <a id="emailSendBtn" href="mailto:mohammadmoeenjan@gmail.com" class="px-3.5 py-2 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-mono text-xs font-bold transition-colors">
+                Send Email →
+              </a>
+            </div>
           </div>
 
-          <div class="glass-card spotlight-card rounded-2xl p-6 flex flex-col justify-between gap-4">
-            <div>
-              <div class="font-mono text-[11px] uppercase tracking-wider text-emerald-400">Phone / WhatsApp</div>
-              <a id="phoneLink" href="#" class="mt-2 block font-mono text-sm font-medium hover:text-emerald-400 transition-colors"></a>
+          <!-- Phone / WhatsApp Card -->
+          <div class="glass-card spotlight-card rounded-2xl p-6 reveal flex flex-col justify-between gap-4 border-emerald-500/20">
+            <div class="flex items-start gap-3.5 min-w-0">
+              <div class="shrink-0 w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <div class="font-mono text-[11px] uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Phone &amp; WhatsApp</div>
+                <a id="phoneLink" href="tel:+96598518824" class="mt-1 block font-mono text-xs sm:text-sm font-semibold text-[var(--text)] hover:text-emerald-500 transition-colors tabular-nums">
+                  +965 9851 8824
+                </a>
+              </div>
             </div>
-            <div class="grid grid-cols-2 gap-2">
-              <a id="waLink" href="#" target="_blank" rel="noopener noreferrer" class="text-center py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 font-mono text-xs font-semibold hover:bg-emerald-500/25 transition-colors">WhatsApp</a>
-              <button type="button" data-copy-target="phone" class="py-2.5 rounded-xl border border-[var(--border)] hover:border-emerald-400/50 font-mono text-xs font-semibold transition-colors">Copy</button>
+            <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-[var(--border)]/70">
+              <button type="button" data-copy-target="phone" aria-label="Copy phone number" class="px-3.5 py-2 rounded-lg border border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-mono text-xs font-semibold transition-colors">
+                Copy Phone
+              </button>
+              <a id="waLink" href="https://wa.me/96598518824" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-mono text-xs font-bold transition-colors">
+                Chat on WhatsApp →
+              </a>
             </div>
           </div>
+        </div>
 
-          <div class="glass-card spotlight-card rounded-2xl p-6 flex flex-col justify-between gap-4">
-            <div>
-              <div class="font-mono text-[11px] uppercase tracking-wider text-sky-400">LinkedIn</div>
-              <div class="mt-2 font-display font-bold text-base">Mohammad Moeen Jan</div>
-            </div>
-            <a id="linkedinBtn" href="#" target="_blank" rel="noopener noreferrer" class="text-center py-2.5 rounded-xl bg-sky-500/15 border border-sky-500/35 text-sky-400 font-mono text-xs font-semibold hover:bg-sky-500/25 transition-colors">Open LinkedIn →</a>
+        <!-- LinkedIn Banner -->
+        <div class="mt-5 glass-card spotlight-card rounded-2xl p-6 reveal flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-amber-500/20">
+          <div>
+            <div class="font-mono text-[11px] uppercase tracking-wider text-amber-600 dark:text-amber-400">Professional Profile</div>
+            <h3 class="mt-1 font-display font-bold text-lg">Connect on LinkedIn</h3>
+            <p class="mt-1 text-xs sm:text-sm text-[var(--text-muted)]">Follow project updates, AUM Green Energy Club outreach, and chemical engineering simulations.</p>
           </div>
+          <a id="linkedinBtn" href="https://www.linkedin.com/in/mohammad-jan/" target="_blank" rel="noopener noreferrer" class="self-start sm:self-auto shrink-0 inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-slate-950 font-mono text-xs font-bold shadow-lg shadow-cyan-500/20 transition-all">
+            View LinkedIn Profile
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+          </a>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="border-t border-[var(--border)] py-8 text-center font-mono text-xs text-[var(--text-muted)]">
-    © 2026 Mohammad Moeen Jan · Chemical Engineering Portfolio · AUM Kuwait
+  <footer class="border-t border-[var(--border)] py-8 px-4 sm:px-6 lg:px-8 font-mono text-xs text-[var(--text-muted)]">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+      <span>© 2026 Mohammad Moeen Jan · Chemical Engineering Portfolio · AUM Kuwait</span>
+      <div class="flex items-center gap-4">
+        <a id="footerEmailLink" href="mailto:mohammadmoeenjan@gmail.com" class="hover:text-cyan-500 transition-colors">Email</a>
+        <a id="footerLinkedinLink" href="https://www.linkedin.com/in/mohammad-jan/" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-500 transition-colors">LinkedIn</a>
+        <a href="#top" class="hover:text-emerald-500 transition-colors">Back to Top ↑</a>
+      </div>
+    </div>
   </footer>
 
   <!-- ================= JAVASCRIPT ================= -->
@@ -1604,6 +1917,7 @@
     const CONFIG = {
       EMAIL: "mohammadmoeenjan@gmail.com",
       PHONE: "+96598518824",
+      PHONE_DISPLAY: "+965 9851 8824",
       LINKEDIN_URL: "https://www.linkedin.com/in/mohammad-jan/",
       DWSIM_FILES: {
         ethanolWater: "Ethanol_Water_Flash.dwxmz",
@@ -1626,34 +1940,43 @@
         dlHydro.setAttribute('download', 'Hydrocarbon_Flash.dwxmz');
       }
 
-      /* Populate Contact Links from CONFIG */
+      /* Populate Contact Links from CONFIG (guarded against missing nodes) */
       const emailLink = document.getElementById('emailLink');
+      const emailSendBtn = document.getElementById('emailSendBtn');
       const phoneLink = document.getElementById('phoneLink');
       const waLink = document.getElementById('waLink');
       const linkedinBtn = document.getElementById('linkedinBtn');
-      emailLink.href = `mailto:${CONFIG.EMAIL}`;
-      emailLink.textContent = CONFIG.EMAIL;
-      phoneLink.href = `tel:${CONFIG.PHONE}`;
-      phoneLink.textContent = CONFIG.PHONE;
-      waLink.href = `https://wa.me/${CONFIG.PHONE.replace('+', '')}`;
-      linkedinBtn.href = CONFIG.LINKEDIN_URL;
+      const footerEmailLink = document.getElementById('footerEmailLink');
+      const footerLinkedinLink = document.getElementById('footerLinkedinLink');
+      if (emailLink) {
+        emailLink.href = `mailto:${CONFIG.EMAIL}`;
+        emailLink.textContent = CONFIG.EMAIL;
+      }
+      if (emailSendBtn) emailSendBtn.href = `mailto:${CONFIG.EMAIL}`;
+      if (phoneLink) {
+        phoneLink.href = `tel:${CONFIG.PHONE}`;
+        phoneLink.textContent = CONFIG.PHONE_DISPLAY;
+      }
+      if (waLink) waLink.href = `https://wa.me/${CONFIG.PHONE.replace('+', '')}`;
+      if (linkedinBtn) linkedinBtn.href = CONFIG.LINKEDIN_URL;
+      if (footerEmailLink) footerEmailLink.href = `mailto:${CONFIG.EMAIL}`;
+      if (footerLinkedinLink) footerLinkedinLink.href = CONFIG.LINKEDIN_URL;
 
       /* Toast Helper */
       const toastEl = document.getElementById('toast');
       const toastMsg = document.getElementById('toastMsg');
       let toastTimer;
       function showToast(msg) {
+        if (!toastEl || !toastMsg) return;
         toastMsg.textContent = msg;
         toastEl.classList.add('show');
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
       }
 
-      /* Copy buttons using execCommand for iframe compatibility */
-      document.querySelectorAll('[data-copy-target]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const val = btn.getAttribute('data-copy-target') === 'email' ? CONFIG.EMAIL : CONFIG.PHONE;
-          const label = btn.getAttribute('data-copy-target') === 'email' ? 'Email copied' : 'Phone copied';
+      /* Clipboard Helper: modern API with execCommand fallback for iframes */
+      function copyText(val, label) {
+        const fallback = () => {
           try {
             const ta = document.createElement('textarea');
             ta.value = val;
@@ -1668,6 +1991,18 @@
           } catch (err) {
             showToast(val);
           }
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(val).then(() => showToast(label)).catch(fallback);
+        } else {
+          fallback();
+        }
+      }
+
+      document.querySelectorAll('[data-copy-target]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const isEmail = btn.getAttribute('data-copy-target') === 'email';
+          copyText(isEmail ? CONFIG.EMAIL : CONFIG.PHONE, isEmail ? 'Email copied' : 'Phone copied');
         });
       });
 
@@ -1708,6 +2043,29 @@
             applyTheme();
           }
         });
+      }
+
+      /* Navbar Active Scroll-Spy */
+      const spyLinks = document.querySelectorAll('.nav-spy-link');
+      const spySections = ['simulations', 'dwsim', 'credentials', 'tools', 'contact']
+        .map((id) => document.getElementById(id))
+        .filter(Boolean);
+      const activeNavClasses = ['bg-cyan-500/15', 'text-cyan-700', 'dark:text-cyan-300', 'border-cyan-500/30'];
+
+      if (spyLinks.length && spySections.length) {
+        const spyObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const activeId = entry.target.id;
+            spyLinks.forEach((link) => {
+              const isMatch = link.getAttribute('data-spy') === activeId;
+              activeNavClasses.forEach((cls) => link.classList.toggle(cls, isMatch));
+              link.classList.toggle('border-transparent', !isMatch);
+              link.classList.toggle('text-[var(--text-muted)]', !isMatch);
+            });
+          });
+        }, { rootMargin: '-25% 0px -60% 0px', threshold: 0 });
+        spySections.forEach((sec) => spyObserver.observe(sec));
       }
 
       /* Cursor-Reactive Moving Molecular Background & Ambient Aura */
@@ -1819,10 +2177,10 @@
         card.addEventListener('mouseleave', () => { card.style.transform = ''; });
       });
 
-      /* Reveal Observer */
+      /* Reveal Observer (low threshold so tall mobile cards always trigger cleanly) */
       const io = new IntersectionObserver((es) => {
         es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
-      }, { threshold: 0.1 });
+      }, { threshold: 0.05 });
       document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
 
       /* Plain-Language vs Technical Toggle (also toggles stage-by-stage items) */
@@ -1831,7 +2189,7 @@
       modeBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
           const m = btn.getAttribute('data-mode');
-          modeThumb.style.transform = m === 'plain' ? 'translateX(0)' : 'translateX(calc(100% + 4px))';
+          if (modeThumb) modeThumb.style.transform = m === 'plain' ? 'translateX(0)' : 'translateX(calc(100% + 4px))';
           modeBtns.forEach((b) => {
             b.classList.toggle('text-slate-950', b === btn);
             b.classList.toggle('text-[var(--text-muted)]', b !== btn);
@@ -1841,15 +2199,16 @@
         });
       });
 
-      /* Credentials Filter */
+      /* Credentials Filter (with proper aria-selected state) */
       document.querySelectorAll('.cred-filter').forEach((btn) => {
         btn.addEventListener('click', () => {
           const f = btn.getAttribute('data-filter');
           document.querySelectorAll('.cred-filter').forEach((b) => {
             const active = b === btn;
+            b.setAttribute('aria-selected', String(active));
             b.className = active
-              ? 'cred-filter px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold bg-cyan-500 text-slate-950'
-              : 'cred-filter px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--text-muted)]';
+              ? 'cred-filter px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold bg-cyan-500 text-slate-950 transition-colors'
+              : 'cred-filter px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--text-muted)] hover:text-[var(--text)] transition-colors';
           });
           document.querySelectorAll('.cred-item').forEach((it) => {
             it.classList.toggle('hidden', !(f === 'all' || it.getAttribute('data-cat') === f));
@@ -1959,7 +2318,7 @@
           flowToCell.classList.remove('flow-paused');
           flowElectric.classList.remove('flow-paused');
           wheels.forEach((w) => w.classList.remove('wheel-stopped'));
-          carGroup.style.transform = 'translateX(440px)';
+          carGroup.style.transform = 'translateX(442px)';
           badge.textContent = 'STAGE 3 — Driving on H₂';
           sTitle.textContent = 'Stage 3: Run & Propulsion';
           sDesc.textContent = 'Hydrogen enters the PEM fuel cell, generating electrical pulses to spin the yellow wheels and move the car smoothly across the track.';
@@ -1971,7 +2330,8 @@
           bubbles.setAttribute('opacity', '0');
           [flowFill, flowToCell, flowElectric].forEach((f) => f.classList.add('flow-paused'));
           wheels.forEach((w) => w.classList.add('wheel-stopped'));
-          carGroup.style.transform = 'translateX(475px)';
+          /* Front wheel center (228 + 482 = 710) aligns directly on the TARGET line */
+          carGroup.style.transform = 'translateX(482px)';
           badge.textContent = 'STAGE 4 — Stopped Passively';
           sTitle.textContent = 'Stage 4: Passive Water-Return Stop';
           sDesc.textContent = 'As H₂ is consumed, water returns back into the tank and cuts off the H₂ flow. Fuel cell voltage drops to 0 V and the car stops at the target line.';
@@ -1986,9 +2346,7 @@
         });
       });
 
-      document.getElementById('carResetBtn').addEventListener('click', () => {
-        setCarStage(0);
-      });
+      document.getElementById('carResetBtn').addEventListener('click', () => setCarStage(0));
 
       stepBtnCar.addEventListener('click', () => {
         if (cycleFinished) {
@@ -2005,7 +2363,7 @@
       updateCarButtons();
 
       /* =====================================================================
-         TYRE-TO-TILE PIEZOELECTRIC SIMULATOR
+         TYRE-TO-TILE PIEZOELECTRIC SIMULATOR (Keyboard-scoped to tile focus!)
          ===================================================================== */
       const tilePad = document.getElementById('simTilePad');
       const stepBtn = document.getElementById('stepTileBtn');
@@ -2059,8 +2417,9 @@
 
       stepBtn.addEventListener('click', triggerStep);
       tilePad.addEventListener('click', triggerStep);
-      window.addEventListener('keydown', (e) => {
-        if (e.code === 'Space' && document.activeElement.tagName !== 'BUTTON') {
+      /* Scoped to focused tile so global Spacebar scrolling always works normally */
+      tilePad.addEventListener('keydown', (e) => {
+        if (e.code === 'Space' || e.code === 'Enter') {
           e.preventDefault();
           triggerStep();
         }
@@ -2118,8 +2477,8 @@
 
           const dotColor = cfg.accent === 'amber' ? 'bg-amber-400' : 'bg-cyan-400';
           const accentBadgeCls = cfg.accent === 'amber'
-            ? 'bg-amber-500/15 border-amber-500/35 text-amber-600 dark:text-amber-300'
-            : 'bg-cyan-500/15 border-cyan-500/35 text-cyan-600 dark:text-cyan-300';
+            ? 'bg-amber-500/15 border-amber-500/35 text-amber-700 dark:text-amber-300'
+            : 'bg-cyan-500/15 border-cyan-500/35 text-cyan-700 dark:text-cyan-300';
           const allUnitClasses = ['dwsim-dim', 'dwsim-soft', 'dwsim-full', 'dwsim-active-amber', 'dwsim-active-cyan', 'dwsim-active-emerald'];
 
           let currentStage = 0;
@@ -2130,7 +2489,6 @@
             const plainCls = tech ? 'mode-plain hidden' : 'mode-plain';
             const techCls = tech ? 'mode-technical' : 'mode-technical hidden';
 
-            // Update card frame highlight when stepping through a stage
             activeBoxClasses.forEach((cls) => infoBoxEl.classList.toggle(cls, stageIndex > 0));
             infoBoxEl.classList.toggle('border-[var(--border)]', stageIndex === 0);
             infoBoxEl.classList.toggle('bg-[var(--bg)]/60', stageIndex === 0);
@@ -2148,7 +2506,7 @@
               `;
             } else {
               const completeTag = finished
-                ? `<span class="px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-600 dark:text-emerald-300 font-mono text-[10px] font-semibold">Complete ✓</span>`
+                ? `<span class="px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-700 dark:text-emerald-300 font-mono text-[10px] font-semibold">Complete ✓</span>`
                 : '';
 
               infoBoxEl.innerHTML = `
@@ -2174,9 +2532,6 @@
                 </div>
               `;
             }
-
-            // Re-trigger pop-in animation cleanly on repeated updates
-            void infoBoxEl.offsetWidth;
           }
 
           function updateControls() {
@@ -2186,11 +2541,13 @@
               activePillClasses.forEach((cls) => pill.classList.toggle(cls, isActive));
               if (cfg.accent === 'amber') {
                 pill.classList.toggle('bg-amber-500/10', !isActive);
-                pill.classList.toggle('text-amber-600', !isActive);
+                pill.classList.toggle('border-amber-500/40', !isActive);
+                pill.classList.toggle('text-amber-700', !isActive);
                 pill.classList.toggle('dark:text-amber-300', !isActive);
               } else {
                 pill.classList.toggle('bg-cyan-500/10', !isActive);
-                pill.classList.toggle('text-cyan-600', !isActive);
+                pill.classList.toggle('border-cyan-500/40', !isActive);
+                pill.classList.toggle('text-cyan-700', !isActive);
                 pill.classList.toggle('dark:text-cyan-300', !isActive);
               }
             });
@@ -2211,21 +2568,18 @@
             finished = false;
             const st = cfg.stages[stageIndex] || cfg.stages[0];
 
-            // Update HUD badge, readout, and progress bar
             if (badgeEl) {
               badgeEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${dotColor} ${stageIndex === 0 ? 'animate-pulse' : ''} shrink-0"></span>${st.badge}`;
             }
             if (readoutEl) readoutEl.textContent = st.readout;
             if (progressEl) progressEl.style.width = `${st.progress}%`;
 
-            // Highlight matching parameter tile
             paramTiles.forEach((tile, idx) => {
               if (!tile) return;
               const active = idx === st.highlightParam;
               activeParamClasses.forEach((cls) => tile.classList.toggle(cls, active));
             });
 
-            // Apply SVG unit spotlight/dim states
             Object.entries(st.unitStates).forEach(([id, state]) => {
               const el = document.getElementById(id);
               if (!el) return;
@@ -2233,7 +2587,6 @@
               el.classList.add(state);
             });
 
-            // Update dashed pipe speeds
             cfg.allFlows.forEach((id) => {
               const el = document.getElementById(id);
               if (!el) return;
@@ -2245,14 +2598,12 @@
               }
             });
 
-            // Toggle moving tracer dots
             cfg.allDots.forEach((id) => {
               const el = document.getElementById(id);
               if (!el) return;
               el.classList.toggle('dots-on', st.activeDots.includes(id));
             });
 
-            // Animate drum liquid level, label, and bubbles
             if (liquidEl) liquidEl.style.transform = `translateY(${st.liquidY})`;
             if (drumTempEl && st.tempLabel) drumTempEl.textContent = st.tempLabel;
             if (bubblesEl) {
@@ -2260,7 +2611,6 @@
               bubblesEl.classList.toggle('bubble-fast', st.bubbleMode === 'fast');
             }
 
-            // Toggle special unit animations (valve JT mist / frost / heater heat waves)
             Object.entries(cfg.specialEffects).forEach(([id, cls]) => {
               const el = document.getElementById(id);
               if (!el) return;
@@ -2272,7 +2622,6 @@
             updateControls();
           }
 
-          // Wire stage jump buttons, prev, next, and reset
           document.querySelectorAll(`[data-${p}-stage]`).forEach((btn) => {
             btn.addEventListener('click', () => {
               const s = parseInt(btn.getAttribute(`data-${p}-stage`), 10);
@@ -2299,9 +2648,7 @@
             }
           });
 
-          resetBtnEl.addEventListener('click', () => {
-            applyStage(0);
-          });
+          resetBtnEl.addEventListener('click', () => applyStage(0));
 
           applyStage(0);
         } catch (err) {
@@ -2454,27 +2801,296 @@
         ],
       });
 
+      /* Ethanol–Water Flash Distillation (Binary VLE) */
+      createDwsimController({
+        prefix: 'ew',
+        accent: 'cyan',
+        completeToast: 'Ethanol–Water Flash complete — vapor enriched in ethanol',
+        allFlows: ['ewFlowFeed', 'ewFlowMid', 'ewFlowTop', 'ewFlowBot'],
+        allDots: ['ewDotsFeed', 'ewDotsMid', 'ewDotsTop', 'ewDotsBot'],
+        specialEffects: {
+          ewHeaterRect: 'heater-active',
+          ewHeatWaves: 'heat-waves-active',
+        },
+        stages: [
+          {
+            badge: 'OVERVIEW · Steady State',
+            readout: '300 K → 360 K',
+            progress: 0,
+            liquidY: '0px',
+            tempLabel: 'Flash',
+            highlightParam: -1,
+            bubbleMode: 'normal',
+            plain: 'Heating a <strong>50/50 ethanol–water mix</strong> from 300 K to <strong>360 K</strong> boils more ethanol than water first, letting a single flash vessel separate an ethanol-rich vapor from water-rich liquid.',
+            tech: 'Binary 50/50 ethanol–water feed modeled with the <strong>NRTL activity coefficient model</strong>. Heating from 300 K to 360 K drives a non-ideal VLE split across a single adiabatic flash drum.',
+            unitStates: {
+              ewUnitFeed: 'dwsim-full',
+              ewUnitHeater: 'dwsim-full',
+              ewUnitDrum: 'dwsim-full',
+              ewUnitTop: 'dwsim-full',
+              ewUnitBot: 'dwsim-full',
+            },
+            fastPipes: [],
+            pausedPipes: [],
+            activeDots: ['ewDotsFeed', 'ewDotsMid', 'ewDotsTop', 'ewDotsBot'],
+            activeEffects: [],
+          },
+          {
+            badge: 'STAGE 1/4 · Binary Feed',
+            readout: '300 K · 50/50 Mix',
+            progress: 25,
+            liquidY: '-14px',
+            tempLabel: '300 K',
+            highlightParam: 0,
+            bubbleMode: 'off',
+            title: '50/50 Binary Feed',
+            tag: '300 K',
+            plain: 'Equal parts ethanol and water enter as a cool room-temperature liquid stream ready for thermal separation.',
+            tech: 'Subcooled 50/50 ethanol–water liquid feed enters at 300 K; polar non-ideal interactions are captured via NRTL.',
+            cuePlain: 'Room-temperature mixed liquid',
+            cueTech: 'Feed: Polar liquid · NRTL model',
+            unitStates: {
+              ewUnitFeed: 'dwsim-active-cyan',
+              ewUnitHeater: 'dwsim-dim',
+              ewUnitDrum: 'dwsim-dim',
+              ewUnitTop: 'dwsim-dim',
+              ewUnitBot: 'dwsim-dim',
+            },
+            fastPipes: ['ewFlowFeed'],
+            pausedPipes: ['ewFlowMid', 'ewFlowTop', 'ewFlowBot'],
+            activeDots: ['ewDotsFeed'],
+            activeEffects: [],
+          },
+          {
+            badge: 'STAGE 2/4 · Partial Boil',
+            readout: '300→360 K · Heating',
+            progress: 50,
+            liquidY: '-10px',
+            tempLabel: '360 K',
+            highlightParam: 1,
+            bubbleMode: 'off',
+            title: 'Thermal Heater',
+            tag: '300→360 K',
+            plain: 'The heater warms the mixture to 360 K — between ethanol’s and water’s boiling points — creating a bubbly vapor–liquid blend.',
+            tech: 'Isobaric heat addition raises temperature from 300 K to 360 K inside the two-phase envelope for partial vaporization.',
+            cuePlain: 'Ethanol boils earlier than water',
+            cueTech: 'State: Partial boil at 360 K',
+            unitStates: {
+              ewUnitFeed: 'dwsim-soft',
+              ewUnitHeater: 'dwsim-active-amber',
+              ewUnitDrum: 'dwsim-dim',
+              ewUnitTop: 'dwsim-dim',
+              ewUnitBot: 'dwsim-dim',
+            },
+            fastPipes: ['ewFlowMid'],
+            pausedPipes: ['ewFlowTop', 'ewFlowBot'],
+            activeDots: ['ewDotsMid'],
+            activeEffects: ['ewHeaterRect', 'ewHeatWaves'],
+          },
+          {
+            badge: 'STAGE 3/4 · VLE Flash Drum',
+            readout: 'NRTL · Phase Split',
+            progress: 75,
+            liquidY: '5px',
+            tempLabel: 'Flash',
+            highlightParam: 2,
+            bubbleMode: 'fast',
+            title: 'Flash Vessel',
+            tag: 'NRTL VLE',
+            plain: 'Inside the vessel, gravity naturally splits the stream: lighter ethanol-rich vapor rises while water-rich liquid settles below.',
+            tech: 'Single-stage vapor–liquid equilibrium drum resolves phase compositions using NRTL activity coefficients (γᵢ) with verified balances.',
+            cuePlain: 'Gravity splits vapor from liquid',
+            cueTech: 'Equilibrium: Non-ideal NRTL VLE',
+            unitStates: {
+              ewUnitFeed: 'dwsim-dim',
+              ewUnitHeater: 'dwsim-soft',
+              ewUnitDrum: 'dwsim-active-emerald',
+              ewUnitTop: 'dwsim-dim',
+              ewUnitBot: 'dwsim-dim',
+            },
+            fastPipes: ['ewFlowMid'],
+            pausedPipes: ['ewFlowFeed', 'ewFlowTop', 'ewFlowBot'],
+            activeDots: ['ewDotsMid'],
+            activeEffects: [],
+          },
+          {
+            badge: 'STAGE 4/4 · Product Outlets',
+            readout: 'EtOH Vapor / H₂O Liq',
+            progress: 100,
+            liquidY: '5px',
+            tempLabel: 'Split',
+            highlightParam: 2,
+            bubbleMode: 'normal',
+            title: 'Product Outlets',
+            tag: 'Vapor / Liq',
+            plain: 'Ethanol-enriched vapor leaves out the top, while the remaining water-rich liquid drains cleanly from the bottom outlet.',
+            tech: 'Overhead vapor exits enriched in the more volatile ethanol component, while bottoms liquid leaves concentrated in water.',
+            cuePlain: 'Ethanol-rich vapor rises overhead',
+            cueTech: 'Output: Single-stage VLE enrichment',
+            unitStates: {
+              ewUnitFeed: 'dwsim-dim',
+              ewUnitHeater: 'dwsim-dim',
+              ewUnitDrum: 'dwsim-soft',
+              ewUnitTop: 'dwsim-active-emerald',
+              ewUnitBot: 'dwsim-active-cyan',
+            },
+            fastPipes: ['ewFlowTop', 'ewFlowBot'],
+            pausedPipes: ['ewFlowFeed', 'ewFlowMid'],
+            activeDots: ['ewDotsTop', 'ewDotsBot'],
+            activeEffects: [],
+          },
+        ],
+      });
+
       /* =====================================================================
-         CINEMATIC OPENING INTRO SEQUENCE
+         SCROLL-TRIGGERED GPA METER ANIMATION
+         ===================================================================== */
+      try {
+        const gpaSection = document.getElementById('gpa-meter');
+        const gpaCard = document.getElementById('gpaCard');
+        const gpaArc = document.getElementById('gpaArcFill');
+        const gpaDot = document.getElementById('gpaNeedleDot');
+        const gpaHalo = document.getElementById('gpaNeedleHalo');
+        const gpaValue = document.getElementById('gpaValueText');
+        const gpaLinear = document.getElementById('gpaLinearFill');
+        const gpaLinearDot = document.getElementById('gpaLinearDot');
+        const gpaPct = document.getElementById('gpaPercentText');
+        const gpaStatus = document.getElementById('gpaStatusBadge');
+        const gpaReplay = document.getElementById('gpaReplayBtn');
+
+        if (gpaSection && gpaArc && gpaValue && gpaLinear) {
+          const TARGET_GPA = 4.0;
+          const MAX_GPA = 4.0;
+          const ARC_R = 105;
+          const ARC_CX = 170;
+          const ARC_CY = 158;
+          const ARC_LEN = Math.PI * ARC_R;
+          const DURATION_MS = 1650;
+
+          gpaArc.style.strokeDasharray = `${ARC_LEN.toFixed(2)}`;
+          let rafId = null;
+          let hasPlayed = false;
+
+          const easeOutExpo = (t) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t));
+
+          function paintGpa(progress) {
+            const clamped = Math.max(0, Math.min(1, progress));
+            const currentGpa = clamped * TARGET_GPA;
+            const pct = Math.round(clamped * 100);
+            const theta = Math.PI * (1 - clamped);
+            const tipX = ARC_CX + ARC_R * Math.cos(theta);
+            const tipY = ARC_CY - ARC_R * Math.sin(theta);
+
+            gpaArc.style.strokeDashoffset = `${(ARC_LEN * (1 - clamped)).toFixed(2)}`;
+            if (gpaDot) {
+              gpaDot.setAttribute('cx', tipX.toFixed(2));
+              gpaDot.setAttribute('cy', tipY.toFixed(2));
+            }
+            if (gpaHalo) {
+              gpaHalo.setAttribute('cx', tipX.toFixed(2));
+              gpaHalo.setAttribute('cy', tipY.toFixed(2));
+              gpaHalo.setAttribute('fill', clamped > 0.72 ? '#f59e0b' : clamped > 0.35 ? '#10b981' : '#22d3ee');
+            }
+
+            gpaValue.textContent = currentGpa.toFixed(2);
+            gpaLinear.style.width = `${(clamped * (TARGET_GPA / MAX_GPA) * 100).toFixed(2)}%`;
+            if (gpaLinearDot) {
+              gpaLinearDot.style.left = `${(clamped * (TARGET_GPA / MAX_GPA) * 100).toFixed(2)}%`;
+            }
+            if (gpaPct) gpaPct.textContent = `${pct}%`;
+          }
+
+          function resetGpa() {
+            if (rafId) {
+              cancelAnimationFrame(rafId);
+              rafId = null;
+            }
+            if (gpaCard) gpaCard.classList.remove('gpa-peak-glow');
+            gpaValue.classList.remove('gpa-value-pop');
+            if (gpaStatus) gpaStatus.textContent = 'Measuring...';
+            paintGpa(0);
+          }
+
+          function animateGpa() {
+            resetGpa();
+            if (reducedMotion) {
+              paintGpa(1);
+              if (gpaCard) gpaCard.classList.add('gpa-peak-glow');
+              if (gpaStatus) gpaStatus.textContent = "Dean's Honor List · 4.00";
+              return;
+            }
+            const start = performance.now();
+            function tick(now) {
+              const elapsed = now - start;
+              const t = Math.min(1, elapsed / DURATION_MS);
+              paintGpa(easeOutExpo(t));
+              if (t < 1) {
+                rafId = requestAnimationFrame(tick);
+              } else {
+                rafId = null;
+                paintGpa(1);
+                if (gpaCard) gpaCard.classList.add('gpa-peak-glow');
+                void gpaValue.offsetWidth;
+                gpaValue.classList.add('gpa-value-pop');
+                if (gpaStatus) gpaStatus.textContent = "Dean's Honor List · 4.00";
+              }
+            }
+            rafId = requestAnimationFrame(tick);
+          }
+
+          if (reducedMotion) {
+            paintGpa(1);
+            if (gpaCard) gpaCard.classList.add('gpa-peak-glow');
+            if (gpaStatus) gpaStatus.textContent = "Dean's Honor List · 4.00";
+          } else {
+            resetGpa();
+            const gpaObserver = new IntersectionObserver((entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting && !hasPlayed) {
+                  hasPlayed = true;
+                  animateGpa();
+                } else if (!entry.isIntersecting && entry.boundingClientRect.top > 0) {
+                  hasPlayed = false;
+                  resetGpa();
+                }
+              });
+            }, { threshold: 0.3 });
+            gpaObserver.observe(gpaSection);
+          }
+
+          if (gpaReplay) {
+            gpaReplay.addEventListener('click', () => {
+              hasPlayed = true;
+              animateGpa();
+            });
+          }
+        }
+      } catch (err) {
+        console.error('GPA meter error:', err);
+      }
+
+      /* =====================================================================
+         CINEMATIC OPENING INTRO SEQUENCE (Snappy ~1.45s, once per session)
          ===================================================================== */
       try {
         const introEl = document.getElementById('cinemaIntro');
         const seamEl = document.getElementById('cinemaSeam');
         const skipBtn = document.getElementById('cinemaSkipBtn');
         const heroStage = document.querySelector('.hero-cinema-stage');
+        let seenThisSession = false;
+        try { seenThisSession = sessionStorage.getItem('moeen-intro-seen') === '1'; } catch (e) {}
 
-        if (introEl && !reducedMotion) {
+        if (introEl && !reducedMotion && !seenThisSession) {
           let finishedIntro = false;
-          let autoTimer = null;
+          let cinemaAutoTimer = null;
           let seamTimer = null;
           let hideTimer = null;
 
-          // Lock scroll only while intro shutters are closed and prepare hero lift-in
           document.body.classList.add('overflow-hidden');
           if (heroStage) heroStage.classList.add('cinema-primed');
 
           const cleanupTimers = () => {
-            if (autoTimer) clearTimeout(autoTimer);
+            if (cinemaAutoTimer) clearTimeout(cinemaAutoTimer);
             if (seamTimer) clearTimeout(seamTimer);
             if (hideTimer) clearTimeout(hideTimer);
           };
@@ -2483,12 +3099,12 @@
             if (finishedIntro) return;
             finishedIntro = true;
             cleanupTimers();
+            try { sessionStorage.setItem('moeen-intro-seen', '1'); } catch (e) {}
 
             if (seamEl) seamEl.classList.add('cinema-seam-fire');
             introEl.classList.add('cinema-exit');
             document.body.classList.remove('overflow-hidden');
 
-            // Smoothly settle hero content as the shutters part
             if (heroStage) {
               requestAnimationFrame(() => {
                 heroStage.classList.remove('cinema-primed');
@@ -2496,26 +3112,20 @@
               });
             }
 
-            // Fully remove overlay from layout after shutter exit completes
             hideTimer = setTimeout(() => {
               introEl.classList.add('cinema-hidden');
-            }, 1000);
+            }, 850);
           };
 
-          // Fire center seam beam slightly before the curtain opens
           seamTimer = setTimeout(() => {
             if (!finishedIntro && seamEl) seamEl.classList.add('cinema-seam-fire');
-          }, 1820);
+          }, 1220);
 
-          // Automatically open the shutters once the emblem & bar complete
-          autoTimer = setTimeout(finishIntro, 2080);
+          cinemaAutoTimer = setTimeout(finishIntro, 1450);
 
-          // Allow manual skip via button or Escape key
           if (skipBtn) skipBtn.addEventListener('click', finishIntro);
           window.addEventListener('keydown', (e) => {
-            if (!finishedIntro && e.key === 'Escape') {
-              finishIntro();
-            }
+            if (!finishedIntro && e.key === 'Escape') finishIntro();
           });
         } else if (introEl) {
           introEl.classList.add('cinema-hidden');
