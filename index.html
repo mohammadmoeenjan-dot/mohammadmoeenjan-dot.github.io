@@ -424,6 +424,9 @@ nav{justify-content:center}
 .js:not(.flat) .pin{height:100lvh}.js:not(.flat) .pin :is(.beat,.tour,.hint){margin-bottom:calc(100lvh - 100svh)}
 @media (max-aspect-ratio:1/1){.pin::after{background:linear-gradient(0deg,#0b2233 1%,rgba(11,34,51,.72) 5%,rgba(11,34,51,0) 15%),radial-gradient(120% 95% at 50% 45%,transparent 58%,rgba(3,10,17,.5))}}
 @media (max-height:500px) and (min-aspect-ratio:1/1){.js:not(.flat) .pin .modes{margin-bottom:calc(100lvh - 100svh)}}
+/* no 3D graphics: the stages are plain text pages, so nothing may lie over the words */
+html:not(.js) .pin .skyline,html:not(.js) .pin .shade,.flat .pin .skyline,.flat .pin .shade{display:none}
+html:not(.js) .pin::after,.flat .pin::after{display:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
