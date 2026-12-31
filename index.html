@@ -272,7 +272,7 @@ nav li a{position:relative}nav li a::after{content:"";position:absolute;left:0;r
 .pid i{flex:1;height:1px;background:var(--line)}.pid i:first-child{transform-origin:0 50%}.pid i:last-child{transform-origin:0 50%}
 .pid svg{width:46px;height:29px;flex:none;overflow:visible}.vb{fill:var(--amber);stroke:var(--amber);stroke-width:1.6;stroke-linejoin:round}.vs{fill:none;stroke:var(--amber);stroke-width:2;transform-origin:32px 20px}
 /* About */
-#about{position:relative;min-height:100svh;background:rgba(11,34,51,.998);overflow:hidden;display:grid;place-items:center;padding:84px 20px clamp(110px,19svh,240px);isolation:isolate}
+#about{position:relative;min-height:100svh;min-height:100lvh;background:rgba(11,34,51,.998);overflow:hidden;display:grid;place-items:center;padding:84px 20px clamp(110px,19svh,240px);isolation:isolate}
 .ain{width:100%;text-align:center}
 #about h1{font-size:clamp(46px,min(8vw,17svh),132px);line-height:1.02;letter-spacing:-.03em}
 #about h1 .w{display:inline-block;white-space:nowrap;overflow:hidden;padding:.06em .035em .14em;margin:-.06em -.035em -.14em}#about h1 .w span{display:inline-block}
@@ -420,6 +420,10 @@ nav{justify-content:center}
 .soon canvas{position:absolute;left:-45%;top:-42%;width:190%;height:142%;pointer-events:none}.soon .ht{transform-origin:50% 27%;will-change:transform}.js .soon{cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
 /* dropdowns look the same in every browser */
 .tnav select,.ctl select{-webkit-appearance:none;appearance:none;padding-right:32px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23c3d3dc' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;text-overflow:ellipsis}.tnav select option,.ctl select option{background:#0a1f2f;color:#e8f0f4}
+/* phones: the browser bar shrinks while scrolling and uncovers more of the screen. The stage covers that full height, the text keeps clear of the bar, and the picture fades into the page colour */
+.js:not(.flat) .pin{height:100lvh}.js:not(.flat) .pin :is(.beat,.tour,.hint){margin-bottom:calc(100lvh - 100svh)}
+@media (max-aspect-ratio:1/1){.pin::after{background:linear-gradient(0deg,#0b2233 1%,rgba(11,34,51,.72) 5%,rgba(11,34,51,0) 15%),radial-gradient(120% 95% at 50% 45%,transparent 58%,rgba(3,10,17,.5))}}
+@media (max-height:500px) and (min-aspect-ratio:1/1){.js:not(.flat) .pin .modes{margin-bottom:calc(100lvh - 100svh)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
