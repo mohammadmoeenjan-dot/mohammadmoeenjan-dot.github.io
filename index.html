@@ -427,6 +427,14 @@ nav{justify-content:center}
 /* no 3D graphics: the stages are plain text pages, so nothing may lie over the words */
 html:not(.js) .pin .skyline,html:not(.js) .pin .shade,.flat .pin .skyline,.flat .pin .shade{display:none}
 html:not(.js) .pin::after,.flat .pin::after{display:none}
+/* the CV: a sheet of paper that rises into place */
+#cv{text-align:center;perspective:1400px}
+#cv .head{margin-bottom:clamp(22px,4svh,36px)}#cv .head .lede{color:var(--text)}
+#cv .actions{justify-content:center}
+.cvp{display:block;width:min(680px,100%);height:clamp(300px,54svh,500px);margin:34px auto 0;overflow:hidden;border-radius:6px 6px 0 0;-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
+.cvp img{display:block;width:100%;height:auto;background:#fff;transition:transform .9s var(--out)}
+.cvp:hover img{transform:translateY(-14px)}
+.cvp.rv{transform:translateY(90px) rotateX(16deg) scale(.95);transform-origin:50% 100%}.cvp.rv.in{transform:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -438,6 +446,7 @@ html:not(.js) .pin::after,.flat .pin::after{display:none}
     <li><a href="#meg">Simulations</a></li>
     <li><a href="#car">Prototypes</a></li>
     <li><a href="#record">Record</a></li>
+    <li><a href="#cv">CV</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
   <div class="bar" id="bar"></div>
@@ -886,6 +895,14 @@ html:not(.js) .pin::after,.flat .pin::after{display:none}
     <div class="soon sv"><img class="fl" src="media/soon-flask.webp" width="480" height="752" alt="A laboratory flask of blue liquid, wearing a yellow hard hat"><canvas aria-hidden="true"></canvas><img class="ht" src="media/soon-hat.webp" width="480" height="752" alt=""></div>
     <p class="lede rv">Work in progress. Each one will be added here when it’s finished.</p></div></section>
 
+<section class="page" id="cv">
+  <div class="wrap">
+    <div class="head"><h2>My CV</h2><div class="pid" aria-hidden="true"><i></i><svg viewBox="0 0 64 40" aria-hidden="true"><path class="vb" pathLength="1" d="M4 8v24l28-12zM60 8v24L32 20z"/><path class="vs" d="M32 20V6M24 6h16"/></svg><i></i></div><p class=lede>One page, ready to read or download.</p></div>
+    <div class="actions rv"><a class="btn solid" href="Mohammad-Moeen-Jan-CV.pdf" download>Download CV</a><a class="btn" href="cv/">View full CV</a></div>
+    <a class="cvp rv" href="cv/" tabindex="-1" aria-hidden="true"><img src="cv/cv.webp" width="1406" height="1988" alt="" decoding="async"></a>
+  </div>
+</section>
+
 <section class="page" id="contact">
   <div class="wrap">
     <div class="head"><h2>Get in touch</h2><div class="pid" aria-hidden="true"><i></i><svg viewBox="0 0 64 40" aria-hidden="true"><path class="vb" pathLength="1" d="M4 8v24l28-12zM60 8v24L32 20z"/><path class="vs" d="M32 20V6M24 6h16"/></svg><i></i></div><p class=lede>I’m open to summer 2027 internships and research opportunities.</p></div>
@@ -894,7 +911,6 @@ html:not(.js) .pin::after,.flat .pin::after{display:none}
       <button class="btn" type="button" data-copy="mohammadmoeenjan@gmail.com">Copy email</button>
       <a class="btn" href="https://wa.me/96598518824" target="_blank" rel="noopener">WhatsApp +965 9851 8824</a>
       <a class="btn" href="https://www.linkedin.com/in/mohammad-jan/" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn" href="Mohammad-Moeen-Jan-CV.pdf" download>Download CV</a>
     </div>
     <div id="said" role="status"></div>
     </div><div class="rise" aria-hidden="true"><img class="far" src="media/plant-line.webp" alt=""><img class="near" src="media/plant-line.webp" alt=""><div class="lights"><i style="left:75.18%;top:15.9%;--i:0"></i><i style="left:75.96%;top:29.2%;--i:1"></i><i style="left:85.07%;top:65.1%;--i:2"></i><i style="left:89.01%;top:34.0%;--i:3"></i><i style="left:87.68%;top:61.9%;--i:4"></i><i style="left:93.18%;top:79.4%;--i:5"></i><i style="left:98.96%;top:79.4%;--i:6"></i><i style="left:9.35%;top:44.4%;--i:7"></i><i style="left:10.96%;top:50.8%;--i:8"></i><i style="left:16.85%;top:40.6%;--i:9"></i><i style="left:18.46%;top:65.1%;--i:10"></i><i style="left:24.18%;top:79.4%;--i:11"></i><i style="left:28.96%;top:73.7%;--i:12"></i><i style="left:33.85%;top:59.7%;--i:13"></i><i style="left:38.96%;top:59.0%;--i:14"></i><i style="left:42.29%;top:38.7%;--i:15"></i><i style="left:44.40%;top:34.3%;--i:16"></i><i style="left:48.68%;top:12.7%;--i:17"></i><i style="left:51.12%;top:7.3%;--i:18"></i><i style="left:51.57%;top:37.5%;--i:19"></i><i style="left:55.35%;top:46.3%;--i:20"></i><i style="left:60.74%;top:64.8%;--i:21"></i></div></div><div class="wrap"><footer>© 2026 Mohammad Moeen Jan, Kuwait</footer>
